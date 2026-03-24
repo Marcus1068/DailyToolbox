@@ -137,9 +137,9 @@ struct FuelCostView: View {
     // MARK: Calculation
 
     private func calculate() {
-        let dist  = Double(distanceText.replacingOccurrences(of: ",", with: "."))    ?? 0
-        let cons  = Double(consumptionText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let price = Double(priceText.replacingOccurrences(of: ",", with: "."))       ?? 0
+        let dist  = Double(distanceText.replacing(",", with: "."))    ?? 0
+        let cons  = Double(consumptionText.replacing(",", with: ".")) ?? 0
+        let price = Double(priceText.replacing(",", with: "."))       ?? 0
         guard dist > 0, cons > 0, price > 0 else { result = nil; return }
 
         let fuelNeeded: Double
@@ -172,10 +172,7 @@ struct FuelCostView: View {
     }
 
     private func currency(_ v: Double) -> String {
-        let f = NumberFormatter()
-        f.numberStyle = .currency
-        f.maximumFractionDigits = 2
-        return f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)
+        v.formatted(.currency(code: Locale.current.currency?.identifier ?? "USD"))
     }
 
     // MARK: Body

@@ -98,7 +98,9 @@
         }
       }
     },
-    "%@ built-in tools" : {},
+    "%@ built-in tools" : {
+
+    },
     "%@ characters" : {
       "localizations" : {
         "da" : {
@@ -133,7 +135,9 @@
         }
       }
     },
-    "%@ holidays added to your Calendar." : {},
+    "%@ holidays added to your Calendar." : {
+
+    },
     "%@ is not allowed" : {
       "comment" : "Roman numeral validation error: invalid pair",
       "localizations" : {
@@ -169,9 +173,18 @@
         }
       }
     },
-    "%@ kWh" : {},
-    "%@ pts" : {},
-    "%@ Tage" : {},
+    "%@ kWh" : {
+
+    },
+    "%@ m" : {
+
+    },
+    "%@ pts" : {
+
+    },
+    "%@ Tage" : {
+
+    },
     "%@ used · %@ remaining" : {
       "localizations" : {
         "en" : {
@@ -643,11 +656,15 @@
       },
       "shouldTranslate" : false
     },
-    "→" : {},
+    "→" : {
+
+    },
     "±" : {
       "shouldTranslate" : false
     },
-    "±20%" : {},
+    "±20%" : {
+
+    },
     "×" : {
       "shouldTranslate" : false
     },
@@ -685,13 +702,21 @@
         }
       }
     },
-    "×%@" : {},
+    "×%@" : {
+
+    },
     "=" : {
       "shouldTranslate" : false
     },
-    "≥ 0 K" : {},
-    "⚠️ Values are too close to zero — cannot divide." : {},
-    "🇩🇪" : {},
+    "≥ 0 K" : {
+
+    },
+    "⚠️ Values are too close to zero — cannot divide." : {
+
+    },
+    "🇩🇪" : {
+
+    },
     "🎂 in %lld days" : {
       "comment" : "Age pill: days until next birthday (cake emoji)",
       "localizations" : {
@@ -1598,6 +1623,40 @@
         }
       }
     },
+    "Active" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivo"
+          }
+        }
+      }
+    },
     "Add" : {
       "comment" : "Button: add calendar event",
       "localizations" : {
@@ -2013,7 +2072,9 @@
         }
       }
     },
-    "Allow camera access to scan barcodes and QR codes." : {},
+    "Allow camera access to scan barcodes and QR codes." : {
+
+    },
     "Amount" : {
       "comment" : "Currency converter: input amount label",
       "localizations" : {
@@ -3881,8 +3942,12 @@
         }
       }
     },
-    "Camera access required" : {},
-    "Camera Access Required" : {},
+    "Camera access required" : {
+
+    },
+    "Camera Access Required" : {
+
+    },
     "Cancel" : {
       "localizations" : {
         "da" : {
@@ -4472,6 +4537,40 @@
     },
     "CMYK (%)" : {
       "shouldTranslate" : false
+    },
+    "CO₂ Emissions" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CO₂-emissioner"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CO₂-Emissionen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emisiones de CO₂"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Émissions de CO₂"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emissioni di CO₂"
+          }
+        }
+      }
     },
     "Coin" : {
       "localizations" : {
@@ -5876,16 +5975,16 @@
     },
     "Daily Energy Expenditure" : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Täglicher Energiebedarf"
-          }
-        },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dagligt energiforbrug"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Täglicher Energiebedarf"
           }
         },
         "es" : {
@@ -6576,6 +6675,40 @@
     "dict.leo.org" : {
       "shouldTranslate" : false
     },
+    "Diesel" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesel"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diésel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesel"
+          }
+        }
+      }
+    },
     "Digit" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6782,7 +6915,9 @@
         }
       }
     },
-    "Distribution" : {},
+    "Distribution" : {
+
+    },
     "Done" : {
       "comment" : "Dismiss button in About sheet",
       "localizations" : {
@@ -7276,7 +7411,9 @@
         }
       }
     },
-    "Enter any 2 values to calculate the remaining" : {},
+    "Enter any 2 values to calculate the remaining" : {
+
+    },
     "Enter any 2 values to solve" : {
       "localizations" : {
         "da" : {
@@ -7586,6 +7723,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Titolo evento"
+          }
+        }
+      }
+    },
+    "Examples: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eksempler: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beispiele: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejemplos: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exemples: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esempi: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
           }
         }
       }
@@ -9081,16 +9252,16 @@
     },
     "Fuel Type" : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kraftstofftyp"
-          }
-        },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brændstoftype"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kraftstofftyp"
           }
         },
         "es" : {
@@ -9976,6 +10147,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alogeno"
+          }
+        }
+      }
+    },
+    "Hard exercise 6–7 days/week" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hård motion 6–7 dage/uge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensives Training 6–7 Tage/Woche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejercicio intenso 6–7 días/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice intense 6–7 jours/semaine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizio intenso 6–7 giorni/settimana"
           }
         }
       }
@@ -11276,16 +11481,16 @@
     },
     "Invalid formula" : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ungültige Formel"
-          }
-        },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ugyldig formel"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungültige Formel"
           }
         },
         "es" : {
@@ -11308,7 +11513,9 @@
         }
       }
     },
-    "Invalid hex (#RRGGBB)" : {},
+    "Invalid hex (#RRGGBB)" : {
+
+    },
     "Invalid number" : {
       "comment" : "Roman numerals validation error",
       "localizations" : {
@@ -11346,6 +11553,40 @@
     },
     "iOS %@" : {
       "shouldTranslate" : false
+    },
+    "IQR" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQR"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIC"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQR"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQR"
+          }
+        }
+      }
     },
     "IT↔DE" : {
       "shouldTranslate" : false
@@ -11991,6 +12232,40 @@
         }
       }
     },
+    "Light exercise 1–3 days/week" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let motion 1–3 dage/uge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leichte Bewegung 1–3 Tage/Woche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejercicio ligero 1–3 días/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice léger 1–3 jours/semaine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizio leggero 1–3 giorni/settimana"
+          }
+        }
+      }
+    },
     "Light jacket recommended" : {
       "comment" : "Cool advisory",
       "localizations" : {
@@ -12022,6 +12297,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giacca leggera consigliata"
+          }
+        }
+      }
+    },
+    "Lightly Active" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let aktiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leicht aktiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ligeramente activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Légèrement actif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggermente attivo"
           }
         }
       }
@@ -12160,6 +12469,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Litri"
+          }
+        }
+      }
+    },
+    "Little or no exercise" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lidt eller ingen motion"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenig oder keine Bewegung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poco o ningún ejercicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Peu ou pas d'exercice"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poco o nessun esercizio"
           }
         }
       }
@@ -12506,7 +12849,43 @@
         }
       }
     },
-    "Looking up product…" : {},
+    "Looking up product…" : {
+
+    },
+    "LPG" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LPG"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flüssiggas"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GLP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPL"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GPL"
+          }
+        }
+      }
+    },
     "LUNAR CYCLE" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13243,7 +13622,9 @@
         }
       }
     },
-    "Min must be less than or equal to Max" : {},
+    "Min must be less than or equal to Max" : {
+
+    },
     "Minimum" : {
       "comment" : "Statistical minimum label",
       "localizations" : {
@@ -13314,6 +13695,74 @@
         }
       }
     },
+    "Moderate exercise 3–5 days/week" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderat motion 3–5 dage/uge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mäßige Bewegung 3–5 Tage/Woche"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejercicio moderado 3–5 días/semana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice modéré 3–5 jours/semaine"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizio moderato 3–5 giorni/settimana"
+          }
+        }
+      }
+    },
+    "Moderately Active" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderat aktiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mäßig aktiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderadamente activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modérément actif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moderatamente attivo"
+          }
+        }
+      }
+    },
     "Modes" : {
       "comment" : "Statistical modes label (plural)",
       "localizations" : {
@@ -13351,16 +13800,16 @@
     },
     "Molar Mass Calculator" : {
       "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Molmassen-Rechner"
-          }
-        },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Molmasse-beregner"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Molmassen-Rechner"
           }
         },
         "es" : {
@@ -13379,6 +13828,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calcolatore di massa molare"
+          }
+        }
+      }
+    },
+    "Molar mass is the mass of one mole (6.022 × 10²³ particles) of a substance. Enter a formula to calculate the total mass in g/mol from standard atomic weights." : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Molmassen er massen af én mol (6,022 × 10²³ partikler) af et stof. Indtast en formel for at beregne den samlede masse i g/mol fra atomvægte."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Molmasse ist die Masse eines Mols (6,022 × 10²³ Teilchen) einer Substanz. Formel eingeben, um die Gesamtmasse in g/mol aus Atomgewichten zu berechnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La masa molar es la masa de un mol (6,022 × 10²³ partículas) de una sustancia. Introduce una fórmula para calcular la masa total en g/mol a partir de pesos atómicos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La masse molaire est la masse d'une mole (6,022 × 10²³ particules) d'une substance. Entrez une formule pour calculer la masse totale en g/mol à partir des masses atomiques."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La massa molare è la massa di una mole (6,022 × 10²³ particelle) di una sostanza. Inserisci una formula per calcolare la massa totale in g/mol dai pesi atomici."
           }
         }
       }
@@ -13940,7 +14423,9 @@
         }
       }
     },
-    "N/A" : {},
+    "N/A" : {
+
+    },
     "Name, symbol, or atomic number" : {
       "localizations" : {
         "da" : {
@@ -14772,7 +15257,9 @@
         }
       }
     },
-    "Nutri-Score %@" : {},
+    "Nutri-Score %@" : {
+
+    },
     "Obese" : {
       "localizations" : {
         "da" : {
@@ -14807,7 +15294,9 @@
         }
       }
     },
-    "of" : {},
+    "of" : {
+
+    },
     "Ohm's Law" : {
       "localizations" : {
         "da" : {
@@ -15746,6 +16235,40 @@
         }
       }
     },
+    "Petrol" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzin"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gasolina"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benzina"
+          }
+        }
+      }
+    },
     "Phone Number" : {
       "comment" : "QR code contact form: phone field label",
       "localizations" : {
@@ -16231,8 +16754,12 @@
         }
       }
     },
-    "Product Info" : {},
-    "Product not found in Open Food Facts" : {},
+    "Product Info" : {
+
+    },
+    "Product not found in Open Food Facts" : {
+
+    },
     "Public & school holidays" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -16402,6 +16929,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Festività e vacanze scolastiche"
+          }
+        }
+      }
+    },
+    "Q1 (25%)" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q1 (25%)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q1 (25%)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q1 (25%)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q1 (25%)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q1 (25%)"
+          }
+        }
+      }
+    },
+    "Q3 (75%)" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q3 (75%)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q3 (75%)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q3 (75%)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q3 (75%)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Q3 (75%)"
           }
         }
       }
@@ -17246,7 +17841,9 @@
         }
       }
     },
-    "Result ready" : {},
+    "Result ready" : {
+
+    },
     "Results" : {
       "comment" : "Tip splitter: results section header",
       "localizations" : {
@@ -17809,8 +18406,12 @@
         }
       }
     },
-    "Scan History" : {},
-    "Scanned Result" : {},
+    "Scan History" : {
+
+    },
+    "Scanned Result" : {
+
+    },
     "School Holidays" : {
       "localizations" : {
         "da" : {
@@ -18121,6 +18722,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sicurezza"
+          }
+        }
+      }
+    },
+    "Sedentary" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stillesiddende"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzend"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sedentario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sédentaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sedentario"
           }
         }
       }
@@ -18544,7 +19179,9 @@
         }
       }
     },
-    "Share Summary" : {},
+    "Share Summary" : {
+
+    },
     "Shrinking, left-lit sliver" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20570,18 +21207,52 @@
         }
       }
     },
-    "Unknown element: %@" : {
+    "Unknown" : {
       "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukendt"
+          }
+        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unbekanntes Element: %@"
+            "value" : "Unbekannt"
           }
         },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconocido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inconnu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sconosciuto"
+          }
+        }
+      }
+    },
+    "Unknown element: %@" : {
+      "localizations" : {
         "da" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukendt element: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekanntes Element: %@"
           }
         },
         "es" : {
@@ -20712,7 +21383,9 @@
         }
       }
     },
-    "v%@" : {},
+    "v%@" : {
+
+    },
     "Valid range: 1 (I) to 3999 (MMMCMXCIX)" : {
       "localizations" : {
         "da" : {
@@ -20955,6 +21628,40 @@
         }
       }
     },
+    "Very Active" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meget aktiv"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehr aktiv"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muy activo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Très actif"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Molto attivo"
+          }
+        }
+      }
+    },
     "Very Cold" : {
       "comment" : "Wind chill comfort level",
       "localizations" : {
@@ -20986,6 +21693,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Molto freddo"
+          }
+        }
+      }
+    },
+    "Very hard exercise, physical job" : {
+      "localizations" : {
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meget hård motion, fysisk arbejde"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sehr intensives Training, körperliche Arbeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejercicio muy intenso, trabajo físico"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercice très intense, travail physique"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esercizio molto intenso, lavoro fisico"
           }
         }
       }
@@ -21934,7 +22675,9 @@
         }
       }
     },
-    "WPA password must be at least 8 characters" : {},
+    "WPA password must be at least 8 characters" : {
+
+    },
     "WPA/WPA2" : {
       "comment" : "QR code WiFi security type — technical standard name, not translated",
       "shouldTranslate" : false
@@ -22354,686 +23097,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ω → Colori"
-          }
-        }
-      }
-    },
-    "Petrol" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benzin"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benzin"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gasolina"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essence"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Benzina"
-          }
-        }
-      }
-    },
-    "Diesel" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesel"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesel"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diésel"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesel"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesel"
-          }
-        }
-      }
-    },
-    "LPG" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flüssiggas"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LPG"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GLP"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GPL"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "GPL"
-          }
-        }
-      }
-    },
-    "CO₂ Emissions" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CO₂-Emissionen"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CO₂-emissioner"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emisiones de CO₂"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Émissions de CO₂"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emissioni di CO₂"
-          }
-        }
-      }
-    },
-    "Sedentary" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sitzend"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stillesiddende"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sedentario"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sédentaire"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sedentario"
-          }
-        }
-      }
-    },
-    "Lightly Active" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leicht aktiv"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let aktiv"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ligeramente activo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Légèrement actif"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leggermente attivo"
-          }
-        }
-      }
-    },
-    "Moderately Active" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mäßig aktiv"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moderat aktiv"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moderadamente activo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modérément actif"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moderatamente attivo"
-          }
-        }
-      }
-    },
-    "Active" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktiv"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktiv"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actif"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Attivo"
-          }
-        }
-      }
-    },
-    "Very Active" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sehr aktiv"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meget aktiv"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muy activo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Très actif"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Molto attivo"
-          }
-        }
-      }
-    },
-    "Little or no exercise" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenig oder keine Bewegung"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lidt eller ingen motion"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poco o ningún ejercicio"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Peu ou pas d'exercice"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poco o nessun esercizio"
-          }
-        }
-      }
-    },
-    "Light exercise 1–3 days/week" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leichte Bewegung 1–3 Tage/Woche"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Let motion 1–3 dage/uge"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ejercicio ligero 1–3 días/semana"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exercice léger 1–3 jours/semaine"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esercizio leggero 1–3 giorni/settimana"
-          }
-        }
-      }
-    },
-    "Moderate exercise 3–5 days/week" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mäßige Bewegung 3–5 Tage/Woche"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moderat motion 3–5 dage/uge"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ejercicio moderado 3–5 días/semana"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exercice modéré 3–5 jours/semaine"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esercizio moderato 3–5 giorni/settimana"
-          }
-        }
-      }
-    },
-    "Hard exercise 6–7 days/week" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Intensives Training 6–7 Tage/Woche"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hård motion 6–7 dage/uge"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ejercicio intenso 6–7 días/semana"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exercice intense 6–7 jours/semaine"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esercizio intenso 6–7 giorni/settimana"
-          }
-        }
-      }
-    },
-    "Very hard exercise, physical job" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sehr intensives Training, körperliche Arbeit"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meget hård motion, fysisk arbejde"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ejercicio muy intenso, trabajo físico"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exercice très intense, travail physique"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esercizio molto intenso, lavoro fisico"
-          }
-        }
-      }
-    },
-    "Q1 (25%)" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q1 (25%)"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q1 (25%)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q1 (25%)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q1 (25%)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q1 (25%)"
-          }
-        }
-      }
-    },
-    "Q3 (75%)" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q3 (75%)"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q3 (75%)"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q3 (75%)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q3 (75%)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Q3 (75%)"
-          }
-        }
-      }
-    },
-    "IQR" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IQR"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IQR"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RIC"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IQR"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "IQR"
-          }
-        }
-      }
-    },
-    "Unknown" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unbekannt"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukendt"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Desconocido"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inconnu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sconosciuto"
-          }
-        }
-      }
-    },
-    "Molar mass is the mass of one mole (6.022 × 10²³ particles) of a substance. Enter a formula to calculate the total mass in g/mol from standard atomic weights." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Molmasse ist die Masse eines Mols (6,022 × 10²³ Teilchen) einer Substanz. Formel eingeben, um die Gesamtmasse in g/mol aus Atomgewichten zu berechnen."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Molmassen er massen af én mol (6,022 × 10²³ partikler) af et stof. Indtast en formel for at beregne den samlede masse i g/mol fra atomvægte."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La masa molar es la masa de un mol (6,022 × 10²³ partículas) de una sustancia. Introduce una fórmula para calcular la masa total en g/mol a partir de pesos atómicos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La masse molaire est la masse d'une mole (6,022 × 10²³ particules) d'une substance. Entrez une formule pour calculer la masse totale en g/mol à partir des masses atomiques."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La massa molare è la massa di una mole (6,022 × 10²³ particelle) di una sostanza. Inserisci una formula per calcolare la massa totale in g/mol dai pesi atomici."
-          }
-        }
-      }
-    },
-    "Examples: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beispiele: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eksempler: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ejemplos: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Exemples: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esempi: H₂O, NaCl, C₆H₁₂O₆, Ca(OH)₂"
           }
         }
       }

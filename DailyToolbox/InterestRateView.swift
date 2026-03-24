@@ -145,7 +145,7 @@ struct InterestRateView: View {
     // MARK: Helpers
 
     private func sanitize(_ s: String) -> String {
-        s.replacingOccurrences(of: ",", with: ".")
+        s.replacing(",", with: ".")
     }
 
     private var rateValue: Double? { Double(sanitize(rateText)) }
@@ -164,7 +164,7 @@ struct InterestRateView: View {
         var solved: InterestField? = nil
 
         // Interest + Capital → Rate
-        if let zi = z, let ka = k, rateText.trimmingCharacters(in: .whitespaces).isEmpty {
+        if let zi = z, let ka = k, ka != 0, rateText.trimmingCharacters(in: .whitespaces).isEmpty {
             let ir = InterestRate(zinsen: zi, kapital: ka)
             withAnimation(.spring(response: 0.35, dampingFraction: 0.72)) {
                 rateText    = ir.zinssatzToString
@@ -172,7 +172,7 @@ struct InterestRateView: View {
             }
         }
         // Interest + Rate → Capital
-        else if let zi = z, let ra = r, capitalText.trimmingCharacters(in: .whitespaces).isEmpty {
+        else if let zi = z, let ra = r, ra != 0, capitalText.trimmingCharacters(in: .whitespaces).isEmpty {
             let ir = InterestRate(zinsen: zi, zinssatz: ra)
             withAnimation(.spring(response: 0.35, dampingFraction: 0.72)) {
                 capitalText = ir.kapitalToString
@@ -404,7 +404,7 @@ struct InterestRateView: View {
                     .foregroundStyle(Color.primary)
                     .tint(fieldAccent(field))
                     .onChange(of: text.wrappedValue) { _, newVal in
-                        text.wrappedValue = newVal.replacingOccurrences(of: ",", with: ".")
+                        text.wrappedValue = newVal.replacing(",", with: ".")
                         solvedField = nil
                         calculate()
                     }

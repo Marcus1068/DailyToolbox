@@ -139,7 +139,7 @@ struct UnitConverterView: View {
     // MARK: Helpers
 
     private func numericOnly(_ s: String) -> String {
-        let normalized = s.replacingOccurrences(of: ",", with: ".")
+        let normalized = s.replacing(",", with: ".")
         var dotSeen = false
         return String(normalized.filter { c in
             if c == "." {
@@ -154,7 +154,7 @@ struct UnitConverterView: View {
         guard value != 0 else { return "" }
         let absVal = abs(value)
         if absVal >= 0.001 && absVal < 1_000_000_000 {
-            return String(format: "%.8g", value)
+            return value.formatted(.number.grouping(.never).precision(.significantDigits(1...8)))
         }
         return String(format: "%.4e", value)
     }

@@ -128,9 +128,9 @@ struct BMIView: View {
     private var weightPlaceholder: LocalizedStringKey { units == .metric ? "70" : "154" }
 
     private func calculate() {
-        let age  = Double(ageText.replacingOccurrences(of: ",", with: "."))    ?? 0
-        let hRaw = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let wRaw = Double(weightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let age  = Double(ageText.replacing(",", with: "."))    ?? 0
+        let hRaw = Double(heightText.replacing(",", with: ".")) ?? 0
+        let wRaw = Double(weightText.replacing(",", with: ".")) ?? 0
         guard hRaw > 0, wRaw > 0 else { result = nil; return }
         let heightM  = units == .metric ? hRaw / 100.0 : hRaw * 0.3048
         let weightKg = units == .metric ? wRaw : wRaw * 0.453592

@@ -178,7 +178,7 @@ struct CurrencyConverterView: View {
     private var currencies: [String] { cvt?.getCurrencyStrings() ?? [] }
 
     private var sanitized: String {
-        amountText.replacingOccurrences(of: ",", with: ".")
+        amountText.replacing(",", with: ".")
     }
 
     private var result: Double? {
@@ -369,7 +369,7 @@ struct CurrencyConverterView: View {
                 ForEach(historyEntries) { entry in
                     Button {
                         withAnimation(.spring(response: 0.3)) {
-                            amountText   = String(format: "%g", entry.amount)
+                            amountText   = entry.amount.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
                             fromCurrency = entry.fromCode
                             toCurrency   = entry.toCode
                         }
@@ -503,7 +503,7 @@ struct CurrencyConverterView: View {
                     .foregroundStyle(Color.primary)
                     .tint(purpleAccent)
                     .onChange(of: amountText) { _, val in
-                        amountText = val.replacingOccurrences(of: ",", with: ".")
+                        amountText = val.replacing(",", with: ".")
                     }
 
                 Text(fromCurrency)
@@ -666,8 +666,8 @@ struct CurrencyConverterView: View {
                         Image(systemName: up ? "arrow.up.right" : "arrow.down.right")
                             .font(.caption2.weight(.bold))
                         let delta = last - first
-                        Text(delta >= 0 ? "+\(String(format: "%.4f", delta))"
-                                        : String(format: "%.4f", delta))
+                        Text(delta >= 0 ? "+\(delta.formatted(.number.precision(.fractionLength(4))))"
+                                        : delta.formatted(.number.precision(.fractionLength(4))))
                             .font(.caption2.weight(.semibold).monospacedDigit())
                     }
                     .foregroundStyle(up ? Color.green : Color.red)
@@ -683,12 +683,12 @@ struct CurrencyConverterView: View {
                     )
                     .frame(height: 52)
                     .overlay(alignment: .bottomLeading) {
-                        Text(String(format: "%.4f", lo))
+                        Text(lo.formatted(.number.precision(.fractionLength(4))))
                             .font(.system(size: 8, weight: .medium).monospacedDigit())
                             .foregroundStyle(Color.primary.opacity(0.45))
                     }
                     .overlay(alignment: .topLeading) {
-                        Text(String(format: "%.4f", hi))
+                        Text(hi.formatted(.number.precision(.fractionLength(4))))
                             .font(.system(size: 8, weight: .medium).monospacedDigit())
                             .foregroundStyle(Color.primary.opacity(0.45))
                     }

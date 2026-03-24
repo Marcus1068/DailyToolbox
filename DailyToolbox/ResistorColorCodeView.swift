@@ -421,7 +421,7 @@ struct ResistorColorCodeView: View {
 
     private func reverseLookup() {
         guard !reverseText.isEmpty,
-              let textVal = Double(reverseText.replacingOccurrences(of: ",", with: "."))
+              let textVal = Double(reverseText.replacing(",", with: "."))
         else { reverseValid = nil; return }
         let ohms = textVal * reverseUnit.factor
         guard ohms > 0 else { reverseValid = false; return }

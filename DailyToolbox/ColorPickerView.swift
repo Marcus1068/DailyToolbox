@@ -113,7 +113,7 @@ struct ColorPickerView: View {
     }
 
     private func numericOnly(_ s: String) -> String {
-        let normalized = s.replacingOccurrences(of: ",", with: ".")
+        let normalized = s.replacing(",", with: ".")
         var dotSeen = false
         return String(normalized.filter { c in
             if c == "." {
@@ -170,9 +170,9 @@ struct ColorPickerView: View {
             var h: CGFloat = 0, s: CGFloat = 0, br: CGFloat = 0
             UIColor(red: r, green: g, blue: b, alpha: 1)
                 .getHue(&h, saturation: &s, brightness: &br, alpha: nil)
-            hueText = String(format: "%.1f", h  * 360)
-            satText = String(format: "%.1f", s  * 100)
-            briText = String(format: "%.1f", br * 100)
+            hueText = Double(h  * 360).formatted(.number.grouping(.never).precision(.fractionLength(1)))
+            satText = Double(s  * 100).formatted(.number.grouping(.never).precision(.fractionLength(1)))
+            briText = Double(br * 100).formatted(.number.grouping(.never).precision(.fractionLength(1)))
         }
 
         if group != "cmyk" {
@@ -180,10 +180,10 @@ struct ColorPickerView: View {
             if k >= 1.0 {
                 cyanText = "0.0"; magText = "0.0"; yellowText = "0.0"; blackText = "100.0"
             } else {
-                cyanText   = String(format: "%.1f", (1 - r - k) / (1 - k) * 100)
-                magText    = String(format: "%.1f", (1 - g - k) / (1 - k) * 100)
-                yellowText = String(format: "%.1f", (1 - b - k) / (1 - k) * 100)
-                blackText  = String(format: "%.1f", k * 100)
+                cyanText   = Double((1 - r - k) / (1 - k) * 100).formatted(.number.grouping(.never).precision(.fractionLength(1)))
+                magText    = Double((1 - g - k) / (1 - k) * 100).formatted(.number.grouping(.never).precision(.fractionLength(1)))
+                yellowText = Double((1 - b - k) / (1 - k) * 100).formatted(.number.grouping(.never).precision(.fractionLength(1)))
+                blackText  = Double(k * 100).formatted(.number.grouping(.never).precision(.fractionLength(1)))
             }
         }
     }

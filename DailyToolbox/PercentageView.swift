@@ -91,7 +91,7 @@ struct PercentageView: View {
 
     /// Allow digits and at most one decimal point; replace comma with dot.
     private func numericOnly(_ s: String) -> String {
-        let normalized = s.replacingOccurrences(of: ",", with: ".")
+        let normalized = s.replacing(",", with: ".")
         var dotSeen = false
         return String(normalized.filter { c in
             if c == "." {

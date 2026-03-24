@@ -1,131 +1,88 @@
 # DailyToolbox
 
-A collection of **24 useful everyday tools** for iPhone, iPad and Mac (Catalyst), built entirely with **SwiftUI** and the **iOS 26 Liquid Glass** design system.
-
----
+A collection of everyday utility tools for iPhone, iPad, and Mac (Catalyst), built entirely with SwiftUI and the iOS 26 Liquid Glass design system.
 
 ## Tools
 
-| Category | Tool | Description |
-|---|---|---|
-| **Numbers** | Percentage | Base & rate calculator |
-| | Currency Converter | Live exchange rates (persistent selection) |
-| | Tip Splitter | Bill split & tip calculator |
-| | Unit Converter | Length · Weight · Volume · Temperature |
-| | Number Bases | Hex · Dec · Bin converter |
-| | Interest Rate | Compound & simple interest |
-| | Roman Numerals | Bi-directional Dec ↔ Roman |
-| | BMI Calculator | Body Mass Index with health ranges |
-| | Loan Calculator | Monthly payment & amortization |
-| **Science** | Ohm's Law | Voltage · Current · Resistance · Power |
-| | Color Picker & Converter | HEX · RGB · HSB · CMYK |
-| | Area & Volume | Shapes: square, circle, cube, sphere … |
-| **Tools** | QR Code Generator | URL · Text · WiFi · Contact · Email (persistent) |
-| | Aspect Ratio | Scale & ratio calculator |
-| | Randomizer | Coin flip · Dice · Custom range |
-| | Fuel Cost | Trip cost from consumption & price |
-| | German Holidays | Public & school holidays for all 16 states (persistent) |
-| | Calendar | Date difference & countdown |
-| | Translation | dict.leo.org dictionary |
-| | Horizon | Visibility range via GPS |
-| **Performance** | Benchmark | CPU/memory device speed |
-| | Power Consumption | Watts & electricity cost |
-| **App** | About | App info & feedback |
+### Numbers
+| Tool | Description |
+|------|-------------|
+| Percentage | Base & rate calculations |
+| Currency | Live exchange rates |
+| Number Bases | Hex · Dec · Bin converter |
+| Interest Rate | Compound & simple interest |
+| Roman Numerals | Bi-directional Dec ↔ Roman |
+| Loan Calculator | Monthly payment & total interest |
+| BMI Calculator | BMI · BMR · Ideal weight |
+| Statistics | Mean · Median · Standard deviation |
 
----
+### Conversions
+| Tool | Description |
+|------|-------------|
+| Temperature | °C · °F · K |
+| Unit Converter | Length · Weight · Volume · Speed |
+| Power | Watts & electricity cost |
+| Translation | Dictionary lookup via dict.leo.org |
+| Color Picker | HEX · RGB · HSB · CMYK |
+| Area & Volume | Shapes & formulas |
+| Aspect Ratio | Scale & ratio calculator |
 
-## What's New in v2.0
+### Science
+| Tool | Description |
+|------|-------------|
+| Moon Phase | Lunar cycle & illumination |
+| Resistor Color Code | 4-band & 5-band decoder |
+| Ohm's Law | V · I · R · P calculator |
+| Periodic Table | 118 elements · Groups & periods |
 
-### Complete UIKit → SwiftUI Rewrite
-Every screen has been rebuilt from the ground up using SwiftUI with the **iOS 26 Liquid Glass** design system (`GlassEffectContainer`, `.glassEffect()`, `.buttonStyle(.glass)`).
+### Tools
+| Tool | Description |
+|------|-------------|
+| Holidays | Public holidays for DE · AT · CH · FR · IT · DK |
+| Fuel Cost | Trip consumption & price calculator |
+| Randomizer | Coin · Dice · Number · List |
+| Tip Splitter | Bill & tip per person |
+| QR Code | URL · Text · WiFi · Contact generator |
+| Barcode Scanner | EAN · QR · Code 128 |
+| Calendar | Date difference & calculations |
+| Horizon | Visibility range from elevation |
+| Sunrise & Sunset | Solar times & golden hour |
+| Wind Chill | Feels-like temperature & heat index |
+| Benchmark | Device CPU speed test |
 
-- **Animated splash screen** — SwiftUI `MeshGradient` launch experience
-- **Home grid** — adaptive `LazyVGrid` with glassmorphic tool cards, coloured icon badges and section headers
-- **Pure SwiftUI app lifecycle** — `@main DailyToolboxApp`, no `SceneDelegate`, no storyboard navigation
-- **Adaptive navigation** — `NavigationSplitView` on iPad/Mac, `NavigationStack` on iPhone
-- **Swift 6 strict concurrency** — zero warnings, zero errors
-- **String Catalog localisation** — English, German, Italian, Spanish, Danish, French
+## Features
 
-### New Tools (v2.0beta2 → v2.0rc)
-
-| Tool | Highlights |
-|---|---|
-| **Tip Splitter** | Per-person amount, custom tip %, rounding |
-| **Unit Converter** | 6 categories, live conversion |
-| **BMI Calculator** | Visual health-range bar |
-| **Loan Calculator** | Monthly payment, total interest, amortisation table |
-| **Fuel Cost** | Distance · consumption · price, km & miles |
-| **Ohm's Law** | Solve for any of V, I, R, P |
-| **Color Picker & Converter** | System color wheel + HEX/RGB/HSB/CMYK output |
-| **Area & Volume** | 8 shapes, metric & imperial |
-| **QR Code Generator** | 5 modes, share sheet, persistent inputs |
-| **Aspect Ratio Calculator** | Constrained resize, ratio lock |
-| **Randomizer** | Coin flip, 4 dice types, custom min/max |
-| **German Holidays** | Live data from feiertage-api.de + ferien-api.de, all 16 Bundesländer, persistent state & year |
-
-### Input Persistence
-User inputs are remembered across app launches via `@AppStorage`:
-- **QR Code** — active tab, all text fields, WiFi credentials, contact details
-- **Currency Converter** — from/to currency selection, amount
-- **German Holidays** — selected Bundesland, selected year
-
-### Per-screen Design Highlights
-Each tool has a unique `MeshGradient` colour palette:
-
-| Screen | Palette |
-|---|---|
-| About | Deep blue / violet |
-| Percentage | Teal / cyan |
-| Currency Converter | Indigo / purple |
-| Tip Splitter | Rose / pink |
-| Unit Converter | Sky blue |
-| Temperature | Ember / rust |
-| Number Bases | Midnight navy |
-| Interest Rate | Emerald green |
-| BMI Calculator | Blue / teal |
-| Loan Calculator | Deep indigo |
-| Fuel Cost | Forest green |
-| Ohm's Law | Electric blue |
-| Color Picker | Prism / rainbow |
-| Area & Volume | Stone / slate |
-| QR Code | Neutral charcoal |
-| Aspect Ratio | Deep violet |
-| Randomizer | Midnight blue / gold |
-| German Holidays | Dark navy / gold |
-| Horizon | Midnight ocean |
-| Calendar | Deep purple |
-| Power Consumption | Dark charcoal / amber |
-| Roman Numerals | Crimson / burgundy |
-| Benchmark | Deep-space navy |
-| Home grid | Midnight aurora |
-
----
+- **Favorites** — long-press any tool card to pin it to a Favorites section at the top
+- **Search** — find tools instantly from the navigation bar
+- **Appearance** — Light, Dark, or System mode, selectable in the About screen
+- **Localization** — full string catalog with multi-language support (English, German, French, Italian, Spanish, Danish)
+- **Mac Catalyst** — runs natively on macOS via Catalyst with a menu bar
+- **Input persistence** — key inputs (currency selection, QR code content, holiday region) are remembered across launches
 
 ## Requirements
 
-- **iOS / iPadOS 26+**
-- **Xcode 26+**
-- Swift 6
-
----
+- iOS 26.0+ / macOS (via Catalyst)
+- Xcode 26+
+- Swift 6.2+
 
 ## Architecture
 
 ```
-DailyToolboxApp   @main SwiftUI App entry point
-ContentView       Root navigation (NavigationSplitView / NavigationStack)
-MasterView        Home grid — ToolItem/ToolSection data model
-*View.swift       One file per tool screen (24 tools)
-AppDelegate       iCloud KV store + Mac Catalyst menu bar
-MenuController    Mac Catalyst menu bar (macCatalyst only)
-Global            App-wide string & URL constants
-DeviceInfo        OS/device info via Foundation (no UIKit)
-MyExtensions      Bundle, Date, Array, Locale helpers
+DailyToolboxApp     @main SwiftUI app entry point
+ContentView         Root navigation (NavigationSplitView on iPad/Mac, NavigationStack on iPhone)
+MasterView          Home grid — ToolItem / ToolSection catalogue
+*View.swift         One file per tool screen
+AppDelegate         iCloud KV store + Mac Catalyst menu bar
+MenuController      Mac Catalyst menu bar (macCatalyst only)
+Global              App-wide constants
+MyExtensions        Bundle, Date, Array, Locale helpers
 ```
 
----
+## Building
+
+Open `DailyToolbox.xcodeproj` in Xcode and run the **DailyToolbox** scheme on your device or simulator.
 
 ## License
 
-Apache License 2.0 — © 2020–2026 Marcus Deuß
-
+Apache License 2.0 — © 2020–2026 Marcus Deuß  
+<https://github.com/Marcus1068/DailyToolbox>

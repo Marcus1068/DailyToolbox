@@ -80,7 +80,7 @@ private struct CalcResult {
         if abs(v) >= 1e6 || (abs(v) < 0.001 && abs(v) > 0) {
             return String(format: "%.4e", v)
         }
-        return String(format: "%.6g", v)
+        return v.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
 }
 
@@ -122,8 +122,8 @@ struct AreaVolumeView: View {
     }
 
     private func calculate() {
-        let v1 = Double(field1.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let v2 = Double(field2.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let v1 = Double(field1.replacing(",", with: ".")) ?? 0
+        let v2 = Double(field2.replacing(",", with: ".")) ?? 0
         guard v1 > 0 else { result = nil; return }
 
         switch shape {

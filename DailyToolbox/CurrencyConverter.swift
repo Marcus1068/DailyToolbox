@@ -56,7 +56,6 @@ private let xmlFile: String = "https://www.ecb.europa.eu/stats/eurofxref/eurofxr
 class CurrencyConverter: NSObject, XMLParserDelegate {
     
     // variables
-    private var elementName: String = String()
     private var currency = String()
     private var rate = String()
     private var lastUpdate = String()
@@ -165,7 +164,6 @@ class CurrencyConverter: NSObject, XMLParserDelegate {
                 rate = tag
             }
         }
-        self.elementName = elementName
     }
 
     func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {
@@ -176,8 +174,6 @@ class CurrencyConverter: NSObject, XMLParserDelegate {
         }
     }
 
-    func parser(_ parser: XMLParser, foundCharacters string: String) {}
-        
     func parser(_ parser: XMLParser, parseErrorOccurred parseError: Error) {
         print("XML Parser failure error: ", parseError)
     }

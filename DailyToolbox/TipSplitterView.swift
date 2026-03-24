@@ -37,7 +37,7 @@ struct TipSplitterView: View {
     // MARK: Computed
 
     private var bill: Double? {
-        Double(billText.replacingOccurrences(of: ",", with: "."))
+        Double(billText.replacing(",", with: "."))
     }
 
     private var tipAmount: Double { (bill ?? 0) * tipPercent / 100 }
@@ -60,20 +60,12 @@ struct TipSplitterView: View {
         return parts.joined(separator: " · ")
     }
 
-    private let currencyFormatter: NumberFormatter = {
-        let f = NumberFormatter()
-        f.numberStyle = .currency
-        f.locale = Locale.current
-        f.maximumFractionDigits = 2
-        return f
-    }()
-
     private func formatCurrency(_ value: Double) -> String {
-        currencyFormatter.string(from: NSNumber(value: value)) ?? String(format: "%.2f", value)
+        value.formatted(.currency(code: Locale.current.currency?.identifier ?? "USD"))
     }
 
     private func numericOnly(_ s: String) -> String {
-        let normalized = s.replacingOccurrences(of: ",", with: ".")
+        let normalized = s.replacing(",", with: ".")
         var dotSeen = false
         return String(normalized.filter { c in
             if c == "." {
@@ -195,7 +187,7 @@ struct TipSplitterView: View {
                 .foregroundStyle(Color(red: 1.00, green: 0.82, blue: 0.35).opacity(0.85))
 
             HStack(spacing: 10) {
-                Text(currencyFormatter.currencySymbol ?? "$")
+                Text(Locale.current.currencySymbol ?? "$")
                     .font(.title2.weight(.bold))
                     .foregroundStyle(Color.primary.opacity(0.50))
 

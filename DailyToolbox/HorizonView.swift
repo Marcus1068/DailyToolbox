@@ -42,7 +42,7 @@ final class HorizonLocationManager: NSObject {
         if !isAuthorized         { return "No Permission" }
         if isSearching           { return "Searching…" }
         if verticalAccuracy < 0  { return "Unavailable" }
-        return String(format: "±%.0f m", verticalAccuracy)
+        return "±\(verticalAccuracy.formatted(.number.precision(.fractionLength(0)))) m"
     }
 
     var accuracyColor: Color {
@@ -194,7 +194,7 @@ private struct HorizonSceneView: View {
 
                 // Distance badge
                 if distance > 0 {
-                    Text(String(format: "%.2f \(unit)", distance))
+                    Text("\(distance.formatted(.number.precision(.fractionLength(2)))) \(unit)")
                         .font(.caption.weight(.bold).monospacedDigit())
                         .foregroundStyle(Color.primary)
                         .padding(.horizontal, 10)
@@ -264,7 +264,7 @@ struct HorizonView: View {
     private var eyeLevelDisplay: String {
         guard eyeLevelMeters > 0 else { return "—" }
         let v = showMiles ? eyeLevelMeters * 3.28084 : eyeLevelMeters
-        return String(format: "%.2f", v)
+        return v.formatted(.number.precision(.fractionLength(2)))
     }
 
     // MARK: Actions
@@ -386,7 +386,7 @@ struct HorizonView: View {
                     if locationManager.isSearching {
                         Text("—  m")
                     } else {
-                        Text(String(format: "%.2f m", altitude))
+                        Text("\(altitude.formatted(.number.precision(.fractionLength(2)))) m")
                     }
                 }
                 .font(.title2.weight(.bold).monospacedDigit())
@@ -400,9 +400,7 @@ struct HorizonView: View {
                 if locationManager.authorizationStatus == .denied ||
                     locationManager.authorizationStatus == .restricted {
                     Button("Open Settings") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            Task { @MainActor in await UIApplication.shared.open(url) }
-                        }
+                        openSystemSettings(privacy: "Privacy_LocationServices")
                     }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(blueAccent)
@@ -502,7 +500,7 @@ struct HorizonView: View {
     // MARK: Result Card
 
     private var resultCard: some View {
-        let shareString = "Horizon: \(String(format: "%.2f", distanceDisplay)) \(unitLabel) · Eye level: \(eyeLevelDisplay) \(eyeLevelUnitLabel)"
+        let shareString = "Horizon: \(distanceDisplay.formatted(.number.precision(.fractionLength(2)))) \(unitLabel) · Eye level: \(eyeLevelDisplay) \(eyeLevelUnitLabel)"
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("Horizon Distance")
@@ -565,9 +563,9 @@ struct HorizonView: View {
     // MARK: Formula Card
 
     private var formulaCard: some View {
-        let altStr  = String(format: "%.2f", altitude)
-        let eyeStr  = String(format: "%.2f", eyeLevelMeters)
-        let distStr = String(format: "%.4f", distanceDisplay)
+        let altStr  = altitude.formatted(.number.precision(.fractionLength(2)))
+        let eyeStr  = eyeLevelMeters.formatted(.number.precision(.fractionLength(2)))
+        let distStr = distanceDisplay.formatted(.number.precision(.fractionLength(4)))
 
         return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {

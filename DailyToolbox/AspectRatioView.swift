@@ -65,7 +65,8 @@ private func simplifyRatio(_ w: Double, _ h: Double) -> String {
     let sw = wi / d, sh = hi / d
     // Nice display: if numbers are large, show decimal
     if sw > 999 || sh > 999 {
-        return String(format: "%.3g : %.3g", w / h, 1.0)
+        let ratio = (w / h).formatted(.number.grouping(.never).precision(.significantDigits(1...3)))
+        return "\(ratio) : 1"
     }
     return "\(sw):\(sh)"
 }
@@ -86,14 +87,14 @@ struct AspectRatioView: View {
     // MARK: Helpers
 
     private func computeRatio() {
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         ratioLabel = simplifyRatio(w, h)
     }
 
     private func solveMissing() {
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         computeRatio()
         guard w > 0 || h > 0 else { return }
 
@@ -106,8 +107,8 @@ struct AspectRatioView: View {
 
     private func applyPreset(_ p: Preset) {
         // If width is filled, solve height; if height filled, solve width; else fill both canonical
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         withAnimation(.spring(response: 0.3)) {
             if w > 0 && lockAxis == .width {
                 heightText = formatDim(w * p.h / p.w)
@@ -125,20 +126,20 @@ struct AspectRatioView: View {
     }
 
     private func solveOther() {
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         guard w > 0, h > 0 else { computeRatio(); return }
         computeRatio()
     }
 
     private func formatDim(_ v: Double) -> String {
         if v == v.rounded() { return String(Int(v)) }
-        return String(format: "%.2g", v)
+        return v.formatted(.number.grouping(.never).precision(.significantDigits(1...2)))
     }
 
     private func scaleWidth() {
-        guard let w = Double(widthText.replacingOccurrences(of: ",", with: ".")),
-              let h = Double(heightText.replacingOccurrences(of: ",", with: ".")),
+        guard let w = Double(widthText.replacing(",", with: ".")),
+              let h = Double(heightText.replacing(",", with: ".")),
               w > 0, h > 0 else { computeRatio(); return }
         computeRatio()
     }
@@ -152,16 +153,16 @@ struct AspectRatioView: View {
 
     private func onWidthChange() {
         guard focused == 1 else { return }
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         if w > 0 && h > 0 { computeRatio(); return }
         computeRatio()
     }
 
     private func onHeightChange() {
         guard focused == 2 else { return }
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         if w > 0 && h > 0 { computeRatio(); return }
         computeRatio()
     }
@@ -169,8 +170,8 @@ struct AspectRatioView: View {
     // Solve the locked axis from the other
     private func solveFromWidth() {
         guard focused == 1 else { return }
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         guard w > 0 else { computeRatio(); return }
         if h > 0 {
             computeRatio()
@@ -179,8 +180,8 @@ struct AspectRatioView: View {
 
     private func solveFromHeight() {
         guard focused == 2 else { return }
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         guard h > 0 else { computeRatio(); return }
         if w > 0 {
             computeRatio()
@@ -190,16 +191,16 @@ struct AspectRatioView: View {
     // Scale: given one side and ratio from both filled values, compute the other
     private func scaleFromWidth() {
         guard focused == 1 else { return }
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         guard w > 0, h > 0 else { computeRatio(); return }
         computeRatio()
     }
 
     private func scaleFromHeight() {
         guard focused == 2 else { return }
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         guard w > 0, h > 0 else { computeRatio(); return }
         computeRatio()
     }
@@ -362,8 +363,8 @@ struct AspectRatioView: View {
 
             // Scale button
             Button {
-                let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-                let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+                let w = Double(widthText.replacing(",", with: ".")) ?? 0
+                let h = Double(heightText.replacing(",", with: ".")) ?? 0
                 guard w > 0, h > 0 else { return }
                 // Scale the unlocked axis to match the locked one
                 if lockAxis == .height {
@@ -420,8 +421,8 @@ struct AspectRatioView: View {
     // MARK: - Ratio Result
 
     private var ratioResultCard: some View {
-        let w = Double(widthText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let h = Double(heightText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let w = Double(widthText.replacing(",", with: ".")) ?? 0
+        let h = Double(heightText.replacing(",", with: ".")) ?? 0
         let decimal = h > 0 ? String(format: "%.4g", w / h) : "–"
         let copyText = decimal != "–" ? "\(ratioLabel) · \(decimal)" : ratioLabel
 

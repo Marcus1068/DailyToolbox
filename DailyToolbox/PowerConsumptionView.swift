@@ -135,7 +135,7 @@ struct PowerConsumptionView: View {
 
     // MARK: Helpers
 
-    private func s(_ t: String) -> String { t.replacingOccurrences(of: ",", with: ".") }
+    private func s(_ t: String) -> String { t.replacing(",", with: ".") }
 
     private var cost:  Double? { Double(s(costText))  }
     private var hours: Double? { Double(s(hoursText)) }
@@ -173,7 +173,7 @@ struct PowerConsumptionView: View {
 
     private func addUserPreset() {
         guard !newName.isEmpty,
-              let w = Double(newWattsText.replacingOccurrences(of: ",", with: "."))
+              let w = Double(newWattsText.replacing(",", with: "."))
         else { return }
         var p = userPresets
         p.append(UserPreset(
@@ -372,7 +372,7 @@ struct PowerConsumptionView: View {
                         .foregroundStyle(Color.primary)
                         .tint(accent)
                         .onChange(of: text.wrappedValue) { _, new in
-                            let clean = new.replacingOccurrences(of: ",", with: ".")
+                            let clean = new.replacing(",", with: ".")
                             if clean != new { text.wrappedValue = clean }
                             onChange?()
                         }
@@ -556,7 +556,7 @@ struct PowerConsumptionView: View {
                     }
                     .disabled(
                         newName.isEmpty ||
-                        Double(newWattsText.replacingOccurrences(of: ",", with: ".")) == nil
+                        Double(newWattsText.replacing(",", with: ".")) == nil
                     )
                 }
                 ToolbarItem(placement: .cancellationAction) {

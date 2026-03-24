@@ -126,8 +126,8 @@ struct OhmsLawView: View {
 
         // Try to solve
         guard inputQueue.count == 2,
-              let v1 = Double(texts[inputQueue[0]]?.replacingOccurrences(of: ",", with: ".") ?? ""),
-              let v2 = Double(texts[inputQueue[1]]?.replacingOccurrences(of: ",", with: ".") ?? ""),
+              let v1 = Double(texts[inputQueue[0]]?.replacing(",", with: ".") ?? ""),
+              let v2 = Double(texts[inputQueue[1]]?.replacing(",", with: ".") ?? ""),
               v1 > 0, v2 > 0
         else {
             // Clear computed outputs
@@ -162,7 +162,7 @@ struct OhmsLawView: View {
         if abs(v) >= 1e6 || (abs(v) < 0.001 && abs(v) > 0) {
             return String(format: "%.4e", v)
         }
-        return String(format: "%.6g", v)
+        return v.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
 
     private func clearAll() {

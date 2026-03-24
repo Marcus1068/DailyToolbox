@@ -74,9 +74,9 @@ struct LoanCalculatorView: View {
     private var headerCircle: LinearGradient { LinearGradient(colors: [colorScheme == .dark ? Color(red:0.35,green:0.60,blue:1.00) : Color(red:0.10,green:0.38,blue:0.88), colorScheme == .dark ? Color(red:0.20,green:0.40,blue:0.90) : Color(red:0.06,green:0.22,blue:0.78)], startPoint: .topLeading, endPoint: .bottomTrailing) }
 
     private func calculate() {
-        let p = Double(principalText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let r = Double(rateText.replacingOccurrences(of: ",", with: ".")) ?? 0
-        let t = Double(termText.replacingOccurrences(of: ",", with: ".")) ?? 0
+        let p = Double(principalText.replacing(",", with: ".")) ?? 0
+        let r = Double(rateText.replacing(",", with: ".")) ?? 0
+        let t = Double(termText.replacing(",", with: ".")) ?? 0
         guard p > 0, t > 0 else { result = nil; return }
         let months = termUnit == .years ? Int(t * 12) : Int(t)
         result = LoanResult.calculate(principal: p, annualRate: r, termMonths: months)
@@ -90,9 +90,7 @@ struct LoanCalculatorView: View {
     }
 
     private func currency(_ v: Double) -> String {
-        let f = NumberFormatter()
-        f.numberStyle = .currency; f.maximumFractionDigits = 2; f.minimumFractionDigits = 2
-        return f.string(from: NSNumber(value: v)) ?? String(format: "%.2f", v)
+        v.formatted(.currency(code: Locale.current.currency?.identifier ?? "USD"))
     }
 
     private func loanResultCopyText(_ res: LoanResult) -> String {

@@ -36,7 +36,7 @@ class Temperature: CustomStringConvertible{
     // computed properties
     
     var kelvinToString: String{
-        return String(format: "%g", kelvin)
+        return kelvin.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
     
     var celsius: Double{
@@ -45,7 +45,7 @@ class Temperature: CustomStringConvertible{
     }
     
     var celsiusToString: String{
-        return String(format: "%g", celsius)
+        return celsius.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
     
     var fahrenheit: Double{
@@ -54,7 +54,7 @@ class Temperature: CustomStringConvertible{
     }
     
     var fahrenheitToString: String{
-        return String(format: "%g", fahrenheit)
+        return fahrenheit.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
     
     // Init functions

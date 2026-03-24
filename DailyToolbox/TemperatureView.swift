@@ -211,7 +211,7 @@ struct TemperatureView: View {
     /// Allow digits, at most one decimal point, and an optional leading minus.
     /// Replaces comma with dot (handles European keyboards).
     private func numericOnly(_ s: String, allowNegative: Bool = false) -> String {
-        let normalized = s.replacingOccurrences(of: ",", with: ".")
+        let normalized = s.replacing(",", with: ".")
         let isNeg = allowNegative && normalized.hasPrefix("-")
         var dotSeen = false
         let digits = String(normalized.filter { c in
