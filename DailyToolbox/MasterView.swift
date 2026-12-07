@@ -100,7 +100,6 @@ extension ToolSection {
 
             ToolItem(id: "showBarcodeScanner", name: "Barcode Scanner", subtitle: "EAN · QR · Code 128", icon: "barcode.viewfinder", color: Color(red: 0.15, green: 0.65, blue: 0.90), segueId: "showBarcodeScanner"),
             ToolItem(id: "showCalendar",     name: "Calendar",       subtitle: "Date calculations",              icon: "calendar.circle.fill",           color: Color(red: 0.55, green: 0.10, blue: 0.82), segueId: "showCalendar"),
-            ToolItem(id: "showGermanHolidays",name: "Holidays",subtitle: "DE · AT · CH · FR · IT · DK",       icon: "flag.fill",                      color: Color(red: 0.85, green: 0.15, blue: 0.15), segueId: "showGermanHolidays"),
             ToolItem(id: "showHorizon",      name: "Horizon",        subtitle: "Visibility range",               icon: "binoculars.fill",                color: Color(red: 0.10, green: 0.58, blue: 0.90), segueId: "showHorizon"),
             ToolItem(id: "showSunrise",      name: "Sunrise & Sunset", subtitle: "Solar times · Golden hour",    icon: "sun.horizon.fill",               color: Color(red: 1.00, green: 0.72, blue: 0.10), segueId: "showSunrise"),
             ToolItem(id: "showWindChill",    name: "Wind Chill",       subtitle: "Feels-like · Heat index",        icon: "wind",                           color: Color(red: 0.20, green: 0.62, blue: 0.95), segueId: "showWindChill"),
@@ -142,8 +141,12 @@ struct MasterView: View {
     // Persisted favorites — stored as comma-separated IDs
     @AppStorage("favorites") private var favoritesData: String = ""
 
+    /// Retired tool IDs mapped to the ID that replaced them, so existing favorites keep working.
+    private static let legacyFavoriteIDs = ["showGermanHolidays": "showHolidays"]
+
     private var favoriteIDs: Set<String> {
-        Set(favoritesData.split(separator: ",").map(String.init).filter { !$0.isEmpty })
+        Set(favoritesData.split(separator: ",").map(String.init).filter { !$0.isEmpty }
+            .map { Self.legacyFavoriteIDs[$0] ?? $0 })
     }
 
     private var favoriteItems: [ToolItem] {
