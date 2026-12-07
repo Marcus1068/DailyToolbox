@@ -132,14 +132,11 @@ private struct BridgeDaySuggestion: Identifiable {
     /// Last day of the consecutive 4-day window.
     let windowEnd: Date
 
+    /// The 4-day window in the user's date format, e.g. "14.05.–17.05.2026"
+    /// in Germany or "05/14–05/17/2026" in the US.
     var windowDescription: String {
-        let calendar = Calendar(identifier: .gregorian)
-        let start = windowStart.formatted(.verbatim(
-            "\(day: .twoDigits).\(month: .twoDigits).",
-            timeZone: .current, calendar: calendar))
-        let end = windowEnd.formatted(.verbatim(
-            "\(day: .twoDigits).\(month: .twoDigits).\(year: .defaultDigits)",
-            timeZone: .current, calendar: calendar))
+        let start = windowStart.formatted(.dateTime.day(.twoDigits).month(.twoDigits))
+        let end = windowEnd.formatted(.dateTime.day(.twoDigits).month(.twoDigits).year())
         return "\(start)–\(end)"
     }
 }
@@ -944,10 +941,8 @@ struct GermanHolidaysView: View {
     @ViewBuilder
     private func bridgeDayRow(_ s: BridgeDaySuggestion, isLast: Bool) -> some View {
         let booked = bookedSet.contains(s.id)
-        // e.g. "Fr. 15.05."
-        let leaveDayText = s.leaveDay.formatted(.verbatim(
-            "\(weekday: .abbreviated) \(day: .twoDigits).\(month: .twoDigits).",
-            locale: .current, timeZone: .current, calendar: Calendar(identifier: .gregorian)))
+        // In the user's date format, e.g. "Fr. 15.05." or "Fri, 05/15".
+        let leaveDayText = s.leaveDay.formatted(.dateTime.weekday(.abbreviated).day(.twoDigits).month(.twoDigits))
 
         Button { withAnimation(.spring(response: 0.25)) { toggleBridge(s) } } label: {
             HStack(spacing: 14) {
@@ -956,7 +951,7 @@ struct GermanHolidaysView: View {
                     RoundedRectangle(cornerRadius: 10)
                         .fill(booked ? bridgeGreen.opacity(0.20) : Color.primary.opacity(0.06))
                     VStack(spacing: 0) {
-                        Text(s.holidayDate.formatted(.dateTime.month(.abbreviated).locale(Locale(identifier: "de_DE"))))
+                        Text(s.holidayDate.formatted(.dateTime.month(.abbreviated)))
                             .font(.system(size: 9, weight: .bold))
                             .foregroundStyle(booked ? bridgeGreen.opacity(0.90) : accent.opacity(0.80))
                         Text(s.holidayDate.formatted(.dateTime.day()))

@@ -88,6 +88,27 @@ struct ChemElement: Identifiable, Hashable, Sendable {
 
     var id: Int { atomicNumber }
 
+    /// Whether the app runs in German, the only language with its own element names.
+    private static var usesGermanNames: Bool {
+        Bundle.main.preferredLocalizations.first == "de"
+    }
+
+    /// The element's name in the app's language: German names in German,
+    /// the English names in every other language.
+    var localizedName: String {
+        Self.usesGermanNames ? germanName : name
+    }
+
+    /// The name in the other of the two languages, shown as extra detail.
+    var alternateName: String {
+        Self.usesGermanNames ? name : germanName
+    }
+
+    /// Label for `alternateName`.
+    var alternateNameLabel: LocalizedStringKey {
+        Self.usesGermanNames ? "English Name" : "German Name"
+    }
+
     /// Column in the 18-column layout grid (1-18).
     var gridColumn: Int {
         if group > 0 { return group }
@@ -276,7 +297,7 @@ struct ElementCellView: View {
             Text(element.symbol)
                 .font(.system(size: max(11, width * 0.355), weight: .bold))
                 .foregroundStyle(.white)
-            Text(element.name)
+            Text(element.localizedName)
                 .font(.system(size: max(5, width * 0.138)))
                 .foregroundStyle(.white.opacity(0.78))
                 .lineLimit(1)
@@ -308,7 +329,7 @@ struct ElementDetailView: View {
                     .padding(20)
                 }
             }
-            .navigationTitle(element.name)
+            .navigationTitle(element.localizedName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
@@ -344,7 +365,7 @@ struct ElementDetailView: View {
                 Text(element.symbol)
                     .font(.system(size: 56, weight: .bold))
                     .foregroundStyle(.white)
-                Text(element.name)
+                Text(element.localizedName)
                     .font(.system(size: 13))
                     .foregroundStyle(.white.opacity(0.8))
             }
@@ -354,7 +375,7 @@ struct ElementDetailView: View {
 
     private var infoGrid: some View {
         VStack(spacing: 0) {
-            detailRow(label: "German Name", value: element.germanName)
+            detailRow(label: element.alternateNameLabel, value: element.alternateName)
             Divider().background(.white.opacity(0.15))
             detailRow(label: "Atomic Mass", value: String(format: "%.4f u", element.atomicMass))
             Divider().background(.white.opacity(0.15))
@@ -490,7 +511,7 @@ struct PeriodicTableGridView: View {
                         ElementCellView(element: element, width: cellWidth, height: cellHeight)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("\(element.name), symbol \(element.symbol), atomic number \(element.atomicNumber)")
+                    .accessibilityLabel("\(element.localizedName), symbol \(element.symbol), atomic number \(element.atomicNumber)")
                 } else {
                     Color.clear
                         .frame(width: cellWidth, height: cellHeight)
@@ -530,7 +551,7 @@ struct ElementSearchResultsView: View {
                         searchCard(element)
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("\(element.name), \(element.symbol), atomic number \(element.atomicNumber)")
+                    .accessibilityLabel("\(element.localizedName), \(element.symbol), atomic number \(element.atomicNumber)")
                 }
             }
             .padding(14)
@@ -554,13 +575,13 @@ struct ElementSearchResultsView: View {
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(element.name)
+                Text(element.localizedName)
                     .font(.subheadline.bold())
                     .foregroundStyle(.white)
-                Text(element.germanName)
+                Text(element.alternateName)
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.6))
-                Text(element.category.rawValue)
+                Text(LocalizedStringKey(element.category.rawValue))
                     .font(.caption)
                     .foregroundStyle(element.category.color)
             }
@@ -716,7 +737,7 @@ struct PeriodicTableView: View {
             }
             let contribution = elem.atomicMass * Double(count)
             totalMass += contribution
-            components.append(.init(symbol: sym, name: elem.name, count: count, massContribution: contribution))
+            components.append(.init(symbol: sym, name: elem.localizedName, count: count, massContribution: contribution))
         }
 
         molarResult = MolarMassResult(formula: trimmed, totalMass: totalMass, components: components)
