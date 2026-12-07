@@ -29,7 +29,7 @@ struct ColorPickerView: View {
 
     // MARK: - State
 
-    @State private var rgb: (r: CGFloat, g: CGFloat, b: CGFloat)? = nil
+    @State private var rgb: (r: CGFloat, g: CGFloat, b: CGFloat)?
     @State private var hexText = ""
     @State private var redText   = ""
     @State private var greenText = ""
@@ -51,15 +51,15 @@ struct ColorPickerView: View {
 
     // MARK: - Accent Colors (adaptive: light tones in dark mode, saturated/dark in light mode)
 
-    private var hexAccent:  Color {
+    private var hexAccent: Color {
         colorScheme == .dark ? Color(red: 0.85, green: 0.75, blue: 1.00)
                              : Color(red: 0.45, green: 0.15, blue: 0.80)
     }
-    private var rgbAccent:  Color {
+    private var rgbAccent: Color {
         colorScheme == .dark ? Color(red: 1.00, green: 0.55, blue: 0.55)
                              : Color(red: 0.80, green: 0.08, blue: 0.08)
     }
-    private var hsbAccent:  Color {
+    private var hsbAccent: Color {
         colorScheme == .dark ? Color(red: 0.55, green: 0.85, blue: 1.00)
                              : Color(red: 0.08, green: 0.45, blue: 0.85)
     }
@@ -79,8 +79,8 @@ struct ColorPickerView: View {
         return Color(red: c.r, green: c.g, blue: c.b)
     }
 
-    private var rgbCopyString:  String { "R:\(redText), G:\(greenText), B:\(blueText)" }
-    private var hsbCopyString:  String { "H:\(hueText)°, S:\(satText)%, B:\(briText)%" }
+    private var rgbCopyString: String { "R:\(redText), G:\(greenText), B:\(blueText)" }
+    private var hsbCopyString: String { "H:\(hueText)°, S:\(satText)%, B:\(briText)%" }
     private var cmykCopyString: String { "C:\(cyanText)%, M:\(magText)%, Y:\(yellowText)%, K:\(blackText)%" }
 
     private var allFormatsShareString: String {

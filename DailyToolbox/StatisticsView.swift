@@ -90,14 +90,14 @@ struct StatisticsView: View {
         guard stats.count >= 1 else { return "" }
         var parts: [String] = ["Count: \(stats.count)"]
         parts.append("Sum: \(fmt(stats.sum))")
-        if let m  = stats.mean              { parts.append("Mean: \(fmt(m))") }
-        if let med = stats.median           { parts.append("Median: \(fmt(med))") }
-        if let mn = stats.minimum           { parts.append("Min: \(fmt(mn))") }
-        if let mx = stats.maximum           { parts.append("Max: \(fmt(mx))") }
+        if let m  = stats.mean { parts.append("Mean: \(fmt(m))") }
+        if let med = stats.median { parts.append("Median: \(fmt(med))") }
+        if let mn = stats.minimum { parts.append("Min: \(fmt(mn))") }
+        if let mx = stats.maximum { parts.append("Max: \(fmt(mx))") }
         if let sd = stats.standardDeviation { parts.append("Std Dev: \(fmt(sd))") }
-        if let q1 = stats.q1               { parts.append("Q1: \(fmt(q1))") }
-        if let q3 = stats.q3               { parts.append("Q3: \(fmt(q3))") }
-        if let iqr = stats.iqr             { parts.append("IQR: \(fmt(iqr))") }
+        if let q1 = stats.q1 { parts.append("Q1: \(fmt(q1))") }
+        if let q3 = stats.q3 { parts.append("Q3: \(fmt(q3))") }
+        if let iqr = stats.iqr { parts.append("IQR: \(fmt(iqr))") }
         return parts.joined(separator: "\n")
     }
 
@@ -333,15 +333,15 @@ struct StatisticsView: View {
             .foregroundStyle(Color.primary.opacity(0.50))
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                statTile(label: "Sum",         icon: "sum",                              value: stats.sum)
-                statTile(label: "Range",       icon: "arrow.left.and.right",             value: stats.range)
-                statTile(label: "Minimum",     icon: "arrow.down.circle",                value: stats.minimum)
-                statTile(label: "Maximum",     icon: "arrow.up.circle",                  value: stats.maximum)
-                statTile(label: "Std Dev σ",   icon: "waveform",                         value: stats.standardDeviation)
-                statTile(label: "Variance σ²", icon: "chart.bar.xaxis",                  value: stats.variance)
-                statTile(label: "Q1 (25%)",    icon: "chart.bar.fill",                   value: stats.q1)
-                statTile(label: "Q3 (75%)",    icon: "chart.bar.fill",                   value: stats.q3)
-                statTile(label: "IQR",         icon: "arrow.left.and.right.square",      value: stats.iqr)
+                statTile(label: "Sum", icon: "sum", value: stats.sum)
+                statTile(label: "Range", icon: "arrow.left.and.right", value: stats.range)
+                statTile(label: "Minimum", icon: "arrow.down.circle", value: stats.minimum)
+                statTile(label: "Maximum", icon: "arrow.up.circle", value: stats.maximum)
+                statTile(label: "Std Dev σ", icon: "waveform", value: stats.standardDeviation)
+                statTile(label: "Variance σ²", icon: "chart.bar.xaxis", value: stats.variance)
+                statTile(label: "Q1 (25%)", icon: "chart.bar.fill", value: stats.q1)
+                statTile(label: "Q3 (75%)", icon: "chart.bar.fill", value: stats.q3)
+                statTile(label: "IQR", icon: "arrow.left.and.right.square", value: stats.iqr)
             }
         }
         .padding(16)
@@ -417,7 +417,7 @@ struct StatisticsView: View {
             let bins = histogramBins()
             let maxCount = bins.map(\.count).max() ?? 1
             HStack(alignment: .bottom, spacing: 4) {
-                ForEach(Array(bins.enumerated()), id: \.offset) { i, bin in
+                ForEach(Array(bins.enumerated()), id: \.offset) { _, bin in
                     VStack(spacing: 3) {
                         if bin.count > 0 {
                             Text("\(bin.count)")

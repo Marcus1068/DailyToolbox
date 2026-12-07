@@ -40,10 +40,10 @@ private struct ConversionEntry: Codable, Identifiable, Equatable {
 // MARK: - Rate Snapshot
 
 private struct RateSnapshot: Codable {
-    let dateStr:  String  // "yyyy-MM-dd"
+    let dateStr: String  // "yyyy-MM-dd"
     let fromCode: String
-    let toCode:   String
-    let rate:     Double
+    let toCode: String
+    let rate: Double
 }
 
 // MARK: - Load State
@@ -152,12 +152,18 @@ struct CurrencyConverterView: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    private var purpleAccent: Color  { colorScheme == .dark ? Color(red: 0.68, green: 0.56, blue: 1.0) : Color(red: 0.42, green: 0.18, blue: 0.88) }
+    private var purpleAccent: Color { colorScheme == .dark ? Color(red: 0.68, green: 0.56, blue: 1.0) : Color(red: 0.42, green: 0.18, blue: 0.88) }
     private var purpleAccent2: Color { colorScheme == .dark ? Color(red: 0.90, green: 0.70, blue: 1.0) : Color(red: 0.55, green: 0.28, blue: 0.95) }
     private var resultGradient: LinearGradient {
         colorScheme == .dark
-            ? LinearGradient(colors: [Color(red: 0.80, green: 0.68, blue: 1.0), Color(red: 0.92, green: 0.78, blue: 1.0)], startPoint: .leading, endPoint: .trailing)
-            : LinearGradient(colors: [Color(red: 0.42, green: 0.18, blue: 0.88), Color(red: 0.55, green: 0.28, blue: 0.95)], startPoint: .leading, endPoint: .trailing)
+            ? LinearGradient(
+                  colors: [Color(red: 0.80, green: 0.68, blue: 1.0), Color(red: 0.92, green: 0.78, blue: 1.0)],
+                  startPoint: .leading, endPoint: .trailing
+              )
+            : LinearGradient(
+                  colors: [Color(red: 0.42, green: 0.18, blue: 0.88), Color(red: 0.55, green: 0.28, blue: 0.95)],
+                  startPoint: .leading, endPoint: .trailing
+              )
     }
     private var glassTint: Color { colorScheme == .dark ? Color(red: 0.30, green: 0.10, blue: 0.55) : Color(red: 0.22, green: 0.08, blue: 0.45) }
 
@@ -763,7 +769,7 @@ struct CurrencyConverterView: View {
             cvt = converter
             // Only fall back to defaults if the saved codes are not in the loaded list
             if !list.contains(fromCurrency), let first = list.first { fromCurrency = first }
-            if !list.contains(toCurrency),  list.count > 1            { toCurrency  = list[1] }
+            if !list.contains(toCurrency), list.count > 1 { toCurrency  = list[1] }
             loadState = .loaded
             recordRateSnapshot()
         } catch {

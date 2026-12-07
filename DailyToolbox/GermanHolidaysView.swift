@@ -34,41 +34,41 @@ private struct HolidayCountry: Identifiable, Hashable {
 }
 
 private let holidayCountries: [HolidayCountry] = [
-    HolidayCountry(code: "DE", name: "Germany",     flag: "🇩🇪"),
-    HolidayCountry(code: "AT", name: "Austria",     flag: "🇦🇹"),
+    HolidayCountry(code: "DE", name: "Germany", flag: "🇩🇪"),
+    HolidayCountry(code: "AT", name: "Austria", flag: "🇦🇹"),
     HolidayCountry(code: "CH", name: "Switzerland", flag: "🇨🇭"),
-    HolidayCountry(code: "FR", name: "France",      flag: "🇫🇷"),
-    HolidayCountry(code: "IT", name: "Italy",       flag: "🇮🇹"),
-    HolidayCountry(code: "DK", name: "Denmark",     flag: "🇩🇰"),
+    HolidayCountry(code: "FR", name: "France", flag: "🇫🇷"),
+    HolidayCountry(code: "IT", name: "Italy", flag: "🇮🇹"),
+    HolidayCountry(code: "DK", name: "Denmark", flag: "🇩🇰")
 ]
 
 private let countryRegions: [String: [(code: String, name: String)]] = [
-    "DE": [("BW","Baden-Württemberg"),("BY","Bayern"),("BE","Berlin"),("BB","Brandenburg"),
-           ("HB","Bremen"),("HH","Hamburg"),("HE","Hessen"),("MV","Mecklenburg-Vorpommern"),
-           ("NI","Niedersachsen"),("NW","Nordrhein-Westfalen"),("RP","Rheinland-Pfalz"),
-           ("SL","Saarland"),("SN","Sachsen"),("ST","Sachsen-Anhalt"),
-           ("SH","Schleswig-Holstein"),("TH","Thüringen")],
-    "AT": [("1","Burgenland"),("2","Kärnten"),("3","Niederösterreich"),("4","Oberösterreich"),
-           ("5","Salzburg"),("6","Steiermark"),("7","Tirol"),("8","Vorarlberg"),("9","Wien")],
-    "CH": [("AG","Aargau"),("AR","Appenzell Ausserrhoden"),("AI","Appenzell Innerrhoden"),
-           ("BL","Basel-Landschaft"),("BS","Basel-Stadt"),("BE","Bern"),("FR","Freiburg"),
-           ("GE","Genf"),("GL","Glarus"),("GR","Graubünden"),("JU","Jura"),("LU","Luzern"),
-           ("NE","Neuenburg"),("NW","Nidwalden"),("OW","Obwalden"),("SG","St. Gallen"),
-           ("SH","Schaffhausen"),("SZ","Schwyz"),("SO","Solothurn"),("TG","Thurgau"),
-           ("TI","Tessin"),("UR","Uri"),("VD","Waadt"),("VS","Wallis"),("ZG","Zug"),("ZH","Zürich")],
-    "FR": [("ARA","Auvergne-Rhône-Alpes"),("BFC","Bourgogne-Franche-Comté"),("BRE","Bretagne"),
-           ("CVL","Centre-Val de Loire"),("COR","Corse"),("GES","Grand Est"),
-           ("HDF","Hauts-de-France"),("IDF","Île-de-France"),("NOR","Normandie"),
-           ("NAQ","Nouvelle-Aquitaine"),("OCC","Occitanie"),("PDL","Pays de la Loire"),
-           ("PAC","Provence-Alpes-Côte d'Azur")],
-    "IT": [("65","Abruzzen"),("77","Basilikata"),("78","Kalabrien"),("72","Kampanien"),
-           ("45","Emilia-Romagna"),("36","Friaul-Julisch Venetien"),("62","Latium"),
-           ("42","Ligurien"),("25","Lombardei"),("57","Marken"),("67","Molise"),
-           ("21","Piemont"),("75","Apulien"),("88","Sardinien"),("82","Sizilien"),
-           ("52","Toskana"),("32","Trentino-Südtirol"),("55","Umbrien"),
-           ("23","Aostatal"),("34","Venetien")],
-    "DK": [("84","Hauptstadtregion"),("82","Mitteljütland"),("81","Nordjütland"),
-           ("85","Seeland"),("83","Süddänemark")],
+    "DE": [("BW", "Baden-Württemberg"), ("BY", "Bayern"), ("BE", "Berlin"), ("BB", "Brandenburg"),
+           ("HB", "Bremen"), ("HH", "Hamburg"), ("HE", "Hessen"), ("MV", "Mecklenburg-Vorpommern"),
+           ("NI", "Niedersachsen"), ("NW", "Nordrhein-Westfalen"), ("RP", "Rheinland-Pfalz"),
+           ("SL", "Saarland"), ("SN", "Sachsen"), ("ST", "Sachsen-Anhalt"),
+           ("SH", "Schleswig-Holstein"), ("TH", "Thüringen")],
+    "AT": [("1", "Burgenland"), ("2", "Kärnten"), ("3", "Niederösterreich"), ("4", "Oberösterreich"),
+           ("5", "Salzburg"), ("6", "Steiermark"), ("7", "Tirol"), ("8", "Vorarlberg"), ("9", "Wien")],
+    "CH": [("AG", "Aargau"), ("AR", "Appenzell Ausserrhoden"), ("AI", "Appenzell Innerrhoden"),
+           ("BL", "Basel-Landschaft"), ("BS", "Basel-Stadt"), ("BE", "Bern"), ("FR", "Freiburg"),
+           ("GE", "Genf"), ("GL", "Glarus"), ("GR", "Graubünden"), ("JU", "Jura"), ("LU", "Luzern"),
+           ("NE", "Neuenburg"), ("NW", "Nidwalden"), ("OW", "Obwalden"), ("SG", "St. Gallen"),
+           ("SH", "Schaffhausen"), ("SZ", "Schwyz"), ("SO", "Solothurn"), ("TG", "Thurgau"),
+           ("TI", "Tessin"), ("UR", "Uri"), ("VD", "Waadt"), ("VS", "Wallis"), ("ZG", "Zug"), ("ZH", "Zürich")],
+    "FR": [("ARA", "Auvergne-Rhône-Alpes"), ("BFC", "Bourgogne-Franche-Comté"), ("BRE", "Bretagne"),
+           ("CVL", "Centre-Val de Loire"), ("COR", "Corse"), ("GES", "Grand Est"),
+           ("HDF", "Hauts-de-France"), ("IDF", "Île-de-France"), ("NOR", "Normandie"),
+           ("NAQ", "Nouvelle-Aquitaine"), ("OCC", "Occitanie"), ("PDL", "Pays de la Loire"),
+           ("PAC", "Provence-Alpes-Côte d'Azur")],
+    "IT": [("65", "Abruzzen"), ("77", "Basilikata"), ("78", "Kalabrien"), ("72", "Kampanien"),
+           ("45", "Emilia-Romagna"), ("36", "Friaul-Julisch Venetien"), ("62", "Latium"),
+           ("42", "Ligurien"), ("25", "Lombardei"), ("57", "Marken"), ("67", "Molise"),
+           ("21", "Piemont"), ("75", "Apulien"), ("88", "Sardinien"), ("82", "Sizilien"),
+           ("52", "Toskana"), ("32", "Trentino-Südtirol"), ("55", "Umbrien"),
+           ("23", "Aostatal"), ("34", "Venetien")],
+    "DK": [("84", "Hauptstadtregion"), ("82", "Mitteljütland"), ("81", "Nordjütland"),
+           ("85", "Seeland"), ("83", "Süddänemark")]
 ]
 
 // MARK: - Models
@@ -86,7 +86,7 @@ private struct PublicHoliday: Identifiable {
         let today = Calendar.current.startOfDay(for: Date())
         let days = Calendar.current.dateComponents([.day], from: today, to: Calendar.current.startOfDay(for: date)).day ?? 0
         if days == 0 { return NSLocalizedString("Heute", comment: "Today") }
-        if days < 0  { return String(format: NSLocalizedString("vor %lld Tagen", comment: "N days ago"), -days) }
+        if days < 0 { return String(format: NSLocalizedString("vor %lld Tagen", comment: "N days ago"), -days) }
         if days == 1 { return NSLocalizedString("morgen", comment: "Tomorrow") }
         return String(format: NSLocalizedString("in %lld Tagen", comment: "In N days"), days)
     }
@@ -261,12 +261,12 @@ struct GermanHolidaysView: View {
 
     @State private var vm = HolidaysViewModel()
 
-    @AppStorage("germanHolidays.stateCode")    private var savedStateCode:     String = "BY"
-    @AppStorage("germanHolidays.year")         private var savedYear:           Int    = Calendar.current.component(.year, from: Date())
-    @AppStorage("germanHolidays.leaveDays")    private var leaveDaysTotal:      Int    = 30
-    @AppStorage("germanHolidays.bookedBridges")private var bookedBridgesStr:    String = ""
-    @AppStorage("holidays.selectedCountry")    private var savedCountry:        String = "DE"
-    @AppStorage("holidays.selectedTab")        private var savedTabRaw:         String = HolidayTab.publicHolidays.rawValue
+    @AppStorage("germanHolidays.stateCode")    private var savedStateCode: String = "BY"
+    @AppStorage("germanHolidays.year")         private var savedYear: Int    = Calendar.current.component(.year, from: Date())
+    @AppStorage("germanHolidays.leaveDays")    private var leaveDaysTotal: Int    = 30
+    @AppStorage("germanHolidays.bookedBridges")private var bookedBridgesStr: String = ""
+    @AppStorage("holidays.selectedCountry")    private var savedCountry: String = "DE"
+    @AppStorage("holidays.selectedTab")        private var savedTabRaw: String = HolidayTab.publicHolidays.rawValue
 
     private var tab: HolidayTab {
         get { HolidayTab(rawValue: savedTabRaw) ?? .publicHolidays }
@@ -295,7 +295,7 @@ struct GermanHolidaysView: View {
     @State private var showExportConfirm = false
     @State private var showExportResult  = false
     @State private var exportCount       = 0
-    @State private var exportError: String? = nil
+    @State private var exportError: String?
 
     private let accent    = Color(red: 0.95, green: 0.78, blue: 0.22)
     private let accentRed = Color(red: 0.85, green: 0.15, blue: 0.18)
@@ -488,14 +488,14 @@ struct GermanHolidaysView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.04,green:0.06,blue:0.16), Color(red:0.05,green:0.08,blue:0.20), Color(red:0.04,green:0.06,blue:0.18),
-                Color(red:0.05,green:0.08,blue:0.20), Color(red:0.07,green:0.11,blue:0.28), Color(red:0.05,green:0.08,blue:0.22),
-                Color(red:0.03,green:0.05,blue:0.14), Color(red:0.05,green:0.07,blue:0.18), Color(red:0.03,green:0.05,blue:0.14)
+                Color(red: 0.04, green: 0.06, blue: 0.16), Color(red: 0.05, green: 0.08, blue: 0.20), Color(red: 0.04, green: 0.06, blue: 0.18),
+                Color(red: 0.05, green: 0.08, blue: 0.20), Color(red: 0.07, green: 0.11, blue: 0.28), Color(red: 0.05, green: 0.08, blue: 0.22),
+                Color(red: 0.03, green: 0.05, blue: 0.14), Color(red: 0.05, green: 0.07, blue: 0.18), Color(red: 0.03, green: 0.05, blue: 0.14)
             ]
         )
         .ignoresSafeArea()
@@ -507,7 +507,7 @@ struct GermanHolidaysView: View {
         HStack(spacing: 16) {
             ZStack {
                 Circle().fill(LinearGradient(
-                    colors: [Color(red:0.95,green:0.78,blue:0.22), Color(red:0.85,green:0.55,blue:0.10)],
+                    colors: [Color(red: 0.95, green: 0.78, blue: 0.22), Color(red: 0.85, green: 0.55, blue: 0.10)],
                     startPoint: .topLeading, endPoint: .bottomTrailing))
                 Text(currentCountry.flag).font(.title2)
             }
@@ -899,13 +899,13 @@ struct GermanHolidaysView: View {
 
     private var bridgeSummaryCard: some View {
         HStack(spacing: 0) {
-            summaryPill(value: leaveDaysTotal,              label: "Total",     color: Color.primary.opacity(0.70))
+            summaryPill(value: leaveDaysTotal, label: "Total", color: Color.primary.opacity(0.70))
             Divider().frame(height: 32).padding(.horizontal, 4)
-            summaryPill(value: leaveDaysUsed,               label: "Booked",    color: accentRed.opacity(0.80))
+            summaryPill(value: leaveDaysUsed, label: "Booked", color: accentRed.opacity(0.80))
             Divider().frame(height: 32).padding(.horizontal, 4)
-            summaryPill(value: max(0, leaveDaysRemaining),  label: "Remaining", color: bridgeGreen)
+            summaryPill(value: max(0, leaveDaysRemaining), label: "Remaining", color: bridgeGreen)
             Divider().frame(height: 32).padding(.horizontal, 4)
-            summaryPill(value: bridgeSuggestions.count,     label: "Options",   color: accent)
+            summaryPill(value: bridgeSuggestions.count, label: "Options", color: accent)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)

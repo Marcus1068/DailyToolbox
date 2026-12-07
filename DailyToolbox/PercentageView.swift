@@ -71,11 +71,11 @@ private struct PercentEntry: Codable, Identifiable {
 
 struct PercentageView: View {
 
-    @State private var rateText:  String
+    @State private var rateText: String
     @State private var valueText: String
-    @State private var baseText:  String
+    @State private var baseText: String
 
-    @State private var solvedField: PercentField? = nil
+    @State private var solvedField: PercentField?
     @State private var resultScale: CGFloat = 1.0
     @FocusState private var focusedField: PercentField?
     @AppStorage("percent.history") private var historyJSON = "[]"
@@ -118,7 +118,7 @@ struct PercentageView: View {
         let valueEmpty = valueText.trimmingCharacters(in: .whitespaces).isEmpty
         let baseEmpty  = baseText.trimmingCharacters(in: .whitespaces).isEmpty
 
-        var solved: PercentField? = nil
+        var solved: PercentField?
         var newRate  = rateText
         var newValue = valueText
         var newBase  = baseText
@@ -376,9 +376,9 @@ struct PercentageView: View {
 
     private var inputSection: some View {
         VStack(spacing: 12) {
-            cardRow(field: .rate,  text: $rateText)
+            cardRow(field: .rate, text: $rateText)
             cardRow(field: .value, text: $valueText)
-            cardRow(field: .base,  text: $baseText)
+            cardRow(field: .base, text: $baseText)
         }
     }
 

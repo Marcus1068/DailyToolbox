@@ -369,9 +369,9 @@ struct TipSplitterView: View {
                 .padding(.bottom, 14)
 
             // Totals
-            resultRow(label: "Bill Amount",  value: formatCurrency(bill ?? 0))
+            resultRow(label: "Bill Amount", value: formatCurrency(bill ?? 0))
             resultRow(label: "Tip (\(Int(tipPercent))%)", value: formatCurrency(tipAmount))
-            resultRow(label: "Grand Total",  value: formatCurrency(grandTotal), accent: true)
+            resultRow(label: "Grand Total", value: formatCurrency(grandTotal), accent: true)
 
             if people > 1 {
                 Divider().background(Color.primary.opacity(0.12))
@@ -382,8 +382,8 @@ struct TipSplitterView: View {
                     .foregroundStyle(Color(red: 1.00, green: 0.82, blue: 0.35).opacity(0.75))
                     .padding(.bottom, 8)
 
-                resultRow(label: "Tip",         value: formatCurrency(perPersonTip))
-                resultRow(label: "Total",        value: formatCurrency(perPersonTotal), accent: true, large: true)
+                resultRow(label: "Tip", value: formatCurrency(perPersonTip))
+                resultRow(label: "Total", value: formatCurrency(perPersonTotal), accent: true, large: true)
             }
         }
         .padding(.horizontal, 18)

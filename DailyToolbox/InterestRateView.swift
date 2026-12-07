@@ -33,9 +33,9 @@ private struct RateGaugeView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var clampedRate: Double { max(0, min(100, rate) ) }
-    private var progress: Double    { clampedRate / 100 }
+    private var progress: Double { clampedRate / 100 }
 
-    private var gaugeGold:  Color { colorScheme == .dark ? Color(red: 1.00, green: 0.82, blue: 0.22) : Color(red: 0.68, green: 0.48, blue: 0.00) }
+    private var gaugeGold: Color { colorScheme == .dark ? Color(red: 1.00, green: 0.82, blue: 0.22) : Color(red: 0.68, green: 0.48, blue: 0.00) }
     private var gaugeGreen: Color { colorScheme == .dark ? Color(red: 0.28, green: 0.95, blue: 0.58) : Color(red: 0.05, green: 0.58, blue: 0.28) }
 
     var body: some View {
@@ -52,7 +52,7 @@ private struct RateGaugeView: View {
                         colors: [gaugeGreen, gaugeGold, gaugeGold],
                         center: .center,
                         startAngle: .degrees(-90),
-                        endAngle:   .degrees(270)
+                        endAngle: .degrees(270)
                     ),
                     style: StrokeStyle(lineWidth: 16, lineCap: .round)
                 )
@@ -120,10 +120,10 @@ struct InterestRateView: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    private var greenAccent: Color  { colorScheme == .dark ? Color(red: 0.28, green: 0.95, blue: 0.58) : Color(red: 0.05, green: 0.52, blue: 0.28) }
-    private var goldAccent: Color   { colorScheme == .dark ? Color(red: 1.00, green: 0.82, blue: 0.22) : Color(red: 0.62, green: 0.42, blue: 0.00) }
+    private var greenAccent: Color { colorScheme == .dark ? Color(red: 0.28, green: 0.95, blue: 0.58) : Color(red: 0.05, green: 0.52, blue: 0.28) }
+    private var goldAccent: Color { colorScheme == .dark ? Color(red: 1.00, green: 0.82, blue: 0.22) : Color(red: 0.62, green: 0.42, blue: 0.00) }
     private var orangeAccent: Color { colorScheme == .dark ? Color(red: 0.95, green: 0.62, blue: 0.25) : Color(red: 0.72, green: 0.36, blue: 0.00) }
-    private var glassTint: Color    { colorScheme == .dark ? Color(red: 0.06, green: 0.28, blue: 0.16) : Color(red: 0.04, green: 0.38, blue: 0.20) }
+    private var glassTint: Color { colorScheme == .dark ? Color(red: 0.06, green: 0.28, blue: 0.16) : Color(red: 0.04, green: 0.38, blue: 0.20) }
 
     private func fieldAccent(_ f: InterestField) -> Color {
         switch f {
@@ -133,13 +133,13 @@ struct InterestRateView: View {
         }
     }
     @AppStorage("ir_interest") private var storedInterest: String = ""
-    @AppStorage("ir_capital")  private var storedCapital:  String = ""
-    @AppStorage("ir_rate")     private var storedRate:     String = ""
+    @AppStorage("ir_capital")  private var storedCapital: String = ""
+    @AppStorage("ir_rate")     private var storedRate: String = ""
     @State private var interestText: String = ""
-    @State private var capitalText:  String = ""
-    @State private var rateText:     String = ""
-    @State private var solvedField:  InterestField? = nil
-    @State private var resultPulse:  CGFloat = 1.0
+    @State private var capitalText: String = ""
+    @State private var rateText: String = ""
+    @State private var solvedField: InterestField?
+    @State private var resultPulse: CGFloat = 1.0
     @FocusState private var focused: InterestField?
 
     // MARK: Helpers
@@ -161,7 +161,7 @@ struct InterestRateView: View {
         if let ka = k, ka < 0 { solvedField = nil; return }
         if let ra = r, ra < 0 { solvedField = nil; return }
 
-        var solved: InterestField? = nil
+        var solved: InterestField?
 
         // Interest + Capital → Rate
         if let zi = z, let ka = k, ka != 0, rateText.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -223,8 +223,8 @@ struct InterestRateView: View {
                             gaugeRow(rate: r)
                         }
                         inputCard(field: .interest, text: $interestText)
-                        inputCard(field: .capital,  text: $capitalText)
-                        inputCard(field: .rate,     text: $rateText)
+                        inputCard(field: .capital, text: $capitalText)
+                        inputCard(field: .rate, text: $rateText)
                         controlRow
                         if solvedField != nil { resultCard }
                     }
@@ -240,8 +240,8 @@ struct InterestRateView: View {
         }
         .onAppear {
             if interestText.isEmpty { interestText = storedInterest }
-            if capitalText.isEmpty  { capitalText  = storedCapital  }
-            if rateText.isEmpty     { rateText     = storedRate     }
+            if capitalText.isEmpty { capitalText  = storedCapital  }
+            if rateText.isEmpty { rateText     = storedRate     }
         }
         .navigationTitle("Interest Rate")
         .navigationBarTitleDisplayMode(.inline)

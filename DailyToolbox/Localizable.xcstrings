@@ -5090,7 +5090,7 @@
       }
     },
     "Conversions" : {
-      "comment" : "MasterView section header",
+      "comment" : "HomeView section header",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -5644,7 +5644,7 @@
       }
     },
     "Currency" : {
-      "comment" : "Tool name in MasterView",
+      "comment" : "Tool name in HomeView",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -15211,7 +15211,7 @@
       }
     },
     "Number Bases" : {
-      "comment" : "Tool name in MasterView",
+      "comment" : "Tool name in HomeView",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -15349,7 +15349,7 @@
       }
     },
     "Numbers" : {
-      "comment" : "MasterView section header",
+      "comment" : "HomeView section header",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -16084,7 +16084,7 @@
       }
     },
     "Percentage" : {
-      "comment" : "Tool name in MasterView",
+      "comment" : "Tool name in HomeView",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -16673,7 +16673,7 @@
       }
     },
     "Power" : {
-      "comment" : "Tool name in MasterView (power consumption)",
+      "comment" : "Tool name in HomeView (power consumption)",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -18284,7 +18284,7 @@
       }
     },
     "Roman Numerals" : {
-      "comment" : "Tool name in MasterView",
+      "comment" : "Tool name in HomeView",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -18956,7 +18956,7 @@
       }
     },
     "Select a tool" : {
-      "comment" : "MasterView placeholder when no tool is selected (iPad)",
+      "comment" : "HomeView placeholder when no tool is selected (iPad)",
       "localizations" : {
         "da" : {
           "stringUnit" : {
@@ -20843,7 +20843,7 @@
       }
     },
     "Tools" : {
-      "comment" : "MasterView section header",
+      "comment" : "HomeView section header",
       "localizations" : {
         "da" : {
           "stringUnit" : {

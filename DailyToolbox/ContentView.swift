@@ -48,7 +48,7 @@ struct ContentView: View {
             // Button in ToolCard sets selectedItem; detail column
             // re-renders immediately — no cross-column link magic needed.
             NavigationSplitView(columnVisibility: $columnVisibility) {
-                MasterView { item in selectedItem = item }
+                HomeView { item in selectedItem = item }
             } detail: {
                 if let item = selectedItem {
                     toolDetailView(for: item)
@@ -62,7 +62,7 @@ struct ContentView: View {
             // Button in ToolCard appends to navPath; NavigationStack
             // resolves the destination in the same navigation context.
             NavigationStack(path: $navPath) {
-                MasterView { item in navPath.append(item) }
+                HomeView { item in navPath.append(item) }
                     .navigationDestination(for: ToolItem.self) { item in
                         toolDetailView(for: item)
                     }

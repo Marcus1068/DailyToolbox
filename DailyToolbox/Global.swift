@@ -24,7 +24,6 @@ limitations under the License.
 //  Copyright © 2020 Marcus Deuß. All rights reserved.
 //
 
-
 import Foundation
 
 enum Global {

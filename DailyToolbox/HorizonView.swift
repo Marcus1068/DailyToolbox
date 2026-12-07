@@ -39,15 +39,15 @@ final class HorizonLocationManager: NSObject {
     }
 
     var accuracyLabel: String {
-        if !isAuthorized         { return "No Permission" }
-        if isSearching           { return "Searching…" }
-        if verticalAccuracy < 0  { return "Unavailable" }
+        if !isAuthorized { return "No Permission" }
+        if isSearching { return "Searching…" }
+        if verticalAccuracy < 0 { return "Unavailable" }
         return "±\(verticalAccuracy.formatted(.number.precision(.fractionLength(0)))) m"
     }
 
     var accuracyColor: Color {
         if !isAuthorized || verticalAccuracy < 0 { return .red }
-        if isSearching       { return .orange }
+        if isSearching { return .orange }
         if verticalAccuracy < 10 { return Color(red: 0.28, green: 0.95, blue: 0.58) }
         if verticalAccuracy < 20 { return .yellow }
         return .orange
@@ -222,7 +222,7 @@ struct HorizonView: View {
     // Two AppStorage vars — that's all we need.
     // eyeLevelMeters is ALWAYS in metres. Display converts on the fly.
     @AppStorage("horizonView.eyeLevelMeters") private var eyeLevelMeters: Double = 0.0
-    @AppStorage("horizonView.useMiles")       private var showMiles:      Bool   = false
+    @AppStorage("horizonView.useMiles")       private var showMiles: Bool   = false
 
     // MARK: Adaptive colors
 
@@ -253,11 +253,11 @@ struct HorizonView: View {
 
     // MARK: Computed
 
-    private var altitude:        Double { locationManager.altitude }
-    private var distanceKm:      Double { ComputeHorizon(eyeLevel: eyeLevelMeters, altitude: altitude).viewDistance }
+    private var altitude: Double { locationManager.altitude }
+    private var distanceKm: Double { ComputeHorizon(eyeLevel: eyeLevelMeters, altitude: altitude).viewDistance }
     private var distanceDisplay: Double { showMiles ? distanceKm * 0.621371 : distanceKm }
-    private var unitLabel:       String { showMiles ? "mi" : "km" }
-    private var formulaConstant: String  { showMiles ? "1.22" : "3.57" }
+    private var unitLabel: String { showMiles ? "mi" : "km" }
+    private var formulaConstant: String { showMiles ? "1.22" : "3.57" }
     private var eyeLevelUnitLabel: String { showMiles ? "ft" : "m" }
 
     /// Eye level value to display — metres or feet, zero shows "—"
@@ -300,7 +300,7 @@ struct HorizonView: View {
         .navigationTitle("Horizon")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .onAppear  { locationManager.start() }
+        .onAppear { locationManager.start() }
         .onDisappear { locationManager.stop() }
     }
 

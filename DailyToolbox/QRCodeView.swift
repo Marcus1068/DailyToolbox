@@ -68,7 +68,11 @@ private enum WiFiSecurity: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
     var qrTag: String {
-        switch self { case .wpa: return "WPA"; case .wep: return "WEP"; case .none: return "nopass" }
+        switch self {
+        case .wpa: return "WPA"
+        case .wep: return "WEP"
+        case .none: return "nopass"
+        }
     }
 }
 
@@ -119,9 +123,9 @@ struct QRCodeView: View {
         case .contact:
             guard !contactName.isEmpty else { return "" }
             var lines = ["BEGIN:VCARD", "VERSION:3.0", "FN:\(contactName)"]
-            if !contactPhone.isEmpty   { lines.append("TEL:\(contactPhone)") }
-            if !contactEmail.isEmpty   { lines.append("EMAIL:\(contactEmail)") }
-            if !contactOrg.isEmpty     { lines.append("ORG:\(contactOrg)") }
+            if !contactPhone.isEmpty { lines.append("TEL:\(contactPhone)") }
+            if !contactEmail.isEmpty { lines.append("EMAIL:\(contactEmail)") }
+            if !contactOrg.isEmpty { lines.append("ORG:\(contactOrg)") }
             lines.append("END:VCARD")
             return lines.joined(separator: "\n")
         case .email:
@@ -131,7 +135,7 @@ struct QRCodeView: View {
             components.path = emailTo
             var items: [URLQueryItem] = []
             if !emailSubject.isEmpty { items.append(URLQueryItem(name: "subject", value: emailSubject)) }
-            if !emailBody.isEmpty    { items.append(URLQueryItem(name: "body",    value: emailBody)) }
+            if !emailBody.isEmpty { items.append(URLQueryItem(name: "body", value: emailBody)) }
             if !items.isEmpty { components.queryItems = items }
             return components.string ?? "mailto:\(emailTo)"
         }

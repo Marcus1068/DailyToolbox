@@ -87,7 +87,7 @@ private struct BitGridView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var binaryGreen: Color { colorScheme == .dark ? Color(red: 0.20, green: 0.90, blue: 0.70) : Color(red: 0.02, green: 0.55, blue: 0.38) }
-    private var hexPurple: Color   { colorScheme == .dark ? Color(red: 0.75, green: 0.45, blue: 1.00) : Color(red: 0.48, green: 0.18, blue: 0.82) }
+    private var hexPurple: Color { colorScheme == .dark ? Color(red: 0.75, green: 0.45, blue: 1.00) : Color(red: 0.48, green: 0.18, blue: 0.82) }
 
     private var bitWidth: Int {
         switch decimal {
@@ -193,15 +193,15 @@ private extension Array {
 struct ConvertNumbersView: View {
 
     @State private var decimalText: String = ""
-    @State private var hexText:     String = ""
-    @State private var binaryText:  String = ""
+    @State private var hexText: String = ""
+    @State private var binaryText: String = ""
     @FocusState private var focused: NumberBase?
     @Environment(\.colorScheme) private var colorScheme
 
     // MARK: Adaptive accent colors
     private var decimalAccent: Color { colorScheme == .dark ? Color(red: 1.00, green: 0.78, blue: 0.20) : Color(red: 0.68, green: 0.46, blue: 0.00) }
-    private var hexAccent:     Color { colorScheme == .dark ? Color(red: 0.75, green: 0.45, blue: 1.00) : Color(red: 0.48, green: 0.18, blue: 0.82) }
-    private var binaryAccent:  Color { colorScheme == .dark ? Color(red: 0.20, green: 0.90, blue: 0.70) : Color(red: 0.02, green: 0.55, blue: 0.38) }
+    private var hexAccent: Color { colorScheme == .dark ? Color(red: 0.75, green: 0.45, blue: 1.00) : Color(red: 0.48, green: 0.18, blue: 0.82) }
+    private var binaryAccent: Color { colorScheme == .dark ? Color(red: 0.20, green: 0.90, blue: 0.70) : Color(red: 0.02, green: 0.55, blue: 0.38) }
 
     private func adaptedAccent(for base: NumberBase) -> Color {
         switch base {
@@ -266,9 +266,9 @@ struct ConvertNumbersView: View {
                 ScrollView {
                     VStack(spacing: 18) {
                         headerCard
-                        inputCard(base: .decimal,     text: $decimalText)
+                        inputCard(base: .decimal, text: $decimalText)
                         inputCard(base: .hexadecimal, text: $hexText)
-                        inputCard(base: .binary,      text: $binaryText)
+                        inputCard(base: .binary, text: $binaryText)
                         if let d = decimalValue {
                             bitCard(decimal: d)
                         }

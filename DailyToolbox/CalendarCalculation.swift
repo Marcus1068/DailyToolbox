@@ -28,12 +28,12 @@ import Foundation
 import EventKit
 
 class CalendarCalculation {
-    
+
     // init
     init() {
         //
     }
-    
+
     // number of days between start and end date
     func calculateDaysBetweenTwoDates(start: Date, end: Date) -> Int {
         let currentCalendar = Calendar.current
@@ -45,15 +45,15 @@ class CalendarCalculation {
         }
         return end - start
     }
-    
+
     func addTimeToDate(date: Date, minutes: Int) -> Date {
         return Calendar.current.date(byAdding: .minute, value: minutes, to: date) ?? date
     }
-    
+
     func addTimeToDate(date: Date, hours: Int) -> Date {
         return Calendar.current.date(byAdding: .hour, value: hours, to: date) ?? date
     }
-    
+
     // add an event to device default calendar
     func addEventToCalendar(title: String, description: String?, startDate: Date, endDate: Date) async throws {
         let eventStore = EKEventStore()

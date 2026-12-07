@@ -72,10 +72,10 @@ private enum LeoLanguage: String, CaseIterable, Identifiable {
 @Observable
 @MainActor
 final class LeoWebViewModel: NSObject {
-    var isLoading:    Bool = false
-    var canGoBack:    Bool = false
+    var isLoading: Bool = false
+    var canGoBack: Bool = false
     var canGoForward: Bool = false
-    var progress:     Double = 0
+    var progress: Double = 0
 
     private weak var webView: WKWebView?
     private var progressObserver: NSKeyValueObservation?
@@ -90,9 +90,9 @@ final class LeoWebViewModel: NSObject {
         }
     }
 
-    func goBack()    { webView?.goBack() }
+    func goBack() { webView?.goBack() }
     func goForward() { webView?.goForward() }
-    func reload()    { webView?.reload() }
+    func reload() { webView?.reload() }
 
     func load(_ url: URL) {
         webView?.load(URLRequest(url: url))
@@ -124,7 +124,7 @@ extension LeoWebViewModel: WKNavigationDelegate {
 
 private struct LeoWebViewRepresentable: UIViewRepresentable {
     let initialURL: URL
-    let viewModel:  LeoWebViewModel
+    let viewModel: LeoWebViewModel
 
     func makeUIView(context: Context) -> WKWebView {
         let wv = WKWebView()
@@ -143,8 +143,8 @@ private struct LeoWebViewRepresentable: UIViewRepresentable {
 struct TranslationView: View {
 
     @State private var viewModel     = LeoWebViewModel()
-    @State private var searchText:     String        = ""
-    @State private var selectedLang:   LeoLanguage   = .english
+    @State private var searchText: String        = ""
+    @State private var selectedLang: LeoLanguage   = .english
     @FocusState private var searchFocused: Bool
     @AppStorage("translation.history") private var historyJSON: String = "[]"
     @State private var showHistory = false

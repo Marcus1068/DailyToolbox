@@ -99,7 +99,7 @@ private struct TemperatureGaugeView: View {
                                     Color(red: 0.10, green: 0.85, blue: 0.45),
                                     Color(red: 0.95, green: 0.90, blue: 0.10),
                                     Color(red: 1.00, green: 0.55, blue: 0.05),
-                                    Color(red: 0.90, green: 0.12, blue: 0.05),
+                                    Color(red: 0.90, green: 0.12, blue: 0.05)
                                 ],
                                 startPoint: .leading,
                                 endPoint: .trailing
@@ -167,9 +167,9 @@ private struct TemperatureGaugeView: View {
 
 struct TemperatureView: View {
 
-    @State private var celsiusText:    String = ""
+    @State private var celsiusText: String = ""
     @State private var fahrenheitText: String = ""
-    @State private var kelvinText:     String = ""
+    @State private var kelvinText: String = ""
     @FocusState private var focused: TempField?
     @AppStorage("temp.lastValue") private var lastValue: String = ""
     @AppStorage("temp.lastField") private var lastField: String = ""
@@ -277,12 +277,12 @@ struct TemperatureView: View {
         let dark = colorScheme == .dark
         switch c {
         case ..<(-20):  return ("Extreme Cold", "🧊", dark ? Color(red: 0.15, green: 0.35, blue: 0.95) : Color(red: 0.10, green: 0.20, blue: 0.82))
-        case (-20)..<0: return ("Freezing",     "❄️", dark ? Color(red: 0.25, green: 0.60, blue: 0.95) : Color(red: 0.10, green: 0.38, blue: 0.88))
-        case 0..<10:    return ("Cold",         "🌨", dark ? Color(red: 0.15, green: 0.70, blue: 0.85) : Color(red: 0.05, green: 0.48, blue: 0.78))
-        case 10..<18:   return ("Cool",         "🌤", dark ? Color(red: 0.15, green: 0.80, blue: 0.55) : Color(red: 0.05, green: 0.55, blue: 0.32))
-        case 18..<26:   return ("Comfortable",  "☀️", dark ? Color(red: 0.90, green: 0.78, blue: 0.15) : Color(red: 0.62, green: 0.44, blue: 0.00))
-        case 26..<37:   return ("Warm",         "🌡️", dark ? Color(red: 1.00, green: 0.55, blue: 0.10) : Color(red: 0.80, green: 0.32, blue: 0.00))
-        case 37..<60:   return ("Hot",          "🔥", dark ? Color(red: 0.95, green: 0.28, blue: 0.08) : Color(red: 0.80, green: 0.12, blue: 0.00))
+        case (-20)..<0: return ("Freezing", "❄️", dark ? Color(red: 0.25, green: 0.60, blue: 0.95) : Color(red: 0.10, green: 0.38, blue: 0.88))
+        case 0..<10:    return ("Cold", "🌨", dark ? Color(red: 0.15, green: 0.70, blue: 0.85) : Color(red: 0.05, green: 0.48, blue: 0.78))
+        case 10..<18:   return ("Cool", "🌤", dark ? Color(red: 0.15, green: 0.80, blue: 0.55) : Color(red: 0.05, green: 0.55, blue: 0.32))
+        case 18..<26:   return ("Comfortable", "☀️", dark ? Color(red: 0.90, green: 0.78, blue: 0.15) : Color(red: 0.62, green: 0.44, blue: 0.00))
+        case 26..<37:   return ("Warm", "🌡️", dark ? Color(red: 1.00, green: 0.55, blue: 0.10) : Color(red: 0.80, green: 0.32, blue: 0.00))
+        case 37..<60:   return ("Hot", "🔥", dark ? Color(red: 0.95, green: 0.28, blue: 0.08) : Color(red: 0.80, green: 0.12, blue: 0.00))
         default:        return ("Extreme Heat", "♨️", dark ? Color(red: 0.85, green: 0.08, blue: 0.05) : Color(red: 0.72, green: 0.05, blue: 0.00))
         }
     }
@@ -419,9 +419,9 @@ struct TemperatureView: View {
 
     private var inputSection: some View {
         VStack(spacing: 12) {
-            cardRow(field: .celsius,    text: $celsiusText)
+            cardRow(field: .celsius, text: $celsiusText)
             cardRow(field: .fahrenheit, text: $fahrenheitText)
-            cardRow(field: .kelvin,     text: $kelvinText)
+            cardRow(field: .kelvin, text: $kelvinText)
         }
     }
 

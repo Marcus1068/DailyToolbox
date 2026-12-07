@@ -123,7 +123,7 @@ extension ChemElement {
         return dict
     }()
 
-    // swiftlint:disable line_length
+    // swiftlint:disable line_length comma colon
     static let all: [ChemElement] = [
         // ── Period 1 ───────────────────────────────────────────────────────────
         ChemElement(atomicNumber:  1, symbol: "H",  name: "Hydrogen",      germanName: "Wasserstoff",   atomicMass:   1.0080, period: 1, group:  1, category: .nonmetal,           state: .gas,     electronConfig: "1s\u{00B9}",                              electronegativity: 2.20),
@@ -253,9 +253,9 @@ extension ChemElement {
         ChemElement(atomicNumber: 115, symbol: "Mc", name: "Moscovium",    germanName: "Moscovium",      atomicMass: 290.0000, period: 7, group: 15, category: .postTransitionMetal, state: .unknown, electronConfig: "[Rn] 5f\u{00B9}\u{2074} 6d\u{00B9}\u{2070} 7s\u{00B2} 7p\u{00B3}", electronegativity: nil),
         ChemElement(atomicNumber: 116, symbol: "Lv", name: "Livermorium",  germanName: "Livermorium",    atomicMass: 293.0000, period: 7, group: 16, category: .postTransitionMetal, state: .unknown, electronConfig: "[Rn] 5f\u{00B9}\u{2074} 6d\u{00B9}\u{2070} 7s\u{00B2} 7p\u{2074}", electronegativity: nil),
         ChemElement(atomicNumber: 117, symbol: "Ts", name: "Tennessine",   germanName: "Tennessine",     atomicMass: 294.0000, period: 7, group: 17, category: .halogen,            state: .unknown, electronConfig: "[Rn] 5f\u{00B9}\u{2074} 6d\u{00B9}\u{2070} 7s\u{00B2} 7p\u{2075}", electronegativity: nil),
-        ChemElement(atomicNumber: 118, symbol: "Og", name: "Oganesson",    germanName: "Oganesson",      atomicMass: 294.0000, period: 7, group: 18, category: .nobleGas,           state: .unknown, electronConfig: "[Rn] 5f\u{00B9}\u{2074} 6d\u{00B9}\u{2070} 7s\u{00B2} 7p\u{2076}", electronegativity: nil),
+        ChemElement(atomicNumber: 118, symbol: "Og", name: "Oganesson",    germanName: "Oganesson",      atomicMass: 294.0000, period: 7, group: 18, category: .nobleGas,           state: .unknown, electronConfig: "[Rn] 5f\u{00B9}\u{2074} 6d\u{00B9}\u{2070} 7s\u{00B2} 7p\u{2076}", electronegativity: nil)
     ]
-    // swiftlint:enable line_length
+    // swiftlint:enable line_length comma colon
 }
 
 // MARK: - Element Cell View
@@ -354,17 +354,17 @@ struct ElementDetailView: View {
 
     private var infoGrid: some View {
         VStack(spacing: 0) {
-            detailRow(label: "German Name",    value: element.germanName)
+            detailRow(label: "German Name", value: element.germanName)
             Divider().background(.white.opacity(0.15))
-            detailRow(label: "Atomic Mass",    value: String(format: "%.4f u", element.atomicMass))
+            detailRow(label: "Atomic Mass", value: String(format: "%.4f u", element.atomicMass))
             Divider().background(.white.opacity(0.15))
-            detailRow(label: "Period",         value: "\(element.period)")
+            detailRow(label: "Period", value: "\(element.period)")
             Divider().background(.white.opacity(0.15))
-            detailRow(label: "Group",          value: element.group == 0 ? NSLocalizedString("f-block", comment: "") : "\(element.group)")
+            detailRow(label: "Group", value: element.group == 0 ? NSLocalizedString("f-block", comment: "") : "\(element.group)")
             Divider().background(.white.opacity(0.15))
-            detailRow(label: "Category",       value: NSLocalizedString(element.category.rawValue, comment: ""), accent: element.category.color)
+            detailRow(label: "Category", value: NSLocalizedString(element.category.rawValue, comment: ""), accent: element.category.color)
             Divider().background(.white.opacity(0.15))
-            detailRow(label: "State (25 °C)",  value: NSLocalizedString(element.state.rawValue, comment: ""), icon: element.state.icon)
+            detailRow(label: "State (25 °C)", value: NSLocalizedString(element.state.rawValue, comment: ""), icon: element.state.icon)
             if let en = element.electronegativity {
                 Divider().background(.white.opacity(0.15))
                 detailRow(label: "Electronegativity", value: String(format: "%.2f (Pauling)", en))
@@ -578,14 +578,14 @@ struct PeriodicTableView: View {
     @State private var selectedElement: ChemElement?
     @State private var zoomScale: CGFloat = 1.0
     @State private var molarFormula: String = ""
-    @State private var molarResult: MolarMassResult? = nil
-    @State private var molarError: String? = nil
+    @State private var molarResult: MolarMassResult?
+    @State private var molarError: String?
 
-    private let baseCellWidth:  CGFloat = 44
+    private let baseCellWidth: CGFloat = 44
     private let baseCellHeight: CGFloat = 52
-    private let cellSpacing:    CGFloat = 3
+    private let cellSpacing: CGFloat = 3
 
-    private var cellWidth:  CGFloat { baseCellWidth  * zoomScale }
+    private var cellWidth: CGFloat { baseCellWidth  * zoomScale }
     private var cellHeight: CGFloat { baseCellHeight * zoomScale }
 
     var body: some View {
@@ -748,6 +748,7 @@ struct PeriodicTableView: View {
 
             // Info card
             VStack(alignment: .leading, spacing: 4) {
+                // swiftlint:disable:next line_length - the English text is also the localization key
                 Text("Molar mass is the mass of one mole (6.022 × 10²³ particles) of a substance. Enter a formula to calculate the total mass in g/mol from standard atomic weights.")
                     .font(.caption)
                     .foregroundStyle(Color.primary.opacity(0.55))

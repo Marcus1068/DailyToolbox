@@ -36,9 +36,9 @@ private enum TermUnit: String, CaseIterable {
 
 private struct LoanResult {
     let monthlyPayment: Double
-    let totalPaid:      Double
-    let totalInterest:  Double
-    let numPayments:    Int
+    let totalPaid: Double
+    let totalInterest: Double
+    let numPayments: Int
 
     static func calculate(principal: Double, annualRate: Double, termMonths: Int) -> LoanResult? {
         guard principal > 0, annualRate >= 0, termMonths > 0 else { return nil }
@@ -62,16 +62,25 @@ struct LoanCalculatorView: View {
     @State private var rateText      = ""
     @State private var termText      = ""
     @State private var termUnit: TermUnit = .years
-    @State private var result: LoanResult? = nil
+    @State private var result: LoanResult?
     @FocusState private var focused: Int?
     @Environment(\.colorScheme) private var colorScheme
 
-    private var accent: Color       { colorScheme == .dark ? Color(red: 0.45, green: 0.70, blue: 1.00) : Color(red: 0.08, green: 0.40, blue: 0.88) }
-    private var totalPaidColor: Color   { colorScheme == .dark ? Color(red: 0.70, green: 0.90, blue: 1.00) : Color(red: 0.06, green: 0.42, blue: 0.82) }
+    private var accent: Color { colorScheme == .dark ? Color(red: 0.45, green: 0.70, blue: 1.00) : Color(red: 0.08, green: 0.40, blue: 0.88) }
+    private var totalPaidColor: Color { colorScheme == .dark ? Color(red: 0.70, green: 0.90, blue: 1.00) : Color(red: 0.06, green: 0.42, blue: 0.82) }
     private var totalInterestColor: Color { colorScheme == .dark ? Color(red: 1.00, green: 0.65, blue: 0.45) : Color(red: 0.80, green: 0.32, blue: 0.00) }
-    private var principalBarColor: Color  { colorScheme == .dark ? Color(red: 0.35, green: 0.65, blue: 1.00) : Color(red: 0.10, green: 0.40, blue: 0.88) }
-    private var interestBarColor: Color   { colorScheme == .dark ? Color(red: 1.00, green: 0.55, blue: 0.35) : Color(red: 0.82, green: 0.28, blue: 0.05) }
-    private var headerCircle: LinearGradient { LinearGradient(colors: [colorScheme == .dark ? Color(red:0.35,green:0.60,blue:1.00) : Color(red:0.10,green:0.38,blue:0.88), colorScheme == .dark ? Color(red:0.20,green:0.40,blue:0.90) : Color(red:0.06,green:0.22,blue:0.78)], startPoint: .topLeading, endPoint: .bottomTrailing) }
+    private var principalBarColor: Color { colorScheme == .dark ? Color(red: 0.35, green: 0.65, blue: 1.00) : Color(red: 0.10, green: 0.40, blue: 0.88) }
+    private var interestBarColor: Color { colorScheme == .dark ? Color(red: 1.00, green: 0.55, blue: 0.35) : Color(red: 0.82, green: 0.28, blue: 0.05) }
+    private var headerCircle: LinearGradient {
+        let isDark = colorScheme == .dark
+        return LinearGradient(
+            colors: [
+                isDark ? Color(red: 0.35, green: 0.60, blue: 1.00) : Color(red: 0.10, green: 0.38, blue: 0.88),
+                isDark ? Color(red: 0.20, green: 0.40, blue: 0.90) : Color(red: 0.06, green: 0.22, blue: 0.78)
+            ],
+            startPoint: .topLeading, endPoint: .bottomTrailing
+        )
+    }
 
     private func calculate() {
         let p = Double(principalText.replacing(",", with: ".")) ?? 0
@@ -122,11 +131,11 @@ struct LoanCalculatorView: View {
     private var background: some View {
         MeshGradient(
             width: 3, height: 3,
-            points: [[0.0,0.0],[0.5,0.0],[1.0,0.0],[0.0,0.5],[0.5,0.5],[1.0,0.5],[0.0,1.0],[0.5,1.0],[1.0,1.0]],
+            points: [[0.0, 0.0], [0.5, 0.0], [1.0, 0.0], [0.0, 0.5], [0.5, 0.5], [1.0, 0.5], [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]],
             colors: [
-                Color(red:0.04,green:0.07,blue:0.20), Color(red:0.05,green:0.09,blue:0.25), Color(red:0.04,green:0.07,blue:0.22),
-                Color(red:0.05,green:0.09,blue:0.24), Color(red:0.07,green:0.12,blue:0.32), Color(red:0.05,green:0.09,blue:0.26),
-                Color(red:0.03,green:0.06,blue:0.18), Color(red:0.05,green:0.08,blue:0.22), Color(red:0.03,green:0.06,blue:0.18)
+                Color(red: 0.04, green: 0.07, blue: 0.20), Color(red: 0.05, green: 0.09, blue: 0.25), Color(red: 0.04, green: 0.07, blue: 0.22),
+                Color(red: 0.05, green: 0.09, blue: 0.24), Color(red: 0.07, green: 0.12, blue: 0.32), Color(red: 0.05, green: 0.09, blue: 0.26),
+                Color(red: 0.03, green: 0.06, blue: 0.18), Color(red: 0.05, green: 0.08, blue: 0.22), Color(red: 0.03, green: 0.06, blue: 0.18)
             ]
         ).ignoresSafeArea()
     }
@@ -195,7 +204,8 @@ struct LoanCalculatorView: View {
     }
 
     @ViewBuilder
-    private func loanField(label: LocalizedStringKey, placeholder: LocalizedStringKey, text: Binding<String>, focusTag: Int, prefix: String, suffix: String? = nil) -> some View {
+    private func loanField(label: LocalizedStringKey, placeholder: LocalizedStringKey, text: Binding<String>,
+                           focusTag: Int, prefix: String, suffix: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(label).font(.caption.weight(.semibold)).foregroundStyle(accent.opacity(0.80))
             HStack(spacing: 10) {

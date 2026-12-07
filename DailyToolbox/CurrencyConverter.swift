@@ -24,7 +24,6 @@ limitations under the License.
 //  Copyright © 2020 Marcus Deuß. All rights reserved.
 //
 
-
 // uses this XML from ECB website:
 /* <gesmes:Envelope xmlns:gesmes="http://www.gesmes.org/xml/2002-08-01" xmlns="http://www.ecb.int/vocabulary/2002-08-01/eurofxref">
 <gesmes:subject>Reference rates</gesmes:subject>
@@ -40,7 +39,6 @@ limitations under the License.
 </gesmes:Envelope>
  */
 
-
 import Foundation
 
 // store struct in JSON as file in case of network problems
@@ -54,7 +52,7 @@ private let xmlFile: String = "https://www.ecb.europa.eu/stats/eurofxref/eurofxr
 
 // works based on EUR reference currency
 class CurrencyConverter: NSObject, XMLParserDelegate {
-    
+
     // variables
     private var currency = String()
     private var rate = String()
@@ -64,7 +62,7 @@ class CurrencyConverter: NSObject, XMLParserDelegate {
     private override init() {
         super.init()
     }
-    
+
     /// Async factory: fetches live rates from ECB, falls back to cached JSON on failure.
     static func load() async -> CurrencyConverter {
         let converter = CurrencyConverter()
@@ -121,29 +119,29 @@ class CurrencyConverter: NSObject, XMLParserDelegate {
             print("File Read Error: \(error)")
         }
     }
-    
+
     // MARK: - Public API
 
     func getLastUpdate() -> String {
         return lastUpdate
     }
-    
+
     func getCurrencyList() -> [Cube] {
         return cubes
     }
-    
+
     func getCurrencyStrings() -> [String] {
         return cubes.map(\.currency).removingDuplicates()
     }
-    
+
     func getCurrencyArray() -> [[String]] {
         return cubes.map { [$0.currency, $0.currency] }.removingDuplicates()
     }
-    
+
     func getRate(currency: String) -> Double {
         return cubes.first(where: { $0.currency == currency }).flatMap { Double($0.rate) } ?? 1.0
     }
-    
+
     // convert from currency A to currency B
     // 1. convert base currency to EUR
     // 2. compute EUR * dest
@@ -152,10 +150,11 @@ class CurrencyConverter: NSObject, XMLParserDelegate {
         let dest = getRate(currency: destCurrency)
         return 1.0 / base * dest
     }
-    
+
     // MARK: - XMLParserDelegate
 
-    func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
+    func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?,
+                qualifiedName qName: String?, attributes attributeDict: [String: String] = [:]) {
         if elementName == "Cube" {
             if let name = attributeDict["currency"] {
                 currency = name
@@ -198,7 +197,7 @@ extension CurrencyConverter {
             Cube(currency: "SEK", rate: "11.2340"),
             Cube(currency: "NOK", rate: "11.7650"),
             Cube(currency: "DKK", rate: "7.4600"),
-            Cube(currency: "PLN", rate: "4.2480"),
+            Cube(currency: "PLN", rate: "4.2480")
         ]
         c.lastUpdate = "Preview data"
         return c

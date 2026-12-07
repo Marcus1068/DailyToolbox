@@ -153,7 +153,11 @@ private enum ReverseOmUnit: String, CaseIterable, Identifiable {
     case ohms = "Ω", kilo = "kΩ", mega = "MΩ"
     var id: String { rawValue }
     var factor: Double {
-        switch self { case .ohms: return 1; case .kilo: return 1_000; case .mega: return 1_000_000 }
+        switch self {
+        case .ohms: return 1
+        case .kilo: return 1_000
+        case .mega: return 1_000_000
+        }
     }
 }
 
@@ -359,7 +363,7 @@ struct ResistorColorCodeView: View {
     @State private var reverseMode  = false
     @State private var reverseText  = ""
     @State private var reverseUnit  = ReverseOmUnit.ohms
-    @State private var reverseValid: Bool? = nil
+    @State private var reverseValid: Bool?
     @FocusState private var reverseFocused: Bool
 
     // 4-band: d1 d2 mult tol
@@ -495,14 +499,14 @@ struct ResistorColorCodeView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.12,green:0.07,blue:0.02), Color(red:0.16,green:0.10,blue:0.03), Color(red:0.12,green:0.07,blue:0.02),
-                Color(red:0.16,green:0.10,blue:0.03), Color(red:0.22,green:0.14,blue:0.04), Color(red:0.16,green:0.10,blue:0.03),
-                Color(red:0.10,green:0.06,blue:0.01), Color(red:0.14,green:0.09,blue:0.02), Color(red:0.10,green:0.06,blue:0.01)
+                Color(red: 0.12, green: 0.07, blue: 0.02), Color(red: 0.16, green: 0.10, blue: 0.03), Color(red: 0.12, green: 0.07, blue: 0.02),
+                Color(red: 0.16, green: 0.10, blue: 0.03), Color(red: 0.22, green: 0.14, blue: 0.04), Color(red: 0.16, green: 0.10, blue: 0.03),
+                Color(red: 0.10, green: 0.06, blue: 0.01), Color(red: 0.14, green: 0.09, blue: 0.02), Color(red: 0.10, green: 0.06, blue: 0.01)
             ]
         )
         .ignoresSafeArea()
@@ -779,7 +783,10 @@ struct ResistorColorCodeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Text("—").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 50, alignment: .center)
                     Text("—").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 88, alignment: .center)
-                    Text("±20%").font(.system(size: 10, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 72, alignment: .trailing)
+                    Text("±20%")
+                        .font(.system(size: 10, design: .monospaced))
+                        .foregroundStyle(Color.primary.opacity(0.65))
+                        .frame(width: 72, alignment: .trailing)
                 }
             }
         }

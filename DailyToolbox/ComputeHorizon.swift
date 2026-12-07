@@ -26,33 +26,31 @@ limitations under the License.
 
 import Foundation
 
-class ComputeHorizon: CustomStringConvertible{
-    
+class ComputeHorizon: CustomStringConvertible {
+
     // properties
-    
+
     private var eyeLevel: Double   // in meter
     private var altitude: Double   // altitude of user in meter
-    
+
     // computed properties
-    
-    var viewDistance: Double{
-        get {
-            return 3.57 * sqrt(eyeLevel + altitude)
-        }
+
+    var viewDistance: Double {
+        3.57 * sqrt(eyeLevel + altitude)
     }
-    
-    var viewDistanceToString: String{
+
+    var viewDistanceToString: String {
         return viewDistance.formatted(.number.precision(.fractionLength(2))) + "km"
     }
-    
+
     // init
-    
+
     init(eyeLevel: Double, altitude: Double) {
         self.eyeLevel = eyeLevel
         self.altitude = altitude
     }
-    
-    var description: String{
+
+    var description: String {
         return viewDistance.formatted(.number.precision(.fractionLength(2))) + "km"
     }
 }

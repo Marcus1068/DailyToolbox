@@ -26,51 +26,51 @@ limitations under the License.
 
 import Foundation
 
-class InterestRate{
+class InterestRate {
     // Eigenschaften
-    
+
     // https://www.gut-erklaert.de/mathematik/zinsrechnung-formeln-beispiele.html
-    
+
     // interest
     var zinsen: Double
-    
-    var zinsenToString: String{
+
+    var zinsenToString: String {
         return zinsen.formatted(.number.precision(.fractionLength(2)))
     }
-    
+
     // capital
     var kapital: Double
-    
-    var kapitalToString: String{
+
+    var kapitalToString: String {
         return kapital.formatted(.number.precision(.fractionLength(2)))
     }
-    
+
     // interest rate
     var zinssatz: Double
-    
-    var zinssatzToString: String{
+
+    var zinssatzToString: String {
         return zinssatz.formatted(.number.precision(.fractionLength(2)))
     }
-    
+
     // Kapital ermitteln
-    init(zinsen: Double, zinssatz: Double){
+    init(zinsen: Double, zinssatz: Double) {
         self.zinsen = zinsen
         self.zinssatz = zinssatz
         self.kapital = zinsen / zinssatz * 100.0
     }
-    
+
     // Zinssatz in % ermitteln
-    init(zinsen: Double, kapital: Double){
+    init(zinsen: Double, kapital: Double) {
         self.zinsen = zinsen
         self.kapital = kapital
         self.zinssatz = zinsen / kapital * 100.0
     }
-    
+
     // Zinswert ermitteln
-    init(zinssatz: Double, kapital: Double){
+    init(zinssatz: Double, kapital: Double) {
         self.zinssatz = zinssatz
         self.kapital = kapital
         self.zinsen = zinssatz * kapital / 100.0
     }
-    
+
 }

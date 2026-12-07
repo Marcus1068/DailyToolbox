@@ -17,7 +17,7 @@ limitations under the License.
 */
 
 /*
- MasterView.swift
+ HomeView.swift
  DailyToolbox
 
  SwiftUI home screen — primary panel in NavigationSplitView (iPad) and root
@@ -65,48 +65,51 @@ struct ToolSection: Identifiable {
 // MARK: - Static catalogue
 
 extension ToolSection {
+    // One tool per line, so the catalogue reads like a table.
+    // swiftlint:disable line_length
     static let catalogue: [ToolSection] = [
         ToolSection(title: "Numbers", items: [
-            ToolItem(id: "showPercentage",   name: "Percentage",     subtitle: "Base & rate",                    icon: "percent",                        color: Color(red: 0.00, green: 0.80, blue: 0.85), segueId: "showPercentage"),
-            ToolItem(id: "showCurrency",     name: "Currency",       subtitle: "Exchange rates",                 icon: "coloncurrencysign.circle.fill",  color: Color(red: 0.45, green: 0.20, blue: 0.90), segueId: "showCurrency"),
-            ToolItem(id: "showDecimal",      name: "Number Bases",   subtitle: "Hex \u{00B7} Dec \u{00B7} Bin",  icon: "number.circle.fill",             color: Color(red: 0.20, green: 0.45, blue: 1.00), segueId: "showDecimal"),
-            ToolItem(id: "showInterestRate", name: "Interest Rate",  subtitle: "Compound & simple",              icon: "chart.line.uptrend.xyaxis",      color: Color(red: 0.00, green: 0.78, blue: 0.42), segueId: "showInterestRate"),
-            ToolItem(id: "showRoman",        name: "Roman Numerals", subtitle: "Bi-directional",                 icon: "character.book.closed.fill",     color: Color(red: 0.78, green: 0.10, blue: 0.18), segueId: "showRoman"),
-            ToolItem(id: "showLoan",         name: "Loan Calculator",subtitle: "Monthly payment & interest",     icon: "house.fill",                     color: Color(red: 0.35, green: 0.55, blue: 0.95), segueId: "showLoan"),
-            ToolItem(id: "showBMI",          name: "BMI Calculator", subtitle: "BMI · BMR · Ideal weight",       icon: "figure.stand",                   color: Color(red: 0.90, green: 0.35, blue: 0.30), segueId: "showBMI"),
-            ToolItem(id: "showStatistics",   name: "Statistics",     subtitle: "Mean · Median · Std Dev",        icon: "chart.bar.fill",                 color: Color(red: 0.00, green: 0.72, blue: 0.60), segueId: "showStatistics"),
+            ToolItem(id: "showPercentage", name: "Percentage", subtitle: "Base & rate", icon: "percent", color: Color(red: 0.00, green: 0.80, blue: 0.85), segueId: "showPercentage"),
+            ToolItem(id: "showCurrency", name: "Currency", subtitle: "Exchange rates", icon: "coloncurrencysign.circle.fill", color: Color(red: 0.45, green: 0.20, blue: 0.90), segueId: "showCurrency"),
+            ToolItem(id: "showDecimal", name: "Number Bases", subtitle: "Hex \u{00B7} Dec \u{00B7} Bin", icon: "number.circle.fill", color: Color(red: 0.20, green: 0.45, blue: 1.00), segueId: "showDecimal"),
+            ToolItem(id: "showInterestRate", name: "Interest Rate", subtitle: "Compound & simple", icon: "chart.line.uptrend.xyaxis", color: Color(red: 0.00, green: 0.78, blue: 0.42), segueId: "showInterestRate"),
+            ToolItem(id: "showRoman", name: "Roman Numerals", subtitle: "Bi-directional", icon: "character.book.closed.fill", color: Color(red: 0.78, green: 0.10, blue: 0.18), segueId: "showRoman"),
+            ToolItem(id: "showLoan", name: "Loan Calculator", subtitle: "Monthly payment & interest", icon: "house.fill", color: Color(red: 0.35, green: 0.55, blue: 0.95), segueId: "showLoan"),
+            ToolItem(id: "showBMI", name: "BMI Calculator", subtitle: "BMI · BMR · Ideal weight", icon: "figure.stand", color: Color(red: 0.90, green: 0.35, blue: 0.30), segueId: "showBMI"),
+            ToolItem(id: "showStatistics", name: "Statistics", subtitle: "Mean · Median · Std Dev", icon: "chart.bar.fill", color: Color(red: 0.00, green: 0.72, blue: 0.60), segueId: "showStatistics")
         ]),
         ToolSection(title: "Conversions", items: [
-            ToolItem(id: "showTemp",         name: "Temperature",    subtitle: "\u{00B0}C \u{00B7} \u{00B0}F \u{00B7} K", icon: "thermometer.medium",  color: Color(red: 0.95, green: 0.42, blue: 0.08), segueId: "showTemp"),
-            ToolItem(id: "showUnitConv",     name: "Unit Converter", subtitle: "Length · Weight · Volume · Speed",          icon: "arrow.left.arrow.right", color: Color(red: 0.20, green: 0.55, blue: 1.00), segueId: "showUnitConv"),
-            ToolItem(id: "showPower",        name: "Power",          subtitle: "Watts & cost",                   icon: "bolt.fill",                      color: Color(red: 1.00, green: 0.60, blue: 0.00), segueId: "showPower"),
-            ToolItem(id: "showTranslation",  name: "Translation",    subtitle: "dict.leo.org",                   icon: "character.bubble.fill",          color: Color(red: 0.00, green: 0.65, blue: 0.72), segueId: "showTranslation"),
-            ToolItem(id: "showColorPicker",  name: "Color Picker",   subtitle: "HEX · RGB · HSB · CMYK",        icon: "paintpalette.fill",              color: Color(red: 0.80, green: 0.30, blue: 0.90), segueId: "showColorPicker"),
-            ToolItem(id: "showAreaVolume",   name: "Area & Volume",  subtitle: "Shapes & formulas",              icon: "square.on.circle",               color: Color(red: 0.25, green: 0.75, blue: 0.40), segueId: "showAreaVolume"),
-            ToolItem(id: "showAspectRatio",  name: "Aspect Ratio",   subtitle: "Scale & ratio calculator",       icon: "aspectratio.fill",               color: Color(red: 0.70, green: 0.40, blue: 1.00), segueId: "showAspectRatio"),
+            ToolItem(id: "showTemp", name: "Temperature", subtitle: "\u{00B0}C \u{00B7} \u{00B0}F \u{00B7} K", icon: "thermometer.medium", color: Color(red: 0.95, green: 0.42, blue: 0.08), segueId: "showTemp"),
+            ToolItem(id: "showUnitConv", name: "Unit Converter", subtitle: "Length · Weight · Volume · Speed", icon: "arrow.left.arrow.right", color: Color(red: 0.20, green: 0.55, blue: 1.00), segueId: "showUnitConv"),
+            ToolItem(id: "showPower", name: "Power", subtitle: "Watts & cost", icon: "bolt.fill", color: Color(red: 1.00, green: 0.60, blue: 0.00), segueId: "showPower"),
+            ToolItem(id: "showTranslation", name: "Translation", subtitle: "dict.leo.org", icon: "character.bubble.fill", color: Color(red: 0.00, green: 0.65, blue: 0.72), segueId: "showTranslation"),
+            ToolItem(id: "showColorPicker", name: "Color Picker", subtitle: "HEX · RGB · HSB · CMYK", icon: "paintpalette.fill", color: Color(red: 0.80, green: 0.30, blue: 0.90), segueId: "showColorPicker"),
+            ToolItem(id: "showAreaVolume", name: "Area & Volume", subtitle: "Shapes & formulas", icon: "square.on.circle", color: Color(red: 0.25, green: 0.75, blue: 0.40), segueId: "showAreaVolume"),
+            ToolItem(id: "showAspectRatio", name: "Aspect Ratio", subtitle: "Scale & ratio calculator", icon: "aspectratio.fill", color: Color(red: 0.70, green: 0.40, blue: 1.00), segueId: "showAspectRatio")
         ]),
         ToolSection(title: "Science", items: [
-            ToolItem(id: "showMoonPhase",     name: "Moon Phase",          subtitle: "Lunar cycle · Illumination",     icon: "moonphase.waxing.gibbous",       color: Color(red: 0.55, green: 0.48, blue: 0.90), segueId: "showMoonPhase"),
-            ToolItem(id: "showResistor",      name: "Resistor Color Code", subtitle: "4-band & 5-band",                icon: "waveform.path.ecg",              color: Color(red: 0.80, green: 0.45, blue: 0.10), segueId: "showResistor"),
-            ToolItem(id: "showOhmsLaw",       name: "Ohm's Law",           subtitle: "V · I · R · P calculator",      icon: "bolt.horizontal.circle.fill",    color: Color(red: 1.00, green: 0.70, blue: 0.15), segueId: "showOhmsLaw"),
-            ToolItem(id: "showPeriodicTable", name: "Periodic Table",      subtitle: "118 elements · Groups & periods", icon: "atom",                           color: Color(red: 0.20, green: 0.75, blue: 0.55), segueId: "showPeriodicTable"),
+            ToolItem(id: "showMoonPhase", name: "Moon Phase", subtitle: "Lunar cycle · Illumination", icon: "moonphase.waxing.gibbous", color: Color(red: 0.55, green: 0.48, blue: 0.90), segueId: "showMoonPhase"),
+            ToolItem(id: "showResistor", name: "Resistor Color Code", subtitle: "4-band & 5-band", icon: "waveform.path.ecg", color: Color(red: 0.80, green: 0.45, blue: 0.10), segueId: "showResistor"),
+            ToolItem(id: "showOhmsLaw", name: "Ohm's Law", subtitle: "V · I · R · P calculator", icon: "bolt.horizontal.circle.fill", color: Color(red: 1.00, green: 0.70, blue: 0.15), segueId: "showOhmsLaw"),
+            ToolItem(id: "showPeriodicTable", name: "Periodic Table", subtitle: "118 elements · Groups & periods", icon: "atom", color: Color(red: 0.20, green: 0.75, blue: 0.55), segueId: "showPeriodicTable")
         ]),
         ToolSection(title: "Tools", items: [
-            ToolItem(id: "showHolidays",      name: "Holidays",subtitle: "DE · AT · CH · FR · IT · DK",       icon: "flag.fill",                      color: Color(red: 0.95, green: 0.75, blue: 0.20), segueId: "showHolidays"),
-            ToolItem(id: "showFuelCost",      name: "Fuel Cost",      subtitle: "Trip · Consumption · Price",     icon: "fuelpump.fill",                  color: Color(red: 0.25, green: 0.78, blue: 0.55), segueId: "showFuelCost"),
-            ToolItem(id: "showRandomizer",    name: "Randomizer",     subtitle: "Coin · Dice · Number · List",    icon: "dice.fill",                      color: Color(red: 1.00, green: 0.60, blue: 0.15), segueId: "showRandomizer"),
-            ToolItem(id: "showTipSplitter",  name: "Tip Splitter",   subtitle: "Bill & tip per person",          icon: "fork.knife.circle.fill",         color: Color(red: 0.90, green: 0.62, blue: 0.10), segueId: "showTipSplitter"),
-            ToolItem(id: "showQRCode",       name: "QR Code",        subtitle: "URL · Text · WiFi · Contact",    icon: "qrcode",                         color: Color(red: 0.55, green: 0.35, blue: 0.95), segueId: "showQRCode"),
+            ToolItem(id: "showHolidays", name: "Holidays", subtitle: "DE · AT · CH · FR · IT · DK", icon: "flag.fill", color: Color(red: 0.95, green: 0.75, blue: 0.20), segueId: "showHolidays"),
+            ToolItem(id: "showFuelCost", name: "Fuel Cost", subtitle: "Trip · Consumption · Price", icon: "fuelpump.fill", color: Color(red: 0.25, green: 0.78, blue: 0.55), segueId: "showFuelCost"),
+            ToolItem(id: "showRandomizer", name: "Randomizer", subtitle: "Coin · Dice · Number · List", icon: "dice.fill", color: Color(red: 1.00, green: 0.60, blue: 0.15), segueId: "showRandomizer"),
+            ToolItem(id: "showTipSplitter", name: "Tip Splitter", subtitle: "Bill & tip per person", icon: "fork.knife.circle.fill", color: Color(red: 0.90, green: 0.62, blue: 0.10), segueId: "showTipSplitter"),
+            ToolItem(id: "showQRCode", name: "QR Code", subtitle: "URL · Text · WiFi · Contact", icon: "qrcode", color: Color(red: 0.55, green: 0.35, blue: 0.95), segueId: "showQRCode"),
 
             ToolItem(id: "showBarcodeScanner", name: "Barcode Scanner", subtitle: "EAN · QR · Code 128", icon: "barcode.viewfinder", color: Color(red: 0.15, green: 0.65, blue: 0.90), segueId: "showBarcodeScanner"),
-            ToolItem(id: "showCalendar",     name: "Calendar",       subtitle: "Date calculations",              icon: "calendar.circle.fill",           color: Color(red: 0.55, green: 0.10, blue: 0.82), segueId: "showCalendar"),
-            ToolItem(id: "showHorizon",      name: "Horizon",        subtitle: "Visibility range",               icon: "binoculars.fill",                color: Color(red: 0.10, green: 0.58, blue: 0.90), segueId: "showHorizon"),
-            ToolItem(id: "showSunrise",      name: "Sunrise & Sunset", subtitle: "Solar times · Golden hour",    icon: "sun.horizon.fill",               color: Color(red: 1.00, green: 0.72, blue: 0.10), segueId: "showSunrise"),
-            ToolItem(id: "showWindChill",    name: "Wind Chill",       subtitle: "Feels-like · Heat index",        icon: "wind",                           color: Color(red: 0.20, green: 0.62, blue: 0.95), segueId: "showWindChill"),
-            ToolItem(id: "showBenchmark",    name: "Benchmark",      subtitle: "Device speed",                   icon: "speedometer",                    color: Color(red: 0.00, green: 0.82, blue: 1.00), segueId: "showBenchmark"),
-            ToolItem(id: "showAbout",        name: "About",          subtitle: "DailyToolbox",                   icon: "info.circle.fill",               color: Color(red: 0.20, green: 0.50, blue: 1.00), segueId: "showAbout"),
-        ]),
+            ToolItem(id: "showCalendar", name: "Calendar", subtitle: "Date calculations", icon: "calendar.circle.fill", color: Color(red: 0.55, green: 0.10, blue: 0.82), segueId: "showCalendar"),
+            ToolItem(id: "showHorizon", name: "Horizon", subtitle: "Visibility range", icon: "binoculars.fill", color: Color(red: 0.10, green: 0.58, blue: 0.90), segueId: "showHorizon"),
+            ToolItem(id: "showSunrise", name: "Sunrise & Sunset", subtitle: "Solar times · Golden hour", icon: "sun.horizon.fill", color: Color(red: 1.00, green: 0.72, blue: 0.10), segueId: "showSunrise"),
+            ToolItem(id: "showWindChill", name: "Wind Chill", subtitle: "Feels-like · Heat index", icon: "wind", color: Color(red: 0.20, green: 0.62, blue: 0.95), segueId: "showWindChill"),
+            ToolItem(id: "showBenchmark", name: "Benchmark", subtitle: "Device speed", icon: "speedometer", color: Color(red: 0.00, green: 0.82, blue: 1.00), segueId: "showBenchmark"),
+            ToolItem(id: "showAbout", name: "About", subtitle: "DailyToolbox", icon: "info.circle.fill", color: Color(red: 0.20, green: 0.50, blue: 1.00), segueId: "showAbout")
+        ])
     ]
+    // swiftlint:enable line_length
 }
 
 // MARK: - ToolPlaceholder (shared between ContentView and preview)
@@ -127,9 +130,9 @@ struct ToolPlaceholder: View {
     }
 }
 
-// MARK: - MasterView
+// MARK: - HomeView
 
-struct MasterView: View {
+struct HomeView: View {
 
     let onSelect: (ToolItem) -> Void
 
@@ -191,7 +194,10 @@ struct MasterView: View {
     private var titleGradient: LinearGradient {
         colorScheme == .dark
             ? LinearGradient(colors: [Color.primary, Color(red: 0.30, green: 0.50, blue: 0.90)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            : LinearGradient(colors: [Color(red: 0.05, green: 0.05, blue: 0.15), Color(red: 0.10, green: 0.30, blue: 0.72)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            : LinearGradient(
+                  colors: [Color(red: 0.05, green: 0.05, blue: 0.15), Color(red: 0.10, green: 0.30, blue: 0.72)],
+                  startPoint: .topLeading, endPoint: .bottomTrailing
+              )
     }
 
     private var titleShadowColor: Color {
@@ -460,7 +466,7 @@ private struct PressableCardStyle: ButtonStyle {
 
 #Preview {
     NavigationStack {
-        MasterView(onSelect: { _ in })
+        HomeView(onSelect: { _ in })
             .navigationDestination(for: ToolItem.self) { _ in ToolPlaceholder() }
     }
 }

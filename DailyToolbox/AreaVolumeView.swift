@@ -71,8 +71,8 @@ private struct CalcResult {
     var volume: Double?
     var perimeter: Double?
 
-    var areaString:      String  { formatted(area) }
-    var volumeString:    String? { volume.map    { formatted($0) } }
+    var areaString: String { formatted(area) }
+    var volumeString: String? { volume.map { formatted($0) } }
     var perimeterString: String? { perimeter.map { formatted($0) } }
 
     private func formatted(_ v: Double) -> String {
@@ -89,7 +89,7 @@ private struct CalcResult {
 private enum LengthUnit: String, CaseIterable, Identifiable {
     case m = "m", cm = "cm", mm = "mm", inch = "in", ft = "ft"
     var id: String { rawValue }
-    var areaSymbol:   String { self == .inch ? "in²" : "\(rawValue)²" }
+    var areaSymbol: String { self == .inch ? "in²" : "\(rawValue)²" }
     var volumeSymbol: String { self == .inch ? "in³" : "\(rawValue)³" }
 }
 
@@ -103,8 +103,8 @@ struct AreaVolumeView: View {
     @State private var field2 = ""
     @FocusState private var focused: Int?
 
-    @State private var result: CalcResult? = nil
-    @State private var unit:   LengthUnit   = .m
+    @State private var result: CalcResult?
+    @State private var unit: LengthUnit   = .m
 
     private var field1LabelActual: LocalizedStringKey {
         switch shape {
@@ -124,27 +124,25 @@ struct AreaVolumeView: View {
     private func calculate() {
         let v1 = Double(field1.replacing(",", with: ".")) ?? 0
         let v2 = Double(field2.replacing(",", with: ".")) ?? 0
-        guard v1 > 0 else { result = nil; return }
+        // Circle and sphere need only one value; all other shapes need two.
+        let needsSecondValue = shape != .circle && shape != .sphere
+        guard v1 > 0, v2 > 0 || !needsSecondValue else { result = nil; return }
 
         switch shape {
         case .rectangle:
-            guard v2 > 0 else { result = nil; return }
             result = CalcResult(area: v1 * v2, perimeter: 2 * (v1 + v2))
         case .circle:
             result = CalcResult(area: .pi * v1 * v1, perimeter: 2 * .pi * v1)
         case .triangle:
-            guard v2 > 0 else { result = nil; return }
             let slant = sqrt((v1 / 2) * (v1 / 2) + v2 * v2)
             result = CalcResult(area: 0.5 * v1 * v2, perimeter: v1 + 2 * slant)
         case .cylinder:
-            guard v2 > 0 else { result = nil; return }
             let r = v1, h = v2
             result = CalcResult(area: 2 * .pi * r * r + 2 * .pi * r * h, volume: .pi * r * r * h)
         case .sphere:
             let r = v1
             result = CalcResult(area: 4 * .pi * r * r, volume: (4.0 / 3.0) * .pi * r * r * r)
         case .cone:
-            guard v2 > 0 else { result = nil; return }
             let r = v1, h = v2
             result = CalcResult(area: .pi * r * (r + sqrt(r * r + h * h)), volume: (1.0 / 3.0) * .pi * r * r * h)
         }
@@ -185,14 +183,14 @@ struct AreaVolumeView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.04,green:0.14,blue:0.06), Color(red:0.05,green:0.17,blue:0.07), Color(red:0.04,green:0.14,blue:0.06),
-                Color(red:0.05,green:0.18,blue:0.07), Color(red:0.07,green:0.22,blue:0.09), Color(red:0.05,green:0.17,blue:0.08),
-                Color(red:0.03,green:0.12,blue:0.05), Color(red:0.04,green:0.15,blue:0.07), Color(red:0.03,green:0.12,blue:0.05)
+                Color(red: 0.04, green: 0.14, blue: 0.06), Color(red: 0.05, green: 0.17, blue: 0.07), Color(red: 0.04, green: 0.14, blue: 0.06),
+                Color(red: 0.05, green: 0.18, blue: 0.07), Color(red: 0.07, green: 0.22, blue: 0.09), Color(red: 0.05, green: 0.17, blue: 0.08),
+                Color(red: 0.03, green: 0.12, blue: 0.05), Color(red: 0.04, green: 0.15, blue: 0.07), Color(red: 0.03, green: 0.12, blue: 0.05)
             ]
         )
         .ignoresSafeArea()
@@ -202,7 +200,7 @@ struct AreaVolumeView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Shape")
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65))
+                .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65))
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                 ForEach(Geometry.allCases, id: \.self) { geo in
@@ -214,7 +212,7 @@ struct AreaVolumeView: View {
                             Image(systemName: geo.systemImage)
                                 .font(.title2)
                                 .foregroundStyle(selected
-                                    ? Color(red:0.55,green:1.00,blue:0.65)
+                                    ? Color(red: 0.55, green: 1.00, blue: 0.65)
                                     : Color.primary.opacity(0.55))
                             Text(geo.localizedKey)
                                 .font(.caption.weight(.semibold))
@@ -225,13 +223,13 @@ struct AreaVolumeView: View {
                         .background(
                             RoundedRectangle(cornerRadius: 14)
                                 .fill(selected
-                                    ? Color(red:0.55,green:1.00,blue:0.65).opacity(0.18)
+                                    ? Color(red: 0.55, green: 1.00, blue: 0.65).opacity(0.18)
                                     : Color.primary.opacity(0.06))
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 14)
                                 .strokeBorder(selected
-                                    ? Color(red:0.55,green:1.00,blue:0.65).opacity(0.55)
+                                    ? Color(red: 0.55, green: 1.00, blue: 0.65).opacity(0.55)
                                     : Color.primary.opacity(0.08), lineWidth: 1)
                         )
                     }
@@ -241,7 +239,7 @@ struct AreaVolumeView: View {
 
             Text(shape.info.formula)
                 .font(.caption.monospaced())
-                .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65).opacity(0.80))
+                .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65).opacity(0.80))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 4)
         }
@@ -255,13 +253,13 @@ struct AreaVolumeView: View {
             HStack {
                 Text("Dimensions")
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65))
+                    .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65))
                 Spacer()
                 Picker("Unit", selection: $unit) {
                     ForEach(LengthUnit.allCases) { u in Text(u.rawValue).tag(u) }
                 }
                 .pickerStyle(.menu)
-                .tint(Color(red:0.55,green:1.00,blue:0.65))
+                .tint(Color(red: 0.55, green: 1.00, blue: 0.65))
                 Button(action: clearAll) {
                     Image(systemName: "arrow.counterclockwise")
                         .font(.system(size: 13, weight: .semibold))
@@ -284,7 +282,7 @@ struct AreaVolumeView: View {
                     .padding(.vertical, 14)
                     .background(
                         RoundedRectangle(cornerRadius: 16)
-                            .fill(Color(red:0.55,green:1.00,blue:0.65))
+                            .fill(Color(red: 0.55, green: 1.00, blue: 0.65))
                     )
             }
             .buttonStyle(.plain)
@@ -300,21 +298,21 @@ struct AreaVolumeView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65).opacity(0.70))
+                .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65).opacity(0.70))
             HStack(spacing: 8) {
                 TextField("0", text: text)
                     .keyboardType(.decimalPad)
                     .focused($focused, equals: focusTag)
                     .font(.title3.weight(.semibold).monospacedDigit())
                     .foregroundStyle(Color.primary)
-                    .tint(Color(red:0.55,green:1.00,blue:0.65))
+                    .tint(Color(red: 0.55, green: 1.00, blue: 0.65))
                     .onChange(of: text.wrappedValue) { _, _ in
                         guard self.focused == focusTag else { return }
                         calculate()
                     }
                 Text(unit.rawValue)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65).opacity(0.65))
+                    .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65).opacity(0.65))
             }
             .padding(12)
             .background(
@@ -329,7 +327,7 @@ struct AreaVolumeView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Result")
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65))
+                .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65))
 
             if let p = res.perimeterString {
                 let perimLabel: LocalizedStringKey = shape == .triangle ? "Perimeter (est.)" : "Perimeter"
@@ -361,7 +359,7 @@ struct AreaVolumeView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(value)
                         .font(.title2.weight(.bold).monospacedDigit())
-                        .foregroundStyle(Color(red:0.55,green:1.00,blue:0.65))
+                        .foregroundStyle(Color(red: 0.55, green: 1.00, blue: 0.65))
                         .minimumScaleFactor(0.6)
                     Text(unit)
                         .font(.subheadline.weight(.semibold))

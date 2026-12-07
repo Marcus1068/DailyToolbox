@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		0F19E79A9D08EC74E7EB66F7 /* GermanHolidaysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698A2DABC26A715DFA216B7C /* GermanHolidaysView.swift */; };
 		2C034905244B13F700AEE556 /* PowerConsumption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C034904244B13F700AEE556 /* PowerConsumption.swift */; };
+		F6CAD697095425EAF0FC1BCF /* PowerResults.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31985E44BB4581485476A69 /* PowerResults.swift */; };
+		E9D956600B0D70C7CD8D7ADB /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5EFF104EEDB2F269BE89838 /* AppearanceMode.swift */; };
 		2C2177CA2F71564F00074E39 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C2177C92F71564F00074E39 /* BarcodeScannerView.swift */; };
 		2C2A8373247A960A0076EEDE /* MenuController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C2A8372247A960A0076EEDE /* MenuController.swift */; };
 		2C4AA86A2F6202A700F1BDCC /* WindChillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4AA8692F6202A700F1BDCC /* WindChillView.swift */; };
@@ -26,7 +28,7 @@
 		2C5F83862F5D9F94009898E9 /* DecimalRomanNumbersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83852F5D9F94009898E9 /* DecimalRomanNumbersView.swift */; };
 		2C5F838A2F5DA0B5009898E9 /* TranslationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83892F5DA0B5009898E9 /* TranslationView.swift */; };
 		2C5F838E2F5DA39F009898E9 /* BenchmarkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F838D2F5DA39F009898E9 /* BenchmarkView.swift */; };
-		2C5F83922F5DA548009898E9 /* MasterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83912F5DA548009898E9 /* MasterView.swift */; };
+		2C5F83922F5DA548009898E9 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83912F5DA548009898E9 /* HomeView.swift */; };
 		2C5F83942F5DA6CC009898E9 /* DailyToolboxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83932F5DA6CC009898E9 /* DailyToolboxApp.swift */; };
 		2C5F83962F5DA6D6009898E9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83952F5DA6D6009898E9 /* ContentView.swift */; };
 		2C5F83A12F5DB001009898E9 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83A02F5DB000009898E9 /* SplashView.swift */; };
@@ -75,6 +77,8 @@
 /* Begin PBXFileReference section */
 		1889001BC656E4FB1229CE5D /* SunriseView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SunriseView.swift; sourceTree = "<group>"; };
 		2C034904244B13F700AEE556 /* PowerConsumption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerConsumption.swift; sourceTree = "<group>"; };
+		F31985E44BB4581485476A69 /* PowerResults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerResults.swift; sourceTree = "<group>"; };
+		E5EFF104EEDB2F269BE89838 /* AppearanceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceMode.swift; sourceTree = "<group>"; };
 		2C2177C92F71564F00074E39 /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
 		2C2A8372247A960A0076EEDE /* MenuController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuController.swift; sourceTree = "<group>"; };
 		2C4AA8672F61D5E000F1BDCC /* GermanHolidaysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GermanHolidaysView.swift; sourceTree = "<group>"; };
@@ -93,7 +97,7 @@
 		2C5F83852F5D9F94009898E9 /* DecimalRomanNumbersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecimalRomanNumbersView.swift; sourceTree = "<group>"; };
 		2C5F83892F5DA0B5009898E9 /* TranslationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationView.swift; sourceTree = "<group>"; };
 		2C5F838D2F5DA39F009898E9 /* BenchmarkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BenchmarkView.swift; sourceTree = "<group>"; };
-		2C5F83912F5DA548009898E9 /* MasterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterView.swift; sourceTree = "<group>"; };
+		2C5F83912F5DA548009898E9 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		2C5F83932F5DA6CC009898E9 /* DailyToolboxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyToolboxApp.swift; sourceTree = "<group>"; };
 		2C5F83952F5DA6D6009898E9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		2C5F83A02F5DB000009898E9 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
@@ -209,7 +213,7 @@
 				2C5F83952F5DA6D6009898E9 /* ContentView.swift */,
 				2C5F83A02F5DB000009898E9 /* SplashView.swift */,
 				2C5F838D2F5DA39F009898E9 /* BenchmarkView.swift */,
-				2C5F83912F5DA548009898E9 /* MasterView.swift */,
+				2C5F83912F5DA548009898E9 /* HomeView.swift */,
 				2C5F836D2F5D8C02009898E9 /* AboutView.swift */,
 				2C5F836F2F5D8D9E009898E9 /* PercentageView.swift */,
 				2C5F83712F5D8F1B009898E9 /* CurrencyConverterView.swift */,
@@ -257,6 +261,8 @@
 				2C87D20B241A96C300BA4363 /* CalendarCalculation.swift */,
 				2C8B2343242663D6007A20DF /* MyExtensions.swift */,
 				2C034904244B13F700AEE556 /* PowerConsumption.swift */,
+				F31985E44BB4581485476A69 /* PowerResults.swift */,
+				E5EFF104EEDB2F269BE89838 /* AppearanceMode.swift */,
 				2CA494A824522AB300E61CC5 /* Global.swift */,
 				2C2A8372247A960A0076EEDE /* MenuController.swift */,
 				2CF446062F6DEF3B009DE620 /* Statistics.swift */,
@@ -382,6 +388,8 @@
 				2C2A8373247A960A0076EEDE /* MenuController.swift in Sources */,
 				2CBF5ED82F5E0785009575C2 /* TipSplitterView.swift in Sources */,
 				2C034905244B13F700AEE556 /* PowerConsumption.swift in Sources */,
+				F6CAD697095425EAF0FC1BCF /* PowerResults.swift in Sources */,
+				E9D956600B0D70C7CD8D7ADB /* AppearanceMode.swift in Sources */,
 				2CBF5EDA2F5E0AD2009575C2 /* QRCodeView.swift in Sources */,
 				2C5F83942F5DA6CC009898E9 /* DailyToolboxApp.swift in Sources */,
 				2C94C9A623F994D6002D7C28 /* Percent.swift in Sources */,
@@ -393,7 +401,7 @@
 				2CBF5EDF2F5E1274009575C2 /* AreaVolumeView.swift in Sources */,
 				2CAAE4ED240FFE9A00D13315 /* CurrencyConverter.swift in Sources */,
 				2C5F83742F5D922F009898E9 /* TemperatureView.swift in Sources */,
-				2C5F83922F5DA548009898E9 /* MasterView.swift in Sources */,
+				2C5F83922F5DA548009898E9 /* HomeView.swift in Sources */,
 				2C4AA86A2F6202A700F1BDCC /* WindChillView.swift in Sources */,
 				2CD4C2E3240435C8008825E6 /* ComputeHorizon.swift in Sources */,
 				2CBF5EDD2F5E1274009575C2 /* ColorPickerView.swift in Sources */,

@@ -26,29 +26,29 @@ import SwiftUI
 // MARK: - Constants
 
 private let romanSymbols: [(symbol: String, value: Int, sub: String)] = [
-    ("M",  1000, "mille"),
-    ("D",   500, "quingenti"),
-    ("C",   100, "centum"),
-    ("L",    50, "quinquaginta"),
-    ("X",    10, "decem"),
-    ("V",     5, "quinque"),
-    ("I",     1, "unus"),
+    ("M", 1000, "mille"),
+    ("D", 500, "quingenti"),
+    ("C", 100, "centum"),
+    ("L", 50, "quinquaginta"),
+    ("X", 10, "decem"),
+    ("V", 5, "quinque"),
+    ("I", 1, "unus")
 ]
 
 private let subtractivePairs: [(roman: String, value: Int)] = [
-    ("CM", 900), ("CD", 400), ("XC", 90), ("XL", 40), ("IX", 9), ("IV", 4),
+    ("CM", 900), ("CD", 400), ("XC", 90), ("XL", 40), ("IX", 9), ("IV", 4)
 ]
 
 private let invalidPairs: Set<String> = [
-    "IM","ID","IC","IL","XD","XM","DM",
-    "VV","DD","LL","LD","LM","VC","VM","VD","VL","LC","VX"
+    "IM", "ID", "IC", "IL", "XD", "XM", "DM",
+    "VV", "DD", "LL", "LD", "LM", "VC", "VM", "VD", "VL", "LC", "VX"
 ]
 
 // MARK: - Symbol Chip
 
 private struct SymbolChipView: View {
     let symbol: String
-    let value:  Int
+    let value: Int
     let accent: Color
 
     var body: some View {
@@ -72,8 +72,8 @@ private struct SymbolChipView: View {
 struct DecimalRomanNumbersView: View {
 
     @State private var decimalText: String = ""
-    @State private var romanText:   String = ""
-    @State private var errorMsg:    String = ""
+    @State private var romanText: String = ""
+    @State private var errorMsg: String = ""
     @State private var decimalError: String = ""
     @FocusState private var focused: Field?
 
@@ -389,7 +389,7 @@ struct DecimalRomanNumbersView: View {
                 "I before V or X subtracts (IV=4, IX=9)",
                 "X before L or C subtracts (XL=40, XC=90)",
                 "C before D or M subtracts (CD=400, CM=900)",
-                "Valid range: 1 (I) to 3999 (MMMCMXCIX)",
+                "Valid range: 1 (I) to 3999 (MMMCMXCIX)"
             ]
 
             VStack(alignment: .leading, spacing: 7) {

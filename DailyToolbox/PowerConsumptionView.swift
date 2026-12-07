@@ -28,29 +28,29 @@ import SwiftUI
 private struct DevicePreset: Identifiable {
     let id   = UUID()
     let emoji: String
-    let name:  String
+    let name: String
     let watts: Double
 
     static let all: [DevicePreset] = [
-        DevicePreset(emoji: "💡", name: "LED",     watts: 10),
-        DevicePreset(emoji: "💡", name: "Bulb",    watts: 60),
-        DevicePreset(emoji: "📺", name: "TV",      watts: 120),
-        DevicePreset(emoji: "🖥",  name: "PC",      watts: 200),
-        DevicePreset(emoji: "❄️", name: "Fridge",  watts: 150),
-        DevicePreset(emoji: "🔥", name: "Heater",  watts: 1500),
-        DevicePreset(emoji: "🍳", name: "Oven",    watts: 2200),
-        DevicePreset(emoji: "🫧", name: "Washer",  watts: 500),
-        DevicePreset(emoji: "🌡️", name: "A/C",     watts: 1200),
-        DevicePreset(emoji: "🔌", name: "Charger", watts: 20),
+        DevicePreset(emoji: "💡", name: "LED", watts: 10),
+        DevicePreset(emoji: "💡", name: "Bulb", watts: 60),
+        DevicePreset(emoji: "📺", name: "TV", watts: 120),
+        DevicePreset(emoji: "🖥", name: "PC", watts: 200),
+        DevicePreset(emoji: "❄️", name: "Fridge", watts: 150),
+        DevicePreset(emoji: "🔥", name: "Heater", watts: 1500),
+        DevicePreset(emoji: "🍳", name: "Oven", watts: 2200),
+        DevicePreset(emoji: "🫧", name: "Washer", watts: 500),
+        DevicePreset(emoji: "🌡️", name: "A/C", watts: 1200),
+        DevicePreset(emoji: "🔌", name: "Charger", watts: 20)
     ]
 }
 
 // MARK: - User Preset
 
 private struct UserPreset: Codable, Identifiable {
-    let id:    UUID
+    let id: UUID
     var emoji: String
-    var name:  String
+    var name: String
     var watts: Double
 
     init(emoji: String, name: String, watts: Double) {
@@ -61,12 +61,12 @@ private struct UserPreset: Codable, Identifiable {
 // MARK: - Result Row
 
 private struct CostResultRow: View {
-    let icon:    String
-    let period:  LocalizedStringKey
-    let kwh:     Double
-    let cost:    Double
-    let accent:  Color
-    let large:   Bool
+    let icon: String
+    let period: LocalizedStringKey
+    let kwh: Double
+    let cost: Double
+    let accent: Color
+    let large: Bool
 
     var body: some View {
         HStack(spacing: 0) {
@@ -121,9 +121,9 @@ private struct CostResultRow: View {
 
 struct PowerConsumptionView: View {
 
-    @State private var costText:  String = ""
+    @State private var costText: String = ""
     @State private var hoursText: String = ""
-    @State private var wattText:  String = ""
+    @State private var wattText: String = ""
     @FocusState private var focused: Field?
     @AppStorage("power.customPresets") private var customPresetsJSON: String = "[]"
     @State private var showAddPreset = false
@@ -137,24 +137,23 @@ struct PowerConsumptionView: View {
 
     private func s(_ t: String) -> String { t.replacing(",", with: ".") }
 
-    private var cost:  Double? { Double(s(costText))  }
+    private var cost: Double? { Double(s(costText))  }
     private var hours: Double? { Double(s(hoursText)) }
-    private var watt:  Double? { Double(s(wattText))  }
+    private var watt: Double? { Double(s(wattText))  }
 
     // MARK: Results
 
-    private var results: (daily: Double, monthly: Double, yearly: Double,
-                          dailyKwh: Double, monthlyKwh: Double, yearlyKwh: Double)? {
+    private var results: PowerResults? {
         guard let w = watt, let h = hours, let c = cost,
               w >= 0, h >= 0, h <= 24, c >= 0 else { return nil }
         let pc = PowerConsumption(watt: w, hours: h, cost: c)
         let dKwh = w * h / 1000.0
-        return (pc.computeDailyCost,
-                pc.computeMonthlyCost,
-                pc.computeYearlyCost,
-                dKwh,
-                dKwh * 30,
-                dKwh * 365)
+        return PowerResults(daily: pc.computeDailyCost,
+                            monthly: pc.computeMonthlyCost,
+                            yearly: pc.computeYearlyCost,
+                            dailyKwh: dKwh,
+                            monthlyKwh: dKwh * 30,
+                            yearlyKwh: dKwh * 365)
     }
 
     // MARK: Custom Preset Helpers
@@ -297,7 +296,7 @@ struct PowerConsumptionView: View {
                 field: .cost,
                 icon: "eurosign.circle.fill",
                 label: "Cost per kWh",
-                hint:  "e.g. 0.30 for 30 ct/kWh",
+                hint: "e.g. 0.30 for 30 ct/kWh",
                 placeholder: "0.30",
                 text: $costText,
                 accent: Color(red: 1.00, green: 0.88, blue: 0.20),
@@ -311,7 +310,7 @@ struct PowerConsumptionView: View {
                 field: .hours,
                 icon: "clock.fill",
                 label: "Daily Usage",
-                hint:  "Hours per day (0 – 24)",
+                hint: "Hours per day (0 – 24)",
                 placeholder: "8",
                 text: $hoursText,
                 accent: Color(red: 1.00, green: 0.60, blue: 0.15),
@@ -324,7 +323,7 @@ struct PowerConsumptionView: View {
                 field: .watt,
                 icon: "bolt.circle.fill",
                 label: "Device Power",
-                hint:  "Watt consumption of the device",
+                hint: "Watt consumption of the device",
                 placeholder: "100",
                 text: $wattText,
                 accent: Color(red: 1.00, green: 0.45, blue: 0.10),
@@ -568,8 +567,7 @@ struct PowerConsumptionView: View {
 
     @ViewBuilder
     private func resultsCard(
-        _ r: (daily: Double, monthly: Double, yearly: Double,
-              dailyKwh: Double, monthlyKwh: Double, yearlyKwh: Double)
+        _ r: PowerResults
     ) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 5) {
@@ -584,34 +582,34 @@ struct PowerConsumptionView: View {
 
             VStack(spacing: 10) {
                 CostResultRow(
-                    icon:   "sunrise",
+                    icon: "sunrise",
                     period: "Per Day",
-                    kwh:    r.dailyKwh,
-                    cost:   r.daily,
+                    kwh: r.dailyKwh,
+                    cost: r.daily,
                     accent: Color(red: 0.85, green: 0.78, blue: 0.25),
-                    large:  false
+                    large: false
                 )
 
                 Divider().overlay(Color.primary.opacity(0.08))
 
                 CostResultRow(
-                    icon:   "calendar",
+                    icon: "calendar",
                     period: "Per Month",
-                    kwh:    r.monthlyKwh,
-                    cost:   r.monthly,
+                    kwh: r.monthlyKwh,
+                    cost: r.monthly,
                     accent: Color(red: 1.00, green: 0.70, blue: 0.18),
-                    large:  false
+                    large: false
                 )
 
                 Divider().overlay(Color.primary.opacity(0.08))
 
                 CostResultRow(
-                    icon:   "calendar.badge.clock",
+                    icon: "calendar.badge.clock",
                     period: "Per Year",
-                    kwh:    r.yearlyKwh,
-                    cost:   r.yearly,
+                    kwh: r.yearlyKwh,
+                    cost: r.yearly,
                     accent: Color(red: 1.00, green: 0.88, blue: 0.20),
-                    large:  true
+                    large: true
                 )
             }
 
@@ -646,8 +644,7 @@ struct PowerConsumptionView: View {
     }
 
     private func energyBar(
-        _ r: (daily: Double, monthly: Double, yearly: Double,
-              dailyKwh: Double, monthlyKwh: Double, yearlyKwh: Double)
+        _ r: PowerResults
     ) -> some View {
         GeometryReader { geo in
             let maxKwh = r.yearlyKwh

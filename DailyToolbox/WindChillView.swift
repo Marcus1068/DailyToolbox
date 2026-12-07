@@ -89,32 +89,32 @@ enum ComfortLevel: CaseIterable {
     var backgroundColors: [Color] {
         switch self {
         case .frostbiteDanger:
-            return [Color(red:0.55,green:0.88,blue:1.00), Color(red:0.70,green:0.94,blue:1.00),
-                    Color(red:0.40,green:0.80,blue:0.98), Color(red:0.60,green:0.90,blue:1.00)]
+            return [Color(red: 0.55, green: 0.88, blue: 1.00), Color(red: 0.70, green: 0.94, blue: 1.00),
+                    Color(red: 0.40, green: 0.80, blue: 0.98), Color(red: 0.60, green: 0.90, blue: 1.00)]
         case .veryCold:
-            return [Color(red:0.10,green:0.25,blue:0.65), Color(red:0.15,green:0.40,blue:0.80),
-                    Color(red:0.08,green:0.20,blue:0.55), Color(red:0.14,green:0.35,blue:0.72)]
+            return [Color(red: 0.10, green: 0.25, blue: 0.65), Color(red: 0.15, green: 0.40, blue: 0.80),
+                    Color(red: 0.08, green: 0.20, blue: 0.55), Color(red: 0.14, green: 0.35, blue: 0.72)]
         case .cold:
-            return [Color(red:0.12,green:0.30,blue:0.70), Color(red:0.20,green:0.50,blue:0.90),
-                    Color(red:0.10,green:0.25,blue:0.60), Color(red:0.18,green:0.45,blue:0.82)]
+            return [Color(red: 0.12, green: 0.30, blue: 0.70), Color(red: 0.20, green: 0.50, blue: 0.90),
+                    Color(red: 0.10, green: 0.25, blue: 0.60), Color(red: 0.18, green: 0.45, blue: 0.82)]
         case .cool:
-            return [Color(red:0.15,green:0.45,blue:0.80), Color(red:0.28,green:0.62,blue:0.92),
-                    Color(red:0.12,green:0.38,blue:0.72), Color(red:0.22,green:0.55,blue:0.85)]
+            return [Color(red: 0.15, green: 0.45, blue: 0.80), Color(red: 0.28, green: 0.62, blue: 0.92),
+                    Color(red: 0.12, green: 0.38, blue: 0.72), Color(red: 0.22, green: 0.55, blue: 0.85)]
         case .comfortable:
-            return [Color(red:0.10,green:0.50,blue:0.30), Color(red:0.18,green:0.68,blue:0.45),
-                    Color(red:0.08,green:0.42,blue:0.25), Color(red:0.15,green:0.60,blue:0.38)]
+            return [Color(red: 0.10, green: 0.50, blue: 0.30), Color(red: 0.18, green: 0.68, blue: 0.45),
+                    Color(red: 0.08, green: 0.42, blue: 0.25), Color(red: 0.15, green: 0.60, blue: 0.38)]
         case .warm:
-            return [Color(red:0.85,green:0.55,blue:0.05), Color(red:0.95,green:0.72,blue:0.15),
-                    Color(red:0.75,green:0.45,blue:0.02), Color(red:0.88,green:0.62,blue:0.10)]
+            return [Color(red: 0.85, green: 0.55, blue: 0.05), Color(red: 0.95, green: 0.72, blue: 0.15),
+                    Color(red: 0.75, green: 0.45, blue: 0.02), Color(red: 0.88, green: 0.62, blue: 0.10)]
         case .hot:
-            return [Color(red:0.80,green:0.28,blue:0.05), Color(red:0.95,green:0.45,blue:0.10),
-                    Color(red:0.70,green:0.20,blue:0.02), Color(red:0.88,green:0.38,blue:0.08)]
+            return [Color(red: 0.80, green: 0.28, blue: 0.05), Color(red: 0.95, green: 0.45, blue: 0.10),
+                    Color(red: 0.70, green: 0.20, blue: 0.02), Color(red: 0.88, green: 0.38, blue: 0.08)]
         case .veryHot:
-            return [Color(red:0.72,green:0.12,blue:0.02), Color(red:0.90,green:0.25,blue:0.05),
-                    Color(red:0.62,green:0.08,blue:0.01), Color(red:0.80,green:0.18,blue:0.03)]
+            return [Color(red: 0.72, green: 0.12, blue: 0.02), Color(red: 0.90, green: 0.25, blue: 0.05),
+                    Color(red: 0.62, green: 0.08, blue: 0.01), Color(red: 0.80, green: 0.18, blue: 0.03)]
         case .heatStrokeDanger:
-            return [Color(red:0.60,green:0.06,blue:0.01), Color(red:0.80,green:0.10,blue:0.02),
-                    Color(red:0.50,green:0.04,blue:0.01), Color(red:0.72,green:0.08,blue:0.02)]
+            return [Color(red: 0.60, green: 0.06, blue: 0.01), Color(red: 0.80, green: 0.10, blue: 0.02),
+                    Color(red: 0.50, green: 0.04, blue: 0.01), Color(red: 0.72, green: 0.08, blue: 0.02)]
         }
     }
 }
@@ -133,7 +133,7 @@ struct WindChillCalculator {
     // Rothfusz Heat Index: valid when T_c >= 27°C and RH >= 40%
     static func heatIndex(tempC: Double, humidity: Double) -> Double? {
         guard tempC >= 27, humidity >= 40 else { return nil }
-        let T = tempC, RH = humidity
+        let T = tempC, RH = humidity // swiftlint:disable:this identifier_name - names as in the Rothfusz formula
         return -8.78469475556
              +  1.61139411  * T
              +  2.33854883889 * RH
@@ -157,20 +157,20 @@ struct WindChillCalculator {
 struct WindChillView: View {
 
     @AppStorage("windChill.useFahrenheit") private var useFahrenheit: Bool  = false
-    @AppStorage("windChill.useMph")        private var useMph:        Bool  = false
-    @AppStorage("windChill.tempC")         private var storedTempC:   Double = 5.0
+    @AppStorage("windChill.useMph")        private var useMph: Bool  = false
+    @AppStorage("windChill.tempC")         private var storedTempC: Double = 5.0
     @AppStorage("windChill.windKmh")       private var storedWindKmh: Double = 20.0
-    @AppStorage("windChill.humidity")      private var humidity:      Double = 60.0
+    @AppStorage("windChill.humidity")      private var humidity: Double = 60.0
 
     @Environment(\.colorScheme) private var colorScheme
 
     // MARK: Display helpers
 
     private var tempDisplay: Double {
-        get { useFahrenheit ? storedTempC * 9/5 + 32 : storedTempC }
+        useFahrenheit ? storedTempC * 9/5 + 32 : storedTempC
     }
     private var windDisplay: Double {
-        get { useMph ? storedWindKmh / 1.60934 : storedWindKmh }
+        useMph ? storedWindKmh / 1.60934 : storedWindKmh
     }
 
     private var feelsLikeC: Double {
@@ -192,7 +192,7 @@ struct WindChillView: View {
         return "Apparent Temperature"
     }
 
-    private var tempUnit:  String { useFahrenheit ? "°F" : "°C" }
+    private var tempUnit: String { useFahrenheit ? "°F" : "°C" }
     private var speedUnit: String { useMph ? "mph" : "km/h" }
 
     private var windChillCopyText: String {
@@ -230,7 +230,7 @@ struct WindChillView: View {
     private var background: some View {
         MeshGradient(
             width: 2, height: 2,
-            points: [[0,0],[1,0],[0,1],[1,1]],
+            points: [[0, 0], [1, 0], [0, 1], [1, 1]],
             colors: comfort.backgroundColors
         )
         .ignoresSafeArea()
@@ -353,11 +353,11 @@ struct WindChillView: View {
 
             // Temperature
             inputRow(
-                icon:   "thermometer.medium",
-                label:  "Air Temperature",
-                value:  tempDisplay,
-                unit:   tempUnit,
-                step:   useFahrenheit ? 1.0 : 1.0,
+                icon: "thermometer.medium",
+                label: "Air Temperature",
+                value: tempDisplay,
+                unit: tempUnit,
+                step: useFahrenheit ? 1.0 : 1.0,
                 minVal: useFahrenheit ? -58 : -50,
                 maxVal: useFahrenheit ?  122 :  50,
             ) { delta in
@@ -369,11 +369,11 @@ struct WindChillView: View {
 
             // Wind speed
             inputRow(
-                icon:   "wind",
-                label:  "Wind Speed",
-                value:  windDisplay,
-                unit:   speedUnit,
-                step:   useMph ? 1.0 : 1.0,
+                icon: "wind",
+                label: "Wind Speed",
+                value: windDisplay,
+                unit: speedUnit,
+                step: useMph ? 1.0 : 1.0,
                 minVal: 0,
                 maxVal: useMph ? 125 : 200,
             ) { delta in
@@ -396,11 +396,11 @@ struct WindChillView: View {
 
             // Humidity
             inputRow(
-                icon:   "humidity.fill",
-                label:  "Humidity",
-                value:  humidity,
-                unit:   "%",
-                step:   5.0,
+                icon: "humidity.fill",
+                label: "Humidity",
+                value: humidity,
+                unit: "%",
+                step: 5.0,
                 minVal: 0,
                 maxVal: 100,
             ) { delta in

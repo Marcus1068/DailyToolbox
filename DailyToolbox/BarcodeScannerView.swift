@@ -29,16 +29,16 @@ import AVFoundation
 struct BarcodeEntry: Codable, Identifiable, Sendable {
     var id   = UUID()
     let value: String
-    let type:  String
-    let date:  Date
+    let type: String
+    let date: Date
 }
 
 // MARK: - FoodProduct
 
 struct FoodProduct: Sendable {
-    let name:       String
-    let brand:      String
-    let quantity:   String
+    let name: String
+    let brand: String
+    let quantity: String
     let nutriScore: String?
 
     var nutriScoreGrade: String { (nutriScore ?? "").uppercased() }
@@ -58,8 +58,13 @@ struct FoodProduct: Sendable {
 // MARK: - CameraPreview (UIViewRepresentable)
 
 private final class PreviewView: UIView {
-    override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
-    var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+    override static var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
+    var previewLayer: AVCaptureVideoPreviewLayer {
+        guard let previewLayer = layer as? AVCaptureVideoPreviewLayer else {
+            preconditionFailure("layerClass guarantees an AVCaptureVideoPreviewLayer")
+        }
+        return previewLayer
+    }
 }
 
 private struct CameraPreview: UIViewRepresentable {
@@ -86,10 +91,10 @@ final class BarcodeScannerModel: NSObject {
     /// Dedicated serial queue required by AVFoundation for all session operations.
     private let sessionQueue = DispatchQueue(label: "barcode.session", qos: .userInitiated)
 
-    var scannedValue: String?               = nil
-    var scannedType:  String?               = nil
-    var authStatus:   AVAuthorizationStatus = .notDetermined
-    var product:      FoodProduct?          = nil
+    var scannedValue: String?
+    var scannedType: String?
+    var authStatus: AVAuthorizationStatus = .notDetermined
+    var product: FoodProduct?
     var productState: ProductLookupState    = .idle
 
     enum ProductLookupState: Equatable {
@@ -308,7 +313,7 @@ struct BarcodeScannerView: View {
         .navigationTitle("Barcode Scanner")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .onAppear    { model.checkAndStart() }
+        .onAppear { model.checkAndStart() }
         .onDisappear { model.stopSession()   }
         .onChange(of: model.scannedValue) { _, newValue in
             guard let value = newValue, let type = model.scannedType else { return }
@@ -691,18 +696,18 @@ struct BarcodeScannerView: View {
 
     // MARK: - Accent colors
 
-    private var toolAccent:      Color { Color(red: 0.15, green: 0.65, blue: 0.90) }
+    private var toolAccent: Color { Color(red: 0.15, green: 0.65, blue: 0.90) }
     private var toolAccentLight: Color { Color(red: 0.40, green: 0.85, blue: 1.00) }
 }
 
 // MARK: - Reticle Corners
 
 private struct ReticleCorners: View {
-    let width:  CGFloat
+    let width: CGFloat
     let height: CGFloat
 
     private let cornerLength: CGFloat = 22
-    private let lineWidth:    CGFloat = 3.5
+    private let lineWidth: CGFloat = 3.5
     private let accentColor = Color(red: 0.15, green: 0.65, blue: 0.90)
 
     var body: some View {
@@ -715,20 +720,20 @@ private struct ReticleCorners: View {
 
             // Top-left
             path.move(to: CGPoint(x: cl, y: 0))
-            path.addLine(to: CGPoint(x:  0, y:  0))
-            path.addLine(to: CGPoint(x:  0, y: cl))
+            path.addLine(to: CGPoint(x: 0, y: 0))
+            path.addLine(to: CGPoint(x: 0, y: cl))
             // Top-right
-            path.move(to: CGPoint(x: w - cl, y:  0))
-            path.addLine(to: CGPoint(x: w,   y:  0))
-            path.addLine(to: CGPoint(x: w,   y: cl))
+            path.move(to: CGPoint(x: w - cl, y: 0))
+            path.addLine(to: CGPoint(x: w, y: 0))
+            path.addLine(to: CGPoint(x: w, y: cl))
             // Bottom-left
             path.move(to: CGPoint(x: cl, y: h))
-            path.addLine(to: CGPoint(x:  0, y: h))
-            path.addLine(to: CGPoint(x:  0, y: h - cl))
+            path.addLine(to: CGPoint(x: 0, y: h))
+            path.addLine(to: CGPoint(x: 0, y: h - cl))
             // Bottom-right
             path.move(to: CGPoint(x: w - cl, y: h))
-            path.addLine(to: CGPoint(x: w,   y: h))
-            path.addLine(to: CGPoint(x: w,   y: h - cl))
+            path.addLine(to: CGPoint(x: w, y: h))
+            path.addLine(to: CGPoint(x: w, y: h - cl))
 
             ctx.stroke(
                 path,

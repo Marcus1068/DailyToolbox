@@ -29,12 +29,12 @@ import SwiftUI
 // MARK: - Moon Calculator
 
 struct MoonInfo {
-    let age:          Double   // days since last new moon (0–29.53)
+    let age: Double   // days since last new moon (0–29.53)
     let illumination: Double   // fraction 0–1
-    let phase:        MoonPhase
-    let nextNewMoon:  Date
+    let phase: MoonPhase
+    let nextNewMoon: Date
     let nextFullMoon: Date
-    let distanceKm:   Double   // approximate Earth–Moon distance
+    let distanceKm: Double   // approximate Earth–Moon distance
 }
 
 enum MoonPhase: String, CaseIterable {

@@ -68,7 +68,7 @@ struct AboutView: View {
         components.path   = Global.emailAdr
         components.queryItems = [
             URLQueryItem(name: "subject", value: subject),
-            URLQueryItem(name: "body",    value: body)
+            URLQueryItem(name: "body", value: body)
         ]
         return components.url
     }
@@ -382,4 +382,3 @@ struct AboutView: View {
         AboutView()
     }
 }
-

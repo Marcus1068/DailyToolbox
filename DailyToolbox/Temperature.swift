@@ -27,52 +27,51 @@ limitations under the License.
 import Foundation
 
 // die Klasse rechnet von Kelvin nach Fahrenheit und Celsius, intern wird alles in Kelvin gespeichert
-class Temperature: CustomStringConvertible{
-    
+class Temperature: CustomStringConvertible {
+
     // properties
     var kelvin: Double
-    
-    
+
     // computed properties
-    
-    var kelvinToString: String{
+
+    var kelvinToString: String {
         return kelvin.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
-    
-    var celsius: Double{
+
+    var celsius: Double {
         get { return kelvin - 273.15}
         set { kelvin = newValue + 273.15}
     }
-    
-    var celsiusToString: String{
+
+    var celsiusToString: String {
         return celsius.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
-    
-    var fahrenheit: Double{
+
+    var fahrenheit: Double {
         get { return celsius * 1.8 + 32.0}
         set { kelvin = (newValue - 32.0) / 1.8 + 273.15}
     }
-    
-    var fahrenheitToString: String{
+
+    var fahrenheitToString: String {
         return fahrenheit.formatted(.number.grouping(.never).precision(.significantDigits(1...6)))
     }
-    
+
     // Init functions
-    init(kelvin: Double){
+    init(kelvin: Double) {
         self.kelvin = kelvin
     }
-    
-    init(celsius: Double){
+
+    init(celsius: Double) {
         self.kelvin = celsius + 273.15
     }
-    
-    init(fahrenheit: Double){
+
+    init(fahrenheit: Double) {
         self.kelvin = (fahrenheit - 32.0) / 1.8 + 273.15
     }
-    
+
     // string description for using print(Temparature)
-    var description: String{
+    var description: String {
         return "Celsius: \(self.celsius), Fahrenheit: \(self.fahrenheit), Kelvin: \(self.kelvin)"
     }
-    
+
 }

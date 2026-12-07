@@ -182,10 +182,10 @@ struct OhmsLawView: View {
     private var ohmsResultCopyText: String? {
         guard !computed.isEmpty else { return nil }
         var parts: [String] = []
-        if let v = texts[.voltage].flatMap({ Double($0) })    { parts.append("V=\(format(v))V") }
-        if let i = texts[.current].flatMap({ Double($0) })    { parts.append("I=\(format(i))A") }
+        if let v = texts[.voltage].flatMap({ Double($0) }) { parts.append("V=\(format(v))V") }
+        if let i = texts[.current].flatMap({ Double($0) }) { parts.append("I=\(format(i))A") }
         if let r = texts[.resistance].flatMap({ Double($0) }) { parts.append("R=\(format(r))Ω") }
-        if let p = texts[.power].flatMap({ Double($0) })      { parts.append("P=\(format(p))W") }
+        if let p = texts[.power].flatMap({ Double($0) }) { parts.append("P=\(format(p))W") }
         guard !parts.isEmpty else { return nil }
         return parts.joined(separator: " · ")
     }
@@ -238,14 +238,14 @@ struct OhmsLawView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.18,green:0.10,blue:0.03), Color(red:0.22,green:0.13,blue:0.03), Color(red:0.18,green:0.10,blue:0.03),
-                Color(red:0.22,green:0.13,blue:0.04), Color(red:0.28,green:0.16,blue:0.04), Color(red:0.22,green:0.13,blue:0.03),
-                Color(red:0.16,green:0.09,blue:0.02), Color(red:0.20,green:0.12,blue:0.03), Color(red:0.16,green:0.09,blue:0.02)
+                Color(red: 0.18, green: 0.10, blue: 0.03), Color(red: 0.22, green: 0.13, blue: 0.03), Color(red: 0.18, green: 0.10, blue: 0.03),
+                Color(red: 0.22, green: 0.13, blue: 0.04), Color(red: 0.28, green: 0.16, blue: 0.04), Color(red: 0.22, green: 0.13, blue: 0.03),
+                Color(red: 0.16, green: 0.09, blue: 0.02), Color(red: 0.20, green: 0.12, blue: 0.03), Color(red: 0.16, green: 0.09, blue: 0.02)
             ]
         )
         .ignoresSafeArea()
@@ -258,8 +258,8 @@ struct OhmsLawView: View {
             ZStack {
                 Circle()
                     .fill(LinearGradient(colors: [
-                        Color(red:1.00,green:0.75,blue:0.20),
-                        Color(red:0.90,green:0.45,blue:0.10)
+                        Color(red: 1.00, green: 0.75, blue: 0.20),
+                        Color(red: 0.90, green: 0.45, blue: 0.10)
                     ], startPoint: .topLeading, endPoint: .bottomTrailing))
                 Image(systemName: "bolt.circle.fill")
                     .font(.title)

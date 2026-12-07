@@ -24,15 +24,15 @@ struct SplashView: View {
 
     var onFinished: () -> Void
 
-    @State private var iconScale:      CGFloat = 0.3
-    @State private var iconOpacity:    Double  = 0
-    @State private var iconGlow:       CGFloat = 0
-    @State private var titleOpacity:   Double  = 0
-    @State private var titleOffset:    CGFloat = 30
-    @State private var subtitleOpacity:Double  = 0
+    @State private var iconScale: CGFloat = 0.3
+    @State private var iconOpacity: Double  = 0
+    @State private var iconGlow: CGFloat = 0
+    @State private var titleOpacity: Double  = 0
+    @State private var titleOffset: CGFloat = 30
+    @State private var subtitleOpacity: Double  = 0
     @State private var subtitleOffset: CGFloat = 20
-    @State private var orbs:           Double  = 0
-    @State private var shimmerPhase:   CGFloat = -1
+    @State private var orbs: Double  = 0
+    @State private var shimmerPhase: CGFloat = -1
     @Environment(\.colorScheme) private var colorScheme
 
     // MARK: Adaptive colors
@@ -61,31 +61,52 @@ struct SplashView: View {
         ]
     }
 
-    private var orbPurple: Color  { colorScheme == .dark ? Color(red: 0.3, green: 0.1, blue: 0.8)  : Color(red: 0.20, green: 0.08, blue: 0.65) }
-    private var orbBlue: Color    { colorScheme == .dark ? Color(red: 0.1, green: 0.4, blue: 0.9)  : Color(red: 0.08, green: 0.30, blue: 0.80) }
+    private var orbPurple: Color { colorScheme == .dark ? Color(red: 0.3, green: 0.1, blue: 0.8)  : Color(red: 0.20, green: 0.08, blue: 0.65) }
+    private var orbBlue: Color { colorScheme == .dark ? Color(red: 0.1, green: 0.4, blue: 0.9)  : Color(red: 0.08, green: 0.30, blue: 0.80) }
     private var orbMagenta: Color { colorScheme == .dark ? Color(red: 0.5, green: 0.1, blue: 0.6)  : Color(red: 0.35, green: 0.05, blue: 0.50) }
 
     private var orbOpacityScale: Double { colorScheme == .dark ? 1.0 : 0.55 }
 
-    private var ringBlue: Color   { colorScheme == .dark ? Color(red: 0.4, green: 0.6, blue: 1.0)  : Color(red: 0.12, green: 0.35, blue: 0.85) }
+    private var ringBlue: Color { colorScheme == .dark ? Color(red: 0.4, green: 0.6, blue: 1.0)  : Color(red: 0.12, green: 0.35, blue: 0.85) }
     private var ringViolet: Color { colorScheme == .dark ? Color(red: 0.6, green: 0.3, blue: 1.0)  : Color(red: 0.38, green: 0.12, blue: 0.82) }
-    private var ringMid: Color    { colorScheme == .dark ? Color(red: 0.5, green: 0.7, blue: 1.0)  : Color(red: 0.15, green: 0.40, blue: 0.88) }
-    private var glowShadow: Color { colorScheme == .dark ? Color(red: 0.3, green: 0.5, blue: 1.0).opacity(0.6) : Color(red: 0.10, green: 0.28, blue: 0.78).opacity(0.35) }
+    private var ringMid: Color { colorScheme == .dark ? Color(red: 0.5, green: 0.7, blue: 1.0)  : Color(red: 0.15, green: 0.40, blue: 0.88) }
+    private var glowShadow: Color {
+        colorScheme == .dark
+            ? Color(red: 0.3, green: 0.5, blue: 1.0).opacity(0.6)
+            : Color(red: 0.10, green: 0.28, blue: 0.78).opacity(0.35)
+    }
 
     private var iconGradient: LinearGradient {
         colorScheme == .dark
-            ? LinearGradient(colors: [Color(red: 0.7, green: 0.85, blue: 1.0), Color(red: 0.5, green: 0.65, blue: 1.0)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            : LinearGradient(colors: [Color(red: 0.12, green: 0.35, blue: 0.88), Color(red: 0.08, green: 0.22, blue: 0.72)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            ? LinearGradient(
+                  colors: [Color(red: 0.7, green: 0.85, blue: 1.0), Color(red: 0.5, green: 0.65, blue: 1.0)],
+                  startPoint: .topLeading, endPoint: .bottomTrailing
+              )
+            : LinearGradient(
+                  colors: [Color(red: 0.12, green: 0.35, blue: 0.88), Color(red: 0.08, green: 0.22, blue: 0.72)],
+                  startPoint: .topLeading, endPoint: .bottomTrailing
+              )
     }
-    private var iconShadow: Color { colorScheme == .dark ? Color(red: 0.4, green: 0.6, blue: 1.0).opacity(0.8) : Color(red: 0.12, green: 0.32, blue: 0.82).opacity(0.45) }
+    private var iconShadow: Color {
+        colorScheme == .dark
+            ? Color(red: 0.4, green: 0.6, blue: 1.0).opacity(0.8)
+            : Color(red: 0.12, green: 0.32, blue: 0.82).opacity(0.45)
+    }
 
     private var titleGradient: LinearGradient {
         colorScheme == .dark
             ? LinearGradient(colors: [Color.white, Color(red: 0.7, green: 0.8, blue: 1.0)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            : LinearGradient(colors: [Color(red: 0.05, green: 0.05, blue: 0.18), Color(red: 0.12, green: 0.32, blue: 0.82)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            : LinearGradient(
+                  colors: [Color(red: 0.05, green: 0.05, blue: 0.18), Color(red: 0.12, green: 0.32, blue: 0.82)],
+                  startPoint: .topLeading, endPoint: .bottomTrailing
+              )
     }
 
-    private var shimmerColor: Color { colorScheme == .dark ? Color(red: 0.6, green: 0.8, blue: 1.0).opacity(0.9) : Color(red: 0.12, green: 0.35, blue: 0.88).opacity(0.9) }
+    private var shimmerColor: Color {
+        colorScheme == .dark
+            ? Color(red: 0.6, green: 0.8, blue: 1.0).opacity(0.9)
+            : Color(red: 0.12, green: 0.35, blue: 0.88).opacity(0.9)
+    }
 
     var body: some View {
         ZStack {

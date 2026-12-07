@@ -26,14 +26,20 @@ import SwiftUI
 private enum UnitSystem: String, CaseIterable {
     case metric = "Metric"; case imperial = "Imperial"
     var localizedKey: LocalizedStringKey {
-        switch self { case .metric: return "Metric"; case .imperial: return "Imperial" }
+        switch self {
+        case .metric: return "Metric"
+        case .imperial: return "Imperial"
+        }
     }
 }
 
 private enum BiologicalSex: String, CaseIterable {
     case male = "Male"; case female = "Female"
     var localizedKey: LocalizedStringKey {
-        switch self { case .male: return "Male"; case .female: return "Female" }
+        switch self {
+        case .male: return "Male"
+        case .female: return "Female"
+        }
     }
 }
 
@@ -43,10 +49,10 @@ private struct BMICategory {
     let color: Color
 
     @MainActor static let categories: [BMICategory] = [
-        BMICategory(name: "Underweight",   range: 0...18.49,  color: Color(red: 0.35, green: 0.75, blue: 1.00)),
+        BMICategory(name: "Underweight", range: 0...18.49, color: Color(red: 0.35, green: 0.75, blue: 1.00)),
         BMICategory(name: "Normal weight", range: 18.5...24.99, color: Color(red: 0.35, green: 0.90, blue: 0.55)),
-        BMICategory(name: "Overweight",    range: 25...29.99, color: Color(red: 1.00, green: 0.78, blue: 0.25)),
-        BMICategory(name: "Obese",         range: 30...100,   color: Color(red: 1.00, green: 0.40, blue: 0.35)),
+        BMICategory(name: "Overweight", range: 25...29.99, color: Color(red: 1.00, green: 0.78, blue: 0.25)),
+        BMICategory(name: "Obese", range: 30...100, color: Color(red: 1.00, green: 0.40, blue: 0.35))
     ]
     @MainActor static func classify(_ bmi: Double) -> BMICategory {
         categories.first { $0.range.contains(bmi) } ?? categories.last!
@@ -103,17 +109,26 @@ private struct BodyResult {
 struct BMIView: View {
     @Environment(\.colorScheme) private var colorScheme
 
-    private var coralAccent: Color  { colorScheme == .dark ? Color(red: 0.95, green: 0.45, blue: 0.35) : Color(red: 0.82, green: 0.22, blue: 0.18) }
+    private var coralAccent: Color { colorScheme == .dark ? Color(red: 0.95, green: 0.45, blue: 0.35) : Color(red: 0.82, green: 0.22, blue: 0.18) }
     private var salmonAccent: Color { colorScheme == .dark ? Color(red: 0.95, green: 0.60, blue: 0.25) : Color(red: 0.80, green: 0.42, blue: 0.08) }
-    private var headerGradient: LinearGradient { LinearGradient(colors: [colorScheme == .dark ? Color(red:0.95,green:0.45,blue:0.35) : Color(red:0.78,green:0.20,blue:0.15), colorScheme == .dark ? Color(red:0.80,green:0.25,blue:0.20) : Color(red:0.62,green:0.10,blue:0.08)], startPoint: .topLeading, endPoint: .bottomTrailing) }
+    private var headerGradient: LinearGradient {
+        let isDark = colorScheme == .dark
+        return LinearGradient(
+            colors: [
+                isDark ? Color(red: 0.95, green: 0.45, blue: 0.35) : Color(red: 0.78, green: 0.20, blue: 0.15),
+                isDark ? Color(red: 0.80, green: 0.25, blue: 0.20) : Color(red: 0.62, green: 0.10, blue: 0.08)
+            ],
+            startPoint: .topLeading, endPoint: .bottomTrailing
+        )
+    }
 
     @State private var units: UnitSystem = .metric
     @State private var sex: BiologicalSex = .male
     @State private var ageText = ""; @State private var heightText = ""; @State private var weightText = ""
-    @State private var result: BodyResult? = nil
+    @State private var result: BodyResult?
     @FocusState private var focused: Int?
 
-    @AppStorage("bmi.lastAge")       private var lastAge:    String = ""
+    @AppStorage("bmi.lastAge")       private var lastAge: String = ""
     @AppStorage("bmi.lastHeight")    private var lastHeight: String = ""
     @AppStorage("bmi.lastWeight")    private var lastWeight: String = ""
     @AppStorage("bmi.activityLevel") private var savedActivityLevel: String = ActivityLevel.sedentary.rawValue
@@ -183,18 +198,18 @@ struct BMIView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .onChange(of: units) { _, _ in calculate() }
-        .onChange(of: sex)   { _, _ in calculate() }
+        .onChange(of: sex) { _, _ in calculate() }
         .onAppear { ageText = lastAge; heightText = lastHeight; weightText = lastWeight }
     }
 
     private var background: some View {
         MeshGradient(
             width: 3, height: 3,
-            points: [[0.0,0.0],[0.5,0.0],[1.0,0.0],[0.0,0.5],[0.5,0.5],[1.0,0.5],[0.0,1.0],[0.5,1.0],[1.0,1.0]],
+            points: [[0.0, 0.0], [0.5, 0.0], [1.0, 0.0], [0.0, 0.5], [0.5, 0.5], [1.0, 0.5], [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]],
             colors: [
-                Color(red:0.20,green:0.04,blue:0.06), Color(red:0.24,green:0.06,blue:0.07), Color(red:0.20,green:0.04,blue:0.06),
-                Color(red:0.24,green:0.06,blue:0.07), Color(red:0.30,green:0.08,blue:0.09), Color(red:0.24,green:0.06,blue:0.08),
-                Color(red:0.18,green:0.03,blue:0.05), Color(red:0.22,green:0.05,blue:0.07), Color(red:0.18,green:0.03,blue:0.05)
+                Color(red: 0.20, green: 0.04, blue: 0.06), Color(red: 0.24, green: 0.06, blue: 0.07), Color(red: 0.20, green: 0.04, blue: 0.06),
+                Color(red: 0.24, green: 0.06, blue: 0.07), Color(red: 0.30, green: 0.08, blue: 0.09), Color(red: 0.24, green: 0.06, blue: 0.08),
+                Color(red: 0.18, green: 0.03, blue: 0.05), Color(red: 0.22, green: 0.05, blue: 0.07), Color(red: 0.18, green: 0.03, blue: 0.05)
             ]
         ).ignoresSafeArea()
     }
@@ -323,8 +338,10 @@ struct BMIView: View {
                 ZStack(alignment: .leading) {
                     LinearGradient(
                         colors: colorScheme == .dark
-                            ? [Color(red:0.35,green:0.75,blue:1.00), Color(red:0.35,green:0.90,blue:0.55), Color(red:1.00,green:0.78,blue:0.25), Color(red:1.00,green:0.40,blue:0.35)]
-                            : [Color(red:0.10,green:0.45,blue:0.88), Color(red:0.08,green:0.55,blue:0.28), Color(red:0.68,green:0.44,blue:0.00), Color(red:0.82,green:0.15,blue:0.10)],
+                            ? [Color(red: 0.35, green: 0.75, blue: 1.00), Color(red: 0.35, green: 0.90, blue: 0.55),
+                               Color(red: 1.00, green: 0.78, blue: 0.25), Color(red: 1.00, green: 0.40, blue: 0.35)]
+                            : [Color(red: 0.10, green: 0.45, blue: 0.88), Color(red: 0.08, green: 0.55, blue: 0.28),
+                               Color(red: 0.68, green: 0.44, blue: 0.00), Color(red: 0.82, green: 0.15, blue: 0.10)],
                         startPoint: .leading, endPoint: .trailing
                     )
                     .frame(height: 10).clipShape(Capsule())

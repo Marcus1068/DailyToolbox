@@ -64,10 +64,10 @@ private enum FuelType: String, CaseIterable {
 // MARK: - Result
 
 private struct FuelResult {
-    let fuelNeeded:   Double   // litres or gallons
-    let totalCost:    Double
-    let costPerUnit:  Double   // cost per km or per mile
-    let co2Kg:        Double   // kg CO₂ for the trip
+    let fuelNeeded: Double   // litres or gallons
+    let totalCost: Double
+    let costPerUnit: Double   // cost per km or per mile
+    let co2Kg: Double   // kg CO₂ for the trip
     let unit: FuelUnit
 
     var fuelString: String {
@@ -91,14 +91,14 @@ struct FuelCostView: View {
     @State private var consumptionText = ""   // l/100km or mpg
     @State private var priceText       = ""   // price per litre or gallon
 
-    @State private var result: FuelResult? = nil
+    @State private var result: FuelResult?
     @FocusState private var focused: Int?
     @Environment(\.colorScheme) private var colorScheme
 
-    @AppStorage("fuel.lastDistance")    private var lastDistance:    String = ""
+    @AppStorage("fuel.lastDistance")    private var lastDistance: String = ""
     @AppStorage("fuel.lastConsumption") private var lastConsumption: String = ""
-    @AppStorage("fuel.lastPrice")       private var lastPrice:       String = ""
-    @AppStorage("fuel.fuelType")        private var savedFuelType:   String = FuelType.petrol.rawValue
+    @AppStorage("fuel.lastPrice")       private var lastPrice: String = ""
+    @AppStorage("fuel.fuelType")        private var savedFuelType: String = FuelType.petrol.rawValue
 
     private var fuelType: FuelType {
         FuelType(rawValue: savedFuelType) ?? .petrol
@@ -210,14 +210,14 @@ struct FuelCostView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.03,green:0.16,blue:0.12), Color(red:0.04,green:0.20,blue:0.14), Color(red:0.03,green:0.16,blue:0.12),
-                Color(red:0.04,green:0.20,blue:0.15), Color(red:0.05,green:0.26,blue:0.18), Color(red:0.04,green:0.20,blue:0.14),
-                Color(red:0.02,green:0.14,blue:0.10), Color(red:0.03,green:0.18,blue:0.13), Color(red:0.02,green:0.14,blue:0.10)
+                Color(red: 0.03, green: 0.16, blue: 0.12), Color(red: 0.04, green: 0.20, blue: 0.14), Color(red: 0.03, green: 0.16, blue: 0.12),
+                Color(red: 0.04, green: 0.20, blue: 0.15), Color(red: 0.05, green: 0.26, blue: 0.18), Color(red: 0.04, green: 0.20, blue: 0.14),
+                Color(red: 0.02, green: 0.14, blue: 0.10), Color(red: 0.03, green: 0.18, blue: 0.13), Color(red: 0.02, green: 0.14, blue: 0.10)
             ]
         )
         .ignoresSafeArea()

@@ -29,74 +29,74 @@ import Foundation
 // compute decimal to hexadecimal and binary and back
 // compute decimal to roman numbers and vice versa
 
-class ConvertNumbers: CustomStringConvertible{
+class ConvertNumbers: CustomStringConvertible {
 
     // properties
     private var decimal: Int = 0
-    
+
     private var roman: String = String()
-    
-    var hexadecimal: String{
+
+    var hexadecimal: String {
         get { return String(decimal, radix: 16)}
         set { decimal = Int(newValue, radix: 16) ?? decimal}
     }
-    
-    var binary: String{
+
+    var binary: String {
         get { return String(decimal, radix: 2)}
         set { decimal = Int(newValue, radix: 2) ?? decimal}
     }
 
     // computed properties
-    var decimalToString: String{
+    var decimalToString: String {
         return String(decimal)
     }
-    
+
     // init functions
-    
-    init(decimal: Int){
+
+    init(decimal: Int) {
         self.decimal = decimal
     }
-    
-    init(hexadecimal: String){
+
+    init(hexadecimal: String) {
         self.decimal = Int(hexadecimal, radix: 16) ?? 0
     }
-    
-    init(binary: String){
+
+    init(binary: String) {
         self.decimal = Int(binary, radix: 2) ?? 0
     }
-    
-    init(roman: String){
+
+    init(roman: String) {
         self.roman = roman
     }
-    
-    var description: String{
+
+    var description: String {
         return "decimal: \(self.decimal), hexadecimal: \(self.hexadecimal), binary: \(self.binary)"
     }
-    
+
     // from decimal to roman numbers
-    var decimalToRoman: String{
-        
+    var decimalToRoman: String {
+
         var result: String = String()
-        
+
         // first step: deconstruct integer to single digits
         var arr = decimal.digits
 
         // fill array with 4 digits in case (leading 0s)
-        if arr.count < 4{
+        if arr.count < 4 {
             let diff = 4 - arr.count
-            for _ in 1...diff{
+            for _ in 1...diff {
                 arr.insert(0, at: 0)
             }
         }
-        
-        for i in 1...4{
-            switch(i){
-                
+
+        for i in 1...4 {
+            switch i {
+
             case 1: // M = 1000
                 result += result + String(repeating: "M", count: arr[0])
-                
+
             case 2: // C = 100
-                switch(arr[1]){
+                switch arr[1] {
                 case 9:
                     result += "CM"
                 case 6..<9:
@@ -112,9 +112,9 @@ class ConvertNumbers: CustomStringConvertible{
                 default:
                     result = "something went wrong with 100"
                 }
-                
+
             case 3: // X = 10
-                switch(arr[2]){
+                switch arr[2] {
                 case 9:
                     result += "XC"
                 case 5..<9:
@@ -128,9 +128,9 @@ class ConvertNumbers: CustomStringConvertible{
                 default:
                     result = "something went wrong with 10"
                 }
-                
+
             case 4: // I = 1
-                switch(arr[3]){
+                switch arr[3] {
                 case 1..<4:
                     result += String(repeating: "I", count: arr[3])
                 case 4:
@@ -146,84 +146,83 @@ class ConvertNumbers: CustomStringConvertible{
                 default:
                     result = "something went wrong with 1"
                 }
-                
+
             case 5:
                 result = "number to big, max 3999"
-                
+
             default:
                 result = "not implemented yet"
             }
         }
-        
-        //print(result)
-        
+
+        // print(result)
+
         return result
     }
-    
-    var romanToDecimal: Int{
-        
+
+    var romanToDecimal: Int {
+
         var result: Int = 0
-        
+
         // first step: deconstruct string to single digits
         var arr = Array(roman)
-        
-        while arr.count > 0{
-        
-            if arr.count >= 2{
+
+        while arr.count > 0 {
+
+            if arr.count >= 2 {
                 let a = arr[0]
                 let b = arr[1]
-                
-                if a == "I" && b == "V"{
+
+                if a == "I" && b == "V" {
                     result += 4
-                    
+
                     arr.remove(at: 0)
                     arr.remove(at: 0)
                     continue
                 }
-                
-                if a == "I" && b == "X"{
+
+                if a == "I" && b == "X" {
                     result += 9
-                    
+
                     arr.remove(at: 0)
                     arr.remove(at: 0)
                     continue
                 }
-                
-                if a == "X" && b == "L"{
+
+                if a == "X" && b == "L" {
                     result += 40
-                    
+
                     arr.remove(at: 0)
                     arr.remove(at: 0)
                     continue
                 }
-                
-                if a == "X" && b == "C"{
+
+                if a == "X" && b == "C" {
                     result += 90
-                    
+
                     arr.remove(at: 0)
                     arr.remove(at: 0)
                     continue
                 }
-                
-                if a == "C" && b == "D"{
+
+                if a == "C" && b == "D" {
                     result += 400
-                    
+
                     arr.remove(at: 0)
                     arr.remove(at: 0)
                     continue
                 }
-                
-                if a == "C" && b == "M"{
+
+                if a == "C" && b == "M" {
                     result += 900
-                    
+
                     arr.remove(at: 0)
                     arr.remove(at: 0)
                     continue
                 }
             }
-            
-            
-            switch(arr[0]){
+
+            switch arr[0] {
             case "M":
                 result += 1000
                 arr.remove(at: 0)
@@ -249,11 +248,10 @@ class ConvertNumbers: CustomStringConvertible{
                 // error
                 result = 0
             }
-            
+
         }
-        
+
         return result
     }
-    
-}
 
+}

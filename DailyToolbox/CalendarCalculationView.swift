@@ -28,9 +28,9 @@ import SwiftUI
 private func nextChristmas() -> Date {
     let cal   = Calendar.current
     let today = Date()
-    let year  = cal.component(.year,  from: today)
+    let year  = cal.component(.year, from: today)
     let month = cal.component(.month, from: today)
-    let day   = cal.component(.day,   from: today)
+    let day   = cal.component(.day, from: today)
     var comps = DateComponents()
     comps.month = 12
     comps.day   = 24
@@ -39,7 +39,7 @@ private func nextChristmas() -> Date {
 }
 
 private func computeEaster(for year: Int) -> Date {
-    let M = 24, N = 5
+    let M = 24, N = 5 // swiftlint:disable:this identifier_name - constants named as in Gauss's Easter formula
     let a = year % 4
     let b = year % 7
     let c = year % 19
@@ -104,11 +104,11 @@ private struct YearRingView: View {
 
 struct CalendarCalculationView: View {
 
-    @State private var selectedDate:        Date   = Date()
-    @State private var showEventAlert:      Bool   = false
-    @State private var eventTitle:          String = ""
-    @State private var showCalendarError:   Bool   = false
-    @State private var calendarErrorMsg:    String = ""
+    @State private var selectedDate: Date   = Date()
+    @State private var showEventAlert: Bool   = false
+    @State private var eventTitle: String = ""
+    @State private var showCalendarError: Bool   = false
+    @State private var calendarErrorMsg: String = ""
     // Birthday persisted as a Unix timestamp (Double) so @AppStorage can store it.
     // 820454400 ≈ 1996-01-01, a reasonable 30-year-ago default.
     @AppStorage("calendar.birthDateInterval") private var birthDateInterval: Double = 820454400
@@ -175,7 +175,7 @@ struct CalendarCalculationView: View {
 
     private var countdownLabel: LocalizedStringKey {
         if daysUntil == 0 { return "Today!" }
-        if daysUntil > 0  { return "days until event" }
+        if daysUntil > 0 { return "days until event" }
         return "days ago"
     }
 
@@ -184,9 +184,9 @@ struct CalendarCalculationView: View {
     private var ageComponents: DateComponents {
         Calendar.current.dateComponents([.year, .month, .day], from: birthDate, to: Date())
     }
-    private var ageYears:  Int { ageComponents.year  ?? 0 }
+    private var ageYears: Int { ageComponents.year  ?? 0 }
     private var ageMonths: Int { ageComponents.month ?? 0 }
-    private var ageDays:   Int { ageComponents.day   ?? 0 }
+    private var ageDays: Int { ageComponents.day   ?? 0 }
 
     private var daysLived: Int {
         Calendar.current.dateComponents([.day], from: birthDate, to: Date()).day ?? 0

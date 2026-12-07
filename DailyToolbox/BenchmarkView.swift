@@ -39,9 +39,9 @@ private struct BenchJSONItem: Codable, Sendable {
 // MARK: - Persisted Run Result
 
 private struct BenchmarkResult: Codable {
-    let date:       Date
-    let score:      Int
-    let timings:    [String: Double]   // BenchType.rawValue → seconds
+    let date: Date
+    let score: Int
+    let timings: [String: Double]   // BenchType.rawValue → seconds
     let deviceName: String
 }
 
@@ -94,15 +94,15 @@ final class BenchmarkRunner {
         // Iteration or byte counts per selectable tier
         var ranges: [Int] {
             switch self {
-            case .intArith:   return [100_000,  500_000, 2_000_000, 5_000_000]
-            case .floatMath:  return [100_000,  500_000, 1_000_000, 2_000_000]
-            case .memory:     return [100_000,  500_000, 1_000_000, 5_000_000]
-            case .arraySort:  return [ 10_000,   50_000,   200_000,   500_000]
-            case .jsonCodec:  return [    100,      500,     1_000,     5_000]
-            case .stringProc: return [  1_000,    5_000,    20_000,    50_000]
-            case .crypto:     return [ 10_240,  102_400,   524_288, 2_097_152]  // 10KB…2MB
-            case .compress:   return [ 10_240,  102_400,   524_288, 2_097_152]  // 10KB…2MB
-            case .gpuCompute: return [100_000,  500_000, 1_000_000, 4_000_000]
+            case .intArith:   return [100_000, 500_000, 2_000_000, 5_000_000]
+            case .floatMath:  return [100_000, 500_000, 1_000_000, 2_000_000]
+            case .memory:     return [100_000, 500_000, 1_000_000, 5_000_000]
+            case .arraySort:  return [ 10_000, 50_000, 200_000, 500_000]
+            case .jsonCodec:  return [    100, 500, 1_000, 5_000]
+            case .stringProc: return [  1_000, 5_000, 20_000, 50_000]
+            case .crypto:     return [ 10_240, 102_400, 524_288, 2_097_152]  // 10KB…2MB
+            case .compress:   return [ 10_240, 102_400, 524_288, 2_097_152]  // 10KB…2MB
+            case .gpuCompute: return [100_000, 500_000, 1_000_000, 4_000_000]
             }
         }
 
@@ -123,9 +123,9 @@ final class BenchmarkRunner {
     }
 
     var selectedRange: [BenchType: Int]
-    var repeatCount:   Int = 1
-    var results:       [BenchType: Double] = [:]
-    var isRunning:     BenchType?
+    var repeatCount: Int = 1
+    var results: [BenchType: Double] = [:]
+    var isRunning: BenchType?
     var isRunningAll   = false
 
     let deviceName = DeviceInfo.getDeviceName()
@@ -178,7 +178,7 @@ final class BenchmarkRunner {
             var last = 0.0
             for _ in 0..<reps {
                 let start = Date()
-                var gpuElapsed: Double? = nil
+                var gpuElapsed: Double?
                 switch type {
 
                 // 1. Integer Arithmetic — tight multiply / XOR / shift loop
@@ -284,8 +284,8 @@ final class BenchmarkRunner {
                     guard let cmd = queue.makeCommandBuffer(),
                           let enc = cmd.makeComputeCommandEncoder() else { gpuElapsed = -1.0; break }
                     enc.setComputePipelineState(pso)
-                    enc.setBuffer(bufA,   offset: 0, index: 0)
-                    enc.setBuffer(bufB,   offset: 0, index: 1)
+                    enc.setBuffer(bufA, offset: 0, index: 0)
+                    enc.setBuffer(bufB, offset: 0, index: 1)
                     enc.setBuffer(bufOut, offset: 0, index: 2)
                     var countU = UInt32(count)
                     enc.setBytes(&countU, length: MemoryLayout<UInt32>.size, index: 3)
@@ -631,7 +631,7 @@ struct BenchmarkView: View {
 
 private struct BenchCard: View {
 
-    let type:   BenchmarkRunner.BenchType
+    let type: BenchmarkRunner.BenchType
     let runner: BenchmarkRunner
 
     var body: some View {

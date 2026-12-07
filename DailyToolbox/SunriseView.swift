@@ -30,10 +30,10 @@ import MapKit
 @Observable
 @MainActor
 final class SunLocationManager: NSObject {
-    var coordinate:          CLLocationCoordinate2D? = nil
-    var locationName:        String = ""
+    var coordinate: CLLocationCoordinate2D?
+    var locationName: String = ""
     var authorizationStatus: CLAuthorizationStatus = .notDetermined
-    var isSearching:         Bool = true
+    var isSearching: Bool = true
 
     var isAuthorized: Bool {
         authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways
@@ -89,12 +89,12 @@ extension SunLocationManager: @preconcurrency CLLocationManagerDelegate {
 // MARK: - Solar Calculator
 
 struct SolarTimes {
-    let sunrise:               Date?
-    let sunset:                Date?
-    let solarNoon:             Date?
-    let civilDawn:             Date?
-    let civilDusk:             Date?
-    let goldenHourMorningEnd:  Date?   // when sun rises above 6°
+    let sunrise: Date?
+    let sunset: Date?
+    let solarNoon: Date?
+    let civilDawn: Date?
+    let civilDusk: Date?
+    let goldenHourMorningEnd: Date?   // when sun rises above 6°
     let goldenHourEveningStart: Date?  // when sun drops below 6°
 
     var dayLength: TimeInterval? {
@@ -103,17 +103,19 @@ struct SolarTimes {
     }
 }
 
+// Variable names follow the published NOAA solar position formulas (T, M, L0, C …).
+// swiftlint:disable identifier_name
 struct SolarCalculator {
 
     static func calculate(date: Date, lat: Double, lon: Double) -> SolarTimes {
         SolarTimes(
-            sunrise:               time(date: date, lat: lat, lon: lon, zenith: 90.833, isMorning: true),
-            sunset:                time(date: date, lat: lat, lon: lon, zenith: 90.833, isMorning: false),
-            solarNoon:             noon(date: date, lat: lat, lon: lon),
-            civilDawn:             time(date: date, lat: lat, lon: lon, zenith: 96.0,   isMorning: true),
-            civilDusk:             time(date: date, lat: lat, lon: lon, zenith: 96.0,   isMorning: false),
-            goldenHourMorningEnd:  time(date: date, lat: lat, lon: lon, zenith: 84.0,   isMorning: true),
-            goldenHourEveningStart: time(date: date, lat: lat, lon: lon, zenith: 84.0,  isMorning: false)
+            sunrise: time(date: date, lat: lat, lon: lon, zenith: 90.833, isMorning: true),
+            sunset: time(date: date, lat: lat, lon: lon, zenith: 90.833, isMorning: false),
+            solarNoon: noon(date: date, lat: lat, lon: lon),
+            civilDawn: time(date: date, lat: lat, lon: lon, zenith: 96.0, isMorning: true),
+            civilDusk: time(date: date, lat: lat, lon: lon, zenith: 96.0, isMorning: false),
+            goldenHourMorningEnd: time(date: date, lat: lat, lon: lon, zenith: 84.0, isMorning: true),
+            goldenHourEveningStart: time(date: date, lat: lat, lon: lon, zenith: 84.0, isMorning: false)
         )
     }
 
@@ -121,7 +123,7 @@ struct SolarCalculator {
     static func elevation(at date: Date, lat: Double, lon: Double) -> Double {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = TimeZone(identifier: "UTC")!
-        let h  = Double(cal.component(.hour,   from: date))
+        let h  = Double(cal.component(.hour, from: date))
         let mi = Double(cal.component(.minute, from: date))
         let s  = Double(cal.component(.second, from: date))
         let fracDay = (h + mi / 60.0 + s / 3600.0) / 24.0
@@ -138,9 +140,9 @@ struct SolarCalculator {
     private static func julianDay(date: Date) -> Double {
         var cal = Calendar(identifier: .gregorian)
         cal.timeZone = TimeZone(identifier: "UTC")!
-        let y = cal.component(.year,  from: date)
+        let y = cal.component(.year, from: date)
         let m = cal.component(.month, from: date)
-        let d = cal.component(.day,   from: date)
+        let d = cal.component(.day, from: date)
         let A = (14 - m) / 12
         let Y = y + 4800 - A
         let M = m + 12 * A - 3
@@ -201,6 +203,7 @@ struct SolarCalculator {
         return utcMidnight(date).addingTimeInterval(tUTC * 60)
     }
 }
+// swiftlint:enable identifier_name
 
 // MARK: - Sky Phase
 
@@ -216,29 +219,29 @@ enum SkyPhase: Equatable {
         guard let dawn, let ghM, let ghE, let dusk,
               let rise = times.sunrise, let set = times.sunset else { return .night }
 
-        if now < dawn            { return .night }
-        if now < rise            { return .civilDawn }
-        if now < ghM             { return .goldenMorning }
-        if now < ghE             { return .day }
-        if now < set             { return .goldenEvening }
-        if now < dusk            { return .civilDusk }
+        if now < dawn { return .night }
+        if now < rise { return .civilDawn }
+        if now < ghM { return .goldenMorning }
+        if now < ghE { return .day }
+        if now < set { return .goldenEvening }
+        if now < dusk { return .civilDusk }
         return .night
     }
 
     var backgroundColors: [Color] {
         switch self {
         case .night:
-            return [Color(red:0.02, green:0.04, blue:0.18), Color(red:0.04, green:0.06, blue:0.24)]
+            return [Color(red: 0.02, green: 0.04, blue: 0.18), Color(red: 0.04, green: 0.06, blue: 0.24)]
         case .civilDawn:
-            return [Color(red:0.08, green:0.05, blue:0.30), Color(red:0.28, green:0.12, blue:0.36), Color(red:0.50, green:0.22, blue:0.18)]
+            return [Color(red: 0.08, green: 0.05, blue: 0.30), Color(red: 0.28, green: 0.12, blue: 0.36), Color(red: 0.50, green: 0.22, blue: 0.18)]
         case .goldenMorning:
-            return [Color(red:0.96, green:0.60, blue:0.18), Color(red:0.90, green:0.35, blue:0.15), Color(red:0.38, green:0.20, blue:0.42)]
+            return [Color(red: 0.96, green: 0.60, blue: 0.18), Color(red: 0.90, green: 0.35, blue: 0.15), Color(red: 0.38, green: 0.20, blue: 0.42)]
         case .day:
-            return [Color(red:0.18, green:0.42, blue:0.90), Color(red:0.44, green:0.70, blue:1.00)]
+            return [Color(red: 0.18, green: 0.42, blue: 0.90), Color(red: 0.44, green: 0.70, blue: 1.00)]
         case .goldenEvening:
-            return [Color(red:0.90, green:0.45, blue:0.10), Color(red:0.75, green:0.25, blue:0.18), Color(red:0.28, green:0.14, blue:0.36)]
+            return [Color(red: 0.90, green: 0.45, blue: 0.10), Color(red: 0.75, green: 0.25, blue: 0.18), Color(red: 0.28, green: 0.14, blue: 0.36)]
         case .civilDusk:
-            return [Color(red:0.14, green:0.08, blue:0.34), Color(red:0.06, green:0.05, blue:0.20)]
+            return [Color(red: 0.14, green: 0.08, blue: 0.34), Color(red: 0.06, green: 0.05, blue: 0.20)]
         }
     }
 }
@@ -253,8 +256,8 @@ private let sunStars: [(x: Double, y: Double, op: Double, sz: Double)] = [
 ]
 
 private struct SunArcSceneView: View {
-    let progress:  Double      // 0 = sunrise edge, 1 = sunset edge, <0 night
-    let skyPhase:  SkyPhase
+    let progress: Double      // 0 = sunrise edge, 1 = sunset edge, <0 night
+    let skyPhase: SkyPhase
     let elevation: Double?
 
     var body: some View {
@@ -359,10 +362,10 @@ private struct SunArcSceneView: View {
 // MARK: - Time Card Row
 
 private struct SunEventRow: View {
-    let icon:      String
-    let label:     LocalizedStringKey
-    let time:      Date?
-    let accent:    Color
+    let icon: String
+    let label: LocalizedStringKey
+    let time: Date?
+    let accent: Color
     let formatter: DateFormatter
 
     var body: some View {
@@ -400,8 +403,8 @@ private struct SunEventRow: View {
 struct SunriseView: View {
 
     @State private var locationManager = SunLocationManager()
-    @State private var now:   Date = Date()
-    @State private var timer: Timer? = nil
+    @State private var now: Date = Date()
+    @State private var timer: Timer?
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.openURL) private var openURL
 
@@ -470,13 +473,13 @@ struct SunriseView: View {
     private var nextEventText: String? {
         guard let t = solarTimes else { return nil }
         let events: [(Date?, String)] = [
-            (t.civilDawn,             NSLocalizedString("Civil Dawn",   comment: "")),
-            (t.sunrise,               NSLocalizedString("Sunrise",      comment: "")),
-            (t.goldenHourMorningEnd,  NSLocalizedString("Golden Hour",  comment: "")),
-            (t.solarNoon,             NSLocalizedString("Solar Noon",   comment: "")),
-            (t.goldenHourEveningStart,NSLocalizedString("Golden Hour",  comment: "")),
-            (t.sunset,                NSLocalizedString("Sunset",       comment: "")),
-            (t.civilDusk,             NSLocalizedString("Civil Dusk",   comment: ""))
+            (t.civilDawn, NSLocalizedString("Civil Dawn", comment: "")),
+            (t.sunrise, NSLocalizedString("Sunrise", comment: "")),
+            (t.goldenHourMorningEnd, NSLocalizedString("Golden Hour", comment: "")),
+            (t.solarNoon, NSLocalizedString("Solar Noon", comment: "")),
+            (t.goldenHourEveningStart, NSLocalizedString("Golden Hour", comment: "")),
+            (t.sunset, NSLocalizedString("Sunset", comment: "")),
+            (t.civilDusk, NSLocalizedString("Civil Dusk", comment: ""))
         ]
         let upcoming = events.compactMap { (d, name) -> (TimeInterval, String)? in
             guard let d, d > now else { return nil }
@@ -537,7 +540,7 @@ struct SunriseView: View {
         let colors = skyPhase.backgroundColors
         return MeshGradient(
             width: 2, height: 2,
-            points: [[0,0],[1,0],[0,1],[1,1]],
+            points: [[0, 0], [1, 0], [0, 1], [1, 1]],
             colors: colors.count >= 4
                 ? Array(colors.prefix(4))
                 : [colors[0], colors.last ?? colors[0], colors.count > 1 ? colors[1] : colors[0], colors.last ?? colors[0]]
@@ -615,8 +618,8 @@ struct SunriseView: View {
 
     private var skyScene: some View {
         SunArcSceneView(
-            progress:  sunProgress,
-            skyPhase:  skyPhase,
+            progress: sunProgress,
+            skyPhase: skyPhase,
             elevation: sunElevation
         )
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18))
@@ -627,12 +630,12 @@ struct SunriseView: View {
     private var timesGrid: some View {
         VStack(spacing: 14) {
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
-                sunEventCell(icon: "moon.stars.fill",   label: "Civil Dawn",  time: solarTimes?.civilDawn,   accent: purpleAccent)
-                sunEventCell(icon: "sunrise.fill",       label: "Sunrise",     time: solarTimes?.sunrise,     accent: roseAccent)
-                sunEventCell(icon: "sun.max.fill",       label: "Solar Noon",  time: solarTimes?.solarNoon,   accent: goldAccent)
-                sunEventCell(icon: "sunset.fill",        label: "Sunset",      time: solarTimes?.sunset,      accent: roseAccent)
-                sunEventCell(icon: "moon.fill",          label: "Civil Dusk",  time: solarTimes?.civilDusk,   accent: purpleAccent)
-                sunEventCell(icon: "clock.fill",         label: "Day Length",  displayText: dayLengthText,    accent: blueAccent)
+                sunEventCell(icon: "moon.stars.fill", label: "Civil Dawn", time: solarTimes?.civilDawn, accent: purpleAccent)
+                sunEventCell(icon: "sunrise.fill", label: "Sunrise", time: solarTimes?.sunrise, accent: roseAccent)
+                sunEventCell(icon: "sun.max.fill", label: "Solar Noon", time: solarTimes?.solarNoon, accent: goldAccent)
+                sunEventCell(icon: "sunset.fill", label: "Sunset", time: solarTimes?.sunset, accent: roseAccent)
+                sunEventCell(icon: "moon.fill", label: "Civil Dusk", time: solarTimes?.civilDusk, accent: purpleAccent)
+                sunEventCell(icon: "clock.fill", label: "Day Length", displayText: dayLengthText, accent: blueAccent)
             }
             if let copyText = solarCopyText {
                 HStack(spacing: 8) {
@@ -656,7 +659,7 @@ struct SunriseView: View {
     }
 
     private func sunEventCell(icon: String, label: LocalizedStringKey, time: Date? = nil,
-                               displayText: String? = nil, accent: Color) -> some View {
+                              displayText: String? = nil, accent: Color) -> some View {
         HStack(spacing: 12) {
             ZStack {
                 Circle().fill(accent.opacity(0.15)).frame(width: 34, height: 34)

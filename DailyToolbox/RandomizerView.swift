@@ -56,25 +56,25 @@ struct RandomizerView: View {
     @State private var tab: RandomTab = .coin
 
     // Coin
-    @State private var coinResult: Bool? = nil         // true = heads
+    @State private var coinResult: Bool?         // true = heads
     @State private var coinSpinning = false
     @State private var coinRotation: Double = 0
 
     // Dice
     @State private var dieType: DieType = .d6
-    @State private var diceResult: Int? = nil
+    @State private var diceResult: Int?
     @State private var diceScale: CGFloat = 1.0
     @State private var diceCount = 1                   // 1–5 dice
 
     // Number
     @State private var minText = "1"
     @State private var maxText = "100"
-    @State private var numberResult: Int? = nil
+    @State private var numberResult: Int?
     @FocusState private var numFocused: Int?
 
     // List
     @State private var listText = ""
-    @State private var listResult: String? = nil
+    @State private var listResult: String?
     @FocusState private var listFocused: Bool
 
     // Shared
@@ -128,14 +128,14 @@ struct RandomizerView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.16,green:0.08,blue:0.02), Color(red:0.20,green:0.10,blue:0.02), Color(red:0.16,green:0.08,blue:0.02),
-                Color(red:0.20,green:0.10,blue:0.02), Color(red:0.26,green:0.13,blue:0.03), Color(red:0.20,green:0.10,blue:0.02),
-                Color(red:0.14,green:0.07,blue:0.02), Color(red:0.18,green:0.09,blue:0.02), Color(red:0.14,green:0.07,blue:0.02)
+                Color(red: 0.16, green: 0.08, blue: 0.02), Color(red: 0.20, green: 0.10, blue: 0.02), Color(red: 0.16, green: 0.08, blue: 0.02),
+                Color(red: 0.20, green: 0.10, blue: 0.02), Color(red: 0.26, green: 0.13, blue: 0.03), Color(red: 0.20, green: 0.10, blue: 0.02),
+                Color(red: 0.14, green: 0.07, blue: 0.02), Color(red: 0.18, green: 0.09, blue: 0.02), Color(red: 0.14, green: 0.07, blue: 0.02)
             ]
         )
         .ignoresSafeArea()
@@ -174,10 +174,10 @@ struct RandomizerView: View {
                 Circle()
                     .fill(LinearGradient(
                         colors: coinResult == nil
-                            ? [Color(red:0.55,green:0.55,blue:0.60), Color(red:0.35,green:0.35,blue:0.40)]
+                            ? [Color(red: 0.55, green: 0.55, blue: 0.60), Color(red: 0.35, green: 0.35, blue: 0.40)]
                             : coinResult! == true
-                                ? [Color(red:1.00,green:0.85,blue:0.25), Color(red:0.85,green:0.65,blue:0.10)]
-                                : [Color(red:0.70,green:0.70,blue:0.75), Color(red:0.50,green:0.50,blue:0.55)],
+                                ? [Color(red: 1.00, green: 0.85, blue: 0.25), Color(red: 0.85, green: 0.65, blue: 0.10)]
+                                : [Color(red: 0.70, green: 0.70, blue: 0.75), Color(red: 0.50, green: 0.50, blue: 0.55)],
                         startPoint: .topLeading, endPoint: .bottomTrailing))
                     .frame(width: 140, height: 140)
                     .shadow(color: .black.opacity(0.35), radius: 12)

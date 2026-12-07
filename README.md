@@ -87,7 +87,7 @@ App Store screenshots in English and German for iPhone, iPad and Mac are in [`Ap
 ```
 DailyToolboxApp     @main SwiftUI app entry point, appearance mode
 ContentView         Root navigation (NavigationSplitView on iPad/Mac, NavigationStack on iPhone)
-MasterView          Home grid — ToolItem / ToolSection catalogue, favorites, search
+HomeView            Home grid — ToolItem / ToolSection catalogue, favorites, search
 *View.swift         One file per tool screen
 AppDelegate         iCloud key-value store + Mac Catalyst menu bar
 MenuController      Mac Catalyst menu bar (macCatalyst only)

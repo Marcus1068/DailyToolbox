@@ -32,12 +32,12 @@ private struct Preset {
 }
 
 private let presets: [Preset] = [
-    Preset(label: "16:9",  w: 16, h: 9),
-    Preset(label: "4:3",   w: 4,  h: 3),
-    Preset(label: "3:2",   w: 3,  h: 2),
-    Preset(label: "1:1",   w: 1,  h: 1),
-    Preset(label: "21:9",  w: 21, h: 9),
-    Preset(label: "9:16",  w: 9,  h: 16),
+    Preset(label: "16:9", w: 16, h: 9),
+    Preset(label: "4:3", w: 4, h: 3),
+    Preset(label: "3:2", w: 3, h: 2),
+    Preset(label: "1:1", w: 1, h: 1),
+    Preset(label: "21:9", w: 21, h: 9),
+    Preset(label: "9:16", w: 9, h: 16)
 ]
 
 // MARK: - Lock Axis
@@ -239,14 +239,14 @@ struct AspectRatioView: View {
         MeshGradient(
             width: 3, height: 3,
             points: [
-                [0.0,0.0],[0.5,0.0],[1.0,0.0],
-                [0.0,0.5],[0.5,0.5],[1.0,0.5],
-                [0.0,1.0],[0.5,1.0],[1.0,1.0]
+                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
+                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
+                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
             ],
             colors: [
-                Color(red:0.10,green:0.04,blue:0.20), Color(red:0.13,green:0.05,blue:0.26), Color(red:0.10,green:0.04,blue:0.22),
-                Color(red:0.13,green:0.05,blue:0.25), Color(red:0.17,green:0.07,blue:0.33), Color(red:0.13,green:0.05,blue:0.27),
-                Color(red:0.08,green:0.03,blue:0.18), Color(red:0.11,green:0.04,blue:0.23), Color(red:0.08,green:0.03,blue:0.18)
+                Color(red: 0.10, green: 0.04, blue: 0.20), Color(red: 0.13, green: 0.05, blue: 0.26), Color(red: 0.10, green: 0.04, blue: 0.22),
+                Color(red: 0.13, green: 0.05, blue: 0.25), Color(red: 0.17, green: 0.07, blue: 0.33), Color(red: 0.13, green: 0.05, blue: 0.27),
+                Color(red: 0.08, green: 0.03, blue: 0.18), Color(red: 0.11, green: 0.04, blue: 0.23), Color(red: 0.08, green: 0.03, blue: 0.18)
             ]
         )
         .ignoresSafeArea()
@@ -258,7 +258,7 @@ struct AspectRatioView: View {
         HStack(spacing: 16) {
             ZStack {
                 Circle().fill(LinearGradient(
-                    colors: [Color(red:0.75,green:0.45,blue:1.00), Color(red:0.55,green:0.25,blue:0.85)],
+                    colors: [Color(red: 0.75, green: 0.45, blue: 1.00), Color(red: 0.55, green: 0.25, blue: 0.85)],
                     startPoint: .topLeading, endPoint: .bottomTrailing))
                 Image(systemName: "aspectratio.fill")
                     .font(.title2).foregroundStyle(Color.primary)

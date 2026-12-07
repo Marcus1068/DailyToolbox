@@ -69,42 +69,42 @@ private enum UnitCategory: String, CaseIterable, Identifiable {
         case .length:
             let c = Color(red: 0.35, green: 0.78, blue: 1.00)
             return [
-                UnitEntry(id: "km",  label: "Kilometers",  shortLabel: "km",  unit: UnitLength.kilometers,  icon: "road.lanes",                  accentColor: c),
-                UnitEntry(id: "m",   label: "Meters",      shortLabel: "m",   unit: UnitLength.meters,      icon: "arrow.left.and.right",        accentColor: c),
-                UnitEntry(id: "cm",  label: "Centimeters", shortLabel: "cm",  unit: UnitLength.centimeters, icon: "pencil.and.ruler.fill",        accentColor: c),
-                UnitEntry(id: "mm",  label: "Millimeters", shortLabel: "mm",  unit: UnitLength.millimeters, icon: "ruler.fill",                  accentColor: c),
-                UnitEntry(id: "mi",  label: "Miles",       shortLabel: "mi",  unit: UnitLength.miles,       icon: "car.fill",                    accentColor: c),
-                UnitEntry(id: "ft",  label: "Feet",        shortLabel: "ft",  unit: UnitLength.feet,        icon: "figure.walk",                 accentColor: c),
-                UnitEntry(id: "in",  label: "Inches",      shortLabel: "in",  unit: UnitLength.inches,      icon: "lines.measurement.horizontal",accentColor: c),
-                UnitEntry(id: "yd",  label: "Yards",       shortLabel: "yd",  unit: UnitLength.yards,       icon: "sportscourt.fill",            accentColor: c),
+                UnitEntry(id: "km", label: "Kilometers", shortLabel: "km", unit: UnitLength.kilometers, icon: "road.lanes", accentColor: c),
+                UnitEntry(id: "m", label: "Meters", shortLabel: "m", unit: UnitLength.meters, icon: "arrow.left.and.right", accentColor: c),
+                UnitEntry(id: "cm", label: "Centimeters", shortLabel: "cm", unit: UnitLength.centimeters, icon: "pencil.and.ruler.fill", accentColor: c),
+                UnitEntry(id: "mm", label: "Millimeters", shortLabel: "mm", unit: UnitLength.millimeters, icon: "ruler.fill", accentColor: c),
+                UnitEntry(id: "mi", label: "Miles", shortLabel: "mi", unit: UnitLength.miles, icon: "car.fill", accentColor: c),
+                UnitEntry(id: "ft", label: "Feet", shortLabel: "ft", unit: UnitLength.feet, icon: "figure.walk", accentColor: c),
+                UnitEntry(id: "in", label: "Inches", shortLabel: "in", unit: UnitLength.inches, icon: "lines.measurement.horizontal", accentColor: c),
+                UnitEntry(id: "yd", label: "Yards", shortLabel: "yd", unit: UnitLength.yards, icon: "sportscourt.fill", accentColor: c)
             ]
         case .weight:
             let c = Color(red: 0.50, green: 0.92, blue: 0.45)
             return [
-                UnitEntry(id: "t",   label: "Tonnes",      shortLabel: "t",   unit: UnitMass.metricTons,  icon: "shippingbox.fill",  accentColor: c),
-                UnitEntry(id: "kg",  label: "Kilograms",   shortLabel: "kg",  unit: UnitMass.kilograms,   icon: "scalemass.fill",    accentColor: c),
-                UnitEntry(id: "g",   label: "Grams",       shortLabel: "g",   unit: UnitMass.grams,       icon: "scalemass",         accentColor: c),
-                UnitEntry(id: "mg",  label: "Milligrams",  shortLabel: "mg",  unit: UnitMass.milligrams,  icon: "pills.fill",        accentColor: c),
-                UnitEntry(id: "lb",  label: "Pounds",      shortLabel: "lb",  unit: UnitMass.pounds,      icon: "dumbbell.fill",     accentColor: c),
-                UnitEntry(id: "oz",  label: "Ounces",      shortLabel: "oz",  unit: UnitMass.ounces,      icon: "circle.fill",       accentColor: c),
+                UnitEntry(id: "t", label: "Tonnes", shortLabel: "t", unit: UnitMass.metricTons, icon: "shippingbox.fill", accentColor: c),
+                UnitEntry(id: "kg", label: "Kilograms", shortLabel: "kg", unit: UnitMass.kilograms, icon: "scalemass.fill", accentColor: c),
+                UnitEntry(id: "g", label: "Grams", shortLabel: "g", unit: UnitMass.grams, icon: "scalemass", accentColor: c),
+                UnitEntry(id: "mg", label: "Milligrams", shortLabel: "mg", unit: UnitMass.milligrams, icon: "pills.fill", accentColor: c),
+                UnitEntry(id: "lb", label: "Pounds", shortLabel: "lb", unit: UnitMass.pounds, icon: "dumbbell.fill", accentColor: c),
+                UnitEntry(id: "oz", label: "Ounces", shortLabel: "oz", unit: UnitMass.ounces, icon: "circle.fill", accentColor: c)
             ]
         case .volume:
             let c = Color(red: 0.35, green: 0.85, blue: 0.95)
             return [
-                UnitEntry(id: "L",    label: "Liters",       shortLabel: "L",    unit: UnitVolume.liters,       icon: "waterbottle.fill",    accentColor: c),
-                UnitEntry(id: "mL",   label: "Milliliters",  shortLabel: "mL",   unit: UnitVolume.milliliters,  icon: "drop.fill",           accentColor: c),
-                UnitEntry(id: "m3",   label: "Cubic Meters", shortLabel: "m³",   unit: UnitVolume.cubicMeters,  icon: "cube.fill",           accentColor: c),
-                UnitEntry(id: "gal",  label: "Gallons (US)", shortLabel: "gal",  unit: UnitVolume.gallons,      icon: "fuelpump.fill",       accentColor: c),
-                UnitEntry(id: "floz", label: "Fl. Ounces",   shortLabel: "fl oz",unit: UnitVolume.fluidOunces,  icon: "cup.and.saucer.fill", accentColor: c),
-                UnitEntry(id: "cup",  label: "Cups",         shortLabel: "cup",  unit: UnitVolume.cups,         icon: "cup.and.saucer",      accentColor: c),
+                UnitEntry(id: "L", label: "Liters", shortLabel: "L", unit: UnitVolume.liters, icon: "waterbottle.fill", accentColor: c),
+                UnitEntry(id: "mL", label: "Milliliters", shortLabel: "mL", unit: UnitVolume.milliliters, icon: "drop.fill", accentColor: c),
+                UnitEntry(id: "m3", label: "Cubic Meters", shortLabel: "m³", unit: UnitVolume.cubicMeters, icon: "cube.fill", accentColor: c),
+                UnitEntry(id: "gal", label: "Gallons (US)", shortLabel: "gal", unit: UnitVolume.gallons, icon: "fuelpump.fill", accentColor: c),
+                UnitEntry(id: "floz", label: "Fl. Ounces", shortLabel: "fl oz", unit: UnitVolume.fluidOunces, icon: "cup.and.saucer.fill", accentColor: c),
+                UnitEntry(id: "cup", label: "Cups", shortLabel: "cup", unit: UnitVolume.cups, icon: "cup.and.saucer", accentColor: c)
             ]
         case .speed:
             let c = Color(red: 1.00, green: 0.82, blue: 0.28)
             return [
-                UnitEntry(id: "kmh", label: "km/h",  shortLabel: "km/h", unit: UnitSpeed.kilometersPerHour, icon: "car.fill",      accentColor: c),
-                UnitEntry(id: "ms",  label: "m/s",   shortLabel: "m/s",  unit: UnitSpeed.metersPerSecond,   icon: "wind",          accentColor: c),
-                UnitEntry(id: "mph", label: "mph",   shortLabel: "mph",  unit: UnitSpeed.milesPerHour,      icon: "speedometer",   accentColor: c),
-                UnitEntry(id: "kn",  label: "Knots", shortLabel: "kn",   unit: UnitSpeed.knots,             icon: "sailboat.fill", accentColor: c),
+                UnitEntry(id: "kmh", label: "km/h", shortLabel: "km/h", unit: UnitSpeed.kilometersPerHour, icon: "car.fill", accentColor: c),
+                UnitEntry(id: "ms", label: "m/s", shortLabel: "m/s", unit: UnitSpeed.metersPerSecond, icon: "wind", accentColor: c),
+                UnitEntry(id: "mph", label: "mph", shortLabel: "mph", unit: UnitSpeed.milesPerHour, icon: "speedometer", accentColor: c),
+                UnitEntry(id: "kn", label: "Knots", shortLabel: "kn", unit: UnitSpeed.knots, icon: "sailboat.fill", accentColor: c)
             ]
         }
     }
