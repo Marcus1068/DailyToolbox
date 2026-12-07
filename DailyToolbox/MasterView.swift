@@ -283,7 +283,7 @@ struct MasterView: View {
     }
 
     private var appHeader: some View {
-        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        let version = Bundle.main.appVersionWithBuild
         return VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .lastTextBaseline, spacing: 8) {
                 Text("DailyToolbox")

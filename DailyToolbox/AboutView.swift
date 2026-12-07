@@ -40,9 +40,7 @@ struct AboutView: View {
     }
 
     private var appVersion: String {
-        let v = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
-        let b = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        return "Version \(v) (\(b))"
+        "Version \(Bundle.main.appVersionWithBuild)"
     }
 
     private var deviceInfo: String {
@@ -51,9 +49,8 @@ struct AboutView: View {
     }
 
     private var mailURL: URL? {
-        let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "DailyToolbox"
-        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
-        let build   = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
+        let appName = Bundle.main.appName.isEmpty ? "DailyToolbox" : Bundle.main.appName
+        let version = Bundle.main.appVersion
         let osVer   = ProcessInfo.processInfo.operatingSystemVersion
         let os      = "iOS \(osVer.majorVersion).\(osVer.minorVersion).\(osVer.patchVersion)"
 
@@ -62,7 +59,7 @@ struct AboutView: View {
             My feedback / suggestion:
 
             ---
-            App: \(appName) \(version) (\(build))
+            App: \(appName) \(Bundle.main.appVersionWithBuild)
             System: \(os)
             """
 
@@ -297,15 +294,35 @@ struct AboutView: View {
     // MARK: - Action Buttons
 
     private var actionButtons: some View {
-        actionRow(
-            icon: "envelope.fill",
-            iconColor: Color(red: 0.25, green: 0.65, blue: 1.0),
-            title: "Send Feedback",
-            subtitle: "Questions, ideas or bug reports"
-        ) {
-            guard let url = mailURL else { showMailUnavailable = true; return }
-            openURL(url) { accepted in
-                if !accepted { showMailUnavailable = true }
+        VStack(spacing: 12) {
+            actionRow(
+                icon: "envelope.fill",
+                iconColor: Color(red: 0.25, green: 0.65, blue: 1.0),
+                title: "Send Feedback",
+                subtitle: "Questions, ideas or bug reports"
+            ) {
+                guard let url = mailURL else { showMailUnavailable = true; return }
+                openURL(url) { accepted in
+                    if !accepted { showMailUnavailable = true }
+                }
+            }
+
+            actionRow(
+                icon: "questionmark.circle.fill",
+                iconColor: Color(red: 0.30, green: 0.80, blue: 0.55),
+                title: "Support",
+                subtitle: "Help, FAQ and contact"
+            ) {
+                if let url = Global.supportURL { openURL(url) }
+            }
+
+            actionRow(
+                icon: "hand.raised.fill",
+                iconColor: Color(red: 0.70, green: 0.45, blue: 1.0),
+                title: "Privacy Policy",
+                subtitle: "No tracking, no ads, no account"
+            ) {
+                if let url = Global.privacyURL { openURL(url) }
             }
         }
     }
@@ -336,6 +353,7 @@ struct AboutView: View {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(Color.primary.opacity(0.58))
+                        .multilineTextAlignment(.leading)
                 }
 
                 Spacer()

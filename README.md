@@ -100,6 +100,22 @@ Localizable.xcstrings  String catalog (en, de, fr, it, es, da)
 
 Open `DailyToolbox.xcodeproj` in Xcode and run the **DailyToolbox** scheme (English) or **DailyToolboxDE** scheme (German) on a device, simulator or "My Mac (Mac Catalyst)".
 
+## Versioning & releases
+
+The app shows its version and build exactly as set in Xcode (`MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`), e.g. `v3.0.0 (89)`.
+
+- Versions use `MAJOR.MINOR.PATCH` (3.0.1 for fixes, 3.1.0 for new features). Each version must be higher than the last.
+- The build number only ever goes up by one.
+- Each release is tagged `v<version>`, e.g. `v3.0.0`.
+
+`scripts/release.sh` does all of this in one step. It sets the version, bumps the build number, commits, tags, pushes and creates the GitHub release:
+
+```bash
+scripts/release.sh 3.0.1              # release notes generated from the commits
+scripts/release.sh 3.1.0 notes.md     # release notes from a file
+scripts/release.sh --bump-build       # only a new build number, e.g. for another TestFlight upload
+```
+
 ## License
 
 Apache License 2.0 — © 2020–2026 Marcus Deuß

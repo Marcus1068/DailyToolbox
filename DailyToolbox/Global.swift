@@ -30,4 +30,9 @@ import Foundation
 enum Global {
     static let emailAdr  = "mdeuss+dailytoolbox@gmail.com"
     static let keyCostWatt = "costWatt"
+
+    /// Support page (SUPPORT.md in the GitHub repository), also used as the App Store support URL.
+    static let supportURL = URL(string: "https://github.com/Marcus1068/DailyToolbox/blob/master/SUPPORT.md")
+    /// Privacy policy (PRIVACY.md in the GitHub repository), also used as the App Store privacy URL.
+    static let privacyURL = URL(string: "https://github.com/Marcus1068/DailyToolbox/blob/master/PRIVACY.md")
 }

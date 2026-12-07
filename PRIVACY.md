@@ -108,4 +108,4 @@ Die App erhebt wissentlich keine Daten von Kindern oder anderen Personen.
 
 ## Kontakt
 
-Marcus Deuß — über den Info-Bildschirm in der App oder über [GitHub Issues](https://github.com/Marcus1068/DailyToolbox/issues). E-Mails werden nur zur Beantwortung deiner Anfrage verwendet.
+Marcus Deuß — über den Bildschirm „Über“ in der App oder über [GitHub Issues](https://github.com/Marcus1068/DailyToolbox/issues). E-Mails werden nur zur Beantwortung deiner Anfrage verwendet.
