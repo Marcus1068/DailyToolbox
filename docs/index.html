@@ -96,7 +96,17 @@
   .ipad img { width: 100%; border-radius: 26px; border: 1px solid var(--card-border); box-shadow: 0 30px 80px rgba(0,0,0,.5); display: block; }
   .ipad-row { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin-top: 18px; }
   .ipad-row img { border-radius: 16px; }
-  @media (max-width: 700px) { .ipad-row { grid-template-columns: 1fr; } nav .links a.hide-sm { display: none; } }
+  .mac img { width: 100%; display: block; border-radius: 18px; }
+  .mac .ipad-row img { border-radius: 12px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 10px; margin: -14px 0 28px; }
+  .duo-row { display: flex; gap: 18px; align-items: flex-end; }
+  .duo-row figure { margin: 0; }
+  .duo-row .inner { flex: 2853 1 0; }
+  /* Flex weights are the widths at equal height (outer: 1398 × 2007 / 2034). */
+  .duo-row .outer { flex: 1379 1 0; }
+  .duo-row img { width: 100%; display: block; border-radius: 26px; border: 1px solid var(--card-border); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .duo-row figcaption { color: var(--muted); font-size: .9rem; text-align: center; margin-top: 10px; }
+  @media (max-width: 700px) { .ipad-row { grid-template-columns: 1fr; } .duo-row { flex-direction: column; align-items: stretch; } .duo-row figure { flex: none; } .duo-row .outer { width: 65%; align-self: center; } nav .links a.hide-sm { display: none; } }
 
   .privacy { text-align: center; }
   .privacy .card { max-width: 760px; margin: 0 auto; padding: 34px; }
@@ -137,6 +147,8 @@
       <span class="pill" data-i18n="pillGlass">Liquid Glass design</span>
       <span class="pill" data-i18n="pillPrivacy">No ads · No tracking</span>
       <span class="pill" data-i18n="pillLang">6 languages</span>
+      <span class="pill" data-i18n="pillDuo">Ready for iPhone Duo</span>
+      <a class="pill" href="https://github.com/Marcus1068/DailyToolbox/releases/latest" data-i18n="pillNew">New in 3.2: a real Mac app →</a>
     </div>
   </div>
 </header>
@@ -188,6 +200,42 @@
   </div>
 </section>
 
+<section class="ipad mac" id="mac">
+  <div class="wrap">
+    <h2 data-i18n="macTitle">A real Mac app</h2>
+    <p class="lead" data-i18n="macLead">A native sidebar, a Tools menu in the menu bar, keyboard shortcuts and as many windows as you like.</p>
+    <div class="keys">
+      <span class="pill" data-i18n="keyFav">⌘1 – ⌘9 favorites</span>
+      <span class="pill" data-i18n="keySearch">⌘F search tools</span>
+      <span class="pill" data-i18n="keyStar">⌘D add to favorites</span>
+      <span class="pill" data-i18n="keySettings">⌘, settings</span>
+    </div>
+    <img data-shot="mac-{lang}-01-currency.jpg" alt="DailyToolbox on Mac">
+    <div class="ipad-row">
+      <img data-shot="mac-{lang}-02-holidays.jpg" alt="Holidays on Mac">
+      <img data-shot="mac-{lang}-03-qrcode.jpg" alt="QR code on Mac">
+      <img data-shot="mac-{lang}-04-periodic-table.jpg" alt="Periodic table on Mac">
+    </div>
+  </div>
+</section>
+
+<section id="duo">
+  <div class="wrap">
+    <h2 data-i18n="duoTitle">Folded or unfolded</h2>
+    <p class="lead" data-i18n="duoLead">On iPhone Duo, DailyToolbox adapts as you open it: one tool at a time on the outer screen, sidebar and tool side by side on the large inner screen.</p>
+    <div class="duo-row">
+      <figure class="inner">
+        <img data-shot="duo-inner-{lang}-04-periodic-table.jpg" alt="DailyToolbox on the inner screen of iPhone Duo">
+        <figcaption data-i18n="duoInner">Unfolded</figcaption>
+      </figure>
+      <figure class="outer">
+        <img data-shot="duo-outer-{lang}-05-periodic-table.jpg" alt="DailyToolbox on the outer screen of iPhone Duo">
+        <figcaption data-i18n="duoOuter">Folded</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
     <h2 data-i18n="featTitle">Thoughtful details</h2>
@@ -223,11 +271,18 @@ const I18N = {
     tagline: "30+ everyday calculators, converters and helpers in one beautiful app — for iPhone, iPad and Mac.",
     ctaStore: "Coming soon to the App Store", ctaGithub: "View on GitHub",
     pillGlass: "Liquid Glass design", pillPrivacy: "No ads · No tracking", pillLang: "6 languages",
+    pillDuo: "Ready for iPhone Duo", pillNew: "New in 3.2: a real Mac app →",
+    macTitle: "A real Mac app",
+    macLead: "A native sidebar, a Tools menu in the menu bar, keyboard shortcuts and as many windows as you like.",
+    keyFav: "⌘1 – ⌘9 favorites", keySearch: "⌘F search tools", keyStar: "⌘D add to favorites", keySettings: "⌘, settings",
+    duoTitle: "Folded or unfolded",
+    duoLead: "On iPhone Duo, DailyToolbox adapts as you open it: one tool at a time on the outer screen, sidebar and tool side by side on the large inner screen.",
+    duoInner: "Unfolded", duoOuter: "Folded",
     toolsTitle: "Everything you reach for, every day",
     toolsLead: "From currency rates to the periodic table — one app instead of a folder full of single-purpose apps.",
     catNumbers: "Numbers", catConversions: "Conversions", catScience: "Science", catEveryday: "Everyday",
     ipadTitle: "Made for the big screen, too",
-    ipadLead: "On iPad and Mac, DailyToolbox uses a sidebar so your favorite tools are always one click away.",
+    ipadLead: "On iPad, DailyToolbox uses a sidebar so your favorite tools are always one tap away — and you can open several windows side by side.",
     featTitle: "Thoughtful details", featLead: "Small things that make a toolbox feel like yours.",
     privTitle: "Your data stays yours",
     privText: "No account, no analytics, no ads. Calculations happen on your device; a few settings sync through your own iCloud. Permissions are requested only when you use the feature that needs them.",
@@ -246,7 +301,9 @@ const I18N = {
       ["🌗", "Light, Dark or System", "Pick the look that suits you."],
       ["🌍", "6 languages", "English, German, French, Italian, Spanish and Danish."],
       ["☁️", "iCloud sync", "Settings like your electricity price follow you across devices."],
-      ["💻", "Native on Mac", "Runs on macOS with a full menu bar."],
+      ["💻", "Native on Mac", "Menu bar, keyboard shortcuts, several windows and tooltips."],
+      ["🔠", "Your text size", "The whole app follows the text size set on your device."],
+      ["📋", "Copy results", "Select and copy any result, or share it."],
       ["🧠", "Remembers your inputs", "Currency, QR content, holiday region and more stay put."],
       ["📅", "Calendar export", "Send public holidays and dates straight to your calendar."]
     ]
@@ -256,11 +313,18 @@ const I18N = {
     tagline: "30+ Rechner, Umrechner und Helfer für jeden Tag in einer schönen App — für iPhone, iPad und Mac.",
     ctaStore: "Bald im App Store", ctaGithub: "Auf GitHub ansehen",
     pillGlass: "Liquid-Glass-Design", pillPrivacy: "Keine Werbung · Kein Tracking", pillLang: "6 Sprachen",
+    pillDuo: "Bereit für das iPhone Duo", pillNew: "Neu in 3.2: eine echte Mac-App →",
+    macTitle: "Eine echte Mac-App",
+    macLead: "Eine Mac-typische Seitenleiste, ein Werkzeuge-Menü in der Menüleiste, Tastenkürzel und so viele Fenster, wie du möchtest.",
+    keyFav: "⌘1 – ⌘9 Favoriten", keySearch: "⌘F Werkzeuge suchen", keyStar: "⌘D zu Favoriten", keySettings: "⌘, Einstellungen",
+    duoTitle: "Zugeklappt oder aufgeklappt",
+    duoLead: "Auf dem iPhone Duo passt sich DailyToolbox beim Aufklappen an: außen ein Werkzeug nach dem anderen, innen Seitenleiste und Werkzeug nebeneinander.",
+    duoInner: "Aufgeklappt", duoOuter: "Zugeklappt",
     toolsTitle: "Alles, was du täglich brauchst",
     toolsLead: "Von Wechselkursen bis zum Periodensystem — eine App statt eines Ordners voller Einzweck-Apps.",
     catNumbers: "Zahlen", catConversions: "Umrechnen", catScience: "Wissenschaft", catEveryday: "Alltag",
     ipadTitle: "Gemacht für große Bildschirme",
-    ipadLead: "Auf iPad und Mac zeigt DailyToolbox eine Seitenleiste — deine Lieblingstools sind immer nur einen Klick entfernt.",
+    ipadLead: "Auf dem iPad zeigt DailyToolbox eine Seitenleiste — deine Lieblingstools sind immer nur einen Tipp entfernt, und du kannst mehrere Fenster nebeneinander öffnen.",
     featTitle: "Durchdachte Details", featLead: "Kleinigkeiten, die die Toolbox zu deiner machen.",
     privTitle: "Deine Daten bleiben deine",
     privText: "Kein Konto, keine Analyse, keine Werbung. Berechnungen laufen auf deinem Gerät; einige Einstellungen werden über dein eigenes iCloud synchronisiert. Berechtigungen werden erst abgefragt, wenn du die Funktion nutzt.",
@@ -279,7 +343,9 @@ const I18N = {
       ["🌗", "Hell, Dunkel oder System", "Wähle das Aussehen, das dir gefällt."],
       ["🌍", "6 Sprachen", "Deutsch, Englisch, Französisch, Italienisch, Spanisch und Dänisch."],
       ["☁️", "iCloud-Sync", "Einstellungen wie dein Strompreis sind auf allen Geräten gleich."],
-      ["💻", "Nativ auf dem Mac", "Läuft unter macOS mit vollständiger Menüleiste."],
+      ["💻", "Nativ auf dem Mac", "Menüleiste, Tastenkürzel, mehrere Fenster und Tooltips."],
+      ["🔠", "Deine Textgröße", "Die ganze App folgt der Textgröße, die auf deinem Gerät eingestellt ist."],
+      ["📋", "Ergebnisse kopieren", "Jedes Ergebnis markieren und kopieren oder teilen."],
       ["🧠", "Merkt sich deine Eingaben", "Währung, QR-Inhalt, Feiertagsregion und mehr bleiben erhalten."],
       ["📅", "Kalender-Export", "Feiertage und Termine direkt in deinen Kalender übernehmen."]
     ]
