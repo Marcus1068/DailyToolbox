@@ -75,6 +75,12 @@ struct ContentView: View {
         // Lets the menu bar commands act on this window.
         .focusedSceneValue(\.toolNavigation, navigation)
         .focusedSceneValue(\.selectedTool, navigation.selectedItem)
+        #if targetEnvironment(macCatalyst)
+        // Room for the sidebar and a tool next to it.
+        .background(WindowSceneReader { scene in
+            scene.sizeRestrictions?.minimumSize = CGSize(width: 820, height: 560)
+        })
+        #endif
         .focusedSceneValue(\.windowActions, actions)
     }
 

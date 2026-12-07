@@ -139,6 +139,7 @@ struct HomeView: View {
     // Two columns already fit in the split view's sidebar (min. 340 pt) and on every iPhone.
     private let columns = [GridItem(.adaptive(minimum: 140, maximum: 200), spacing: 14)]
     @Environment(WindowActions.self) private var actions
+    @Environment(\.openWindow) private var openWindow
     @State private var searchText = ""
     @FocusState private var isSearchFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
@@ -258,7 +259,11 @@ struct HomeView: View {
             ToolbarItem(placement: .principal) { Color.clear }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    #if targetEnvironment(macCatalyst)
+                    openWindow(id: DailyToolboxApp.settingsWindowID, value: DailyToolboxApp.settingsWindowID)
+                    #else
                     actions.showSettings()
+                    #endif
                 } label: {
                     Label("Settings", systemImage: "gearshape.fill")
                         .labelStyle(.iconOnly)

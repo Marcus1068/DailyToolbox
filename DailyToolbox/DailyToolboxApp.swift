@@ -26,8 +26,17 @@ import SwiftUI
 @main
 struct DailyToolboxApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    // App-wide, not per window: a window opened later (⌘N, iPad) starts
+    // without the splash. Mac apps don't show one at all.
+    #if targetEnvironment(macCatalyst)
+    @State private var showSplash = false
+    #else
     @State private var showSplash = true
+    #endif
     @AppStorage("app.appearanceMode") private var appearanceModeRaw: String = AppearanceMode.system.rawValue
+
+    /// Window group of the Mac settings window.
+    static let settingsWindowID = "settings"
 
     private var appearanceMode: AppearanceMode {
         AppearanceMode(rawValue: appearanceModeRaw) ?? .system
@@ -54,5 +63,24 @@ struct DailyToolboxApp: App {
         .commands {
             DailyToolboxCommands()
         }
+
+        #if targetEnvironment(macCatalyst)
+        // Settings get their own window on the Mac, like other Mac apps.
+        // Opened with a fixed value, so ⌘, brings an open one to the front
+        // instead of opening another.
+        WindowGroup(id: Self.settingsWindowID, for: String.self) { _ in
+            NavigationStack {
+                SettingsView()
+            }
+            .background(WindowSceneReader { scene in
+                let size = CGSize(width: 460, height: 300)
+                scene.sizeRestrictions?.minimumSize = size
+                scene.sizeRestrictions?.maximumSize = size
+            })
+            .onChange(of: appearanceModeRaw, initial: true) {
+                appearanceMode.apply()
+            }
+        }
+        #endif
     }
 }

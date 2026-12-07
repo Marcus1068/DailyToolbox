@@ -36,6 +36,7 @@ struct DailyToolboxCommands: Commands {
     @FocusedValue(\.windowActions) private var actions
     @AppStorage(FavoriteList.storageKey) private var favoritesData = ""
     @Environment(\.openURL) private var openURL
+    @Environment(\.openWindow) private var openWindow
 
     /// Number keys ⌘1 to ⌘9 open the first nine favorites.
     private static let favoriteKeys: [KeyEquivalent] = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
@@ -47,9 +48,17 @@ struct DailyToolboxCommands: Commands {
         }
 
         CommandGroup(replacing: .appSettings) {
+            #if targetEnvironment(macCatalyst)
+            // Also works while the settings window itself is in front.
+            Button("Settings…") {
+                openWindow(id: DailyToolboxApp.settingsWindowID, value: DailyToolboxApp.settingsWindowID)
+            }
+            .keyboardShortcut(",", modifiers: .command)
+            #else
             Button("Settings…") { actions?.showSettings() }
                 .keyboardShortcut(",", modifiers: .command)
                 .disabled(actions == nil)
+            #endif
         }
 
         CommandMenu("Tools") {

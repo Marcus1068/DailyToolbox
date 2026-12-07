@@ -23,6 +23,7 @@
 		6E7049F420277CC8B2AA2C40 /* AppearanceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */; };
 		000B81B37037A978D85AEDDC /* InfoMeshBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */; };
 		2C5F836E2F5D8C02009898E9 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F836D2F5D8C02009898E9 /* AboutView.swift */; };
+		A23017F47B4FBB74896BA241 /* WindowSceneReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8993B95466FD8A8D91957D10 /* WindowSceneReader.swift */; };
 		2129BEDE16701512764687DE /* DailyToolboxCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E9A2A4F6258A8D2FBF32DD /* DailyToolboxCommands.swift */; };
 		DF31829D8C657676D5C26FEF /* WindowFocusedValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = C349A93EB9C9B7B87A4A620C /* WindowFocusedValues.swift */; };
 		7038AB25E2E2F6071B895AA6 /* WindowActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB00B54F43A227E1BEB0FFD8 /* WindowActions.swift */; };
@@ -108,6 +109,7 @@
 		409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceCard.swift; sourceTree = "<group>"; };
 		7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoMeshBackground.swift; sourceTree = "<group>"; };
 		2C5F836D2F5D8C02009898E9 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		8993B95466FD8A8D91957D10 /* WindowSceneReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSceneReader.swift; sourceTree = "<group>"; };
 		B3E9A2A4F6258A8D2FBF32DD /* DailyToolboxCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyToolboxCommands.swift; sourceTree = "<group>"; };
 		C349A93EB9C9B7B87A4A620C /* WindowFocusedValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowFocusedValues.swift; sourceTree = "<group>"; };
 		BB00B54F43A227E1BEB0FFD8 /* WindowActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowActions.swift; sourceTree = "<group>"; };
@@ -253,6 +255,7 @@
 				2C5F838D2F5DA39F009898E9 /* BenchmarkView.swift */,
 				2C5F83912F5DA548009898E9 /* HomeView.swift */,
 				2C5F836D2F5D8C02009898E9 /* AboutView.swift */,
+				8993B95466FD8A8D91957D10 /* WindowSceneReader.swift */,
 				B3E9A2A4F6258A8D2FBF32DD /* DailyToolboxCommands.swift */,
 				C349A93EB9C9B7B87A4A620C /* WindowFocusedValues.swift */,
 				BB00B54F43A227E1BEB0FFD8 /* WindowActions.swift */,
@@ -464,6 +467,7 @@
 				2C8B2344242663D6007A20DF /* MyExtensions.swift in Sources */,
 				2C5F838A2F5DA0B5009898E9 /* TranslationView.swift in Sources */,
 				2C5F836E2F5D8C02009898E9 /* AboutView.swift in Sources */,
+				A23017F47B4FBB74896BA241 /* WindowSceneReader.swift in Sources */,
 				2129BEDE16701512764687DE /* DailyToolboxCommands.swift in Sources */,
 				DF31829D8C657676D5C26FEF /* WindowFocusedValues.swift in Sources */,
 				7038AB25E2E2F6071B895AA6 /* WindowActions.swift in Sources */,
