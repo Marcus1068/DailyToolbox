@@ -139,6 +139,7 @@ struct HomeView: View {
     // Two columns already fit in the split view's sidebar (min. 340 pt) and on every iPhone.
     private let columns = [GridItem(.adaptive(minimum: 140, maximum: 200), spacing: 14)]
     @State private var showAbout = false
+    @State private var showSettings = false
     @State private var searchText = ""
     @Environment(\.colorScheme) private var colorScheme
 
@@ -263,6 +264,16 @@ struct HomeView: View {
             ToolbarItem(placement: .principal) { Color.clear }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
+                    showSettings = true
+                } label: {
+                    Label("Settings", systemImage: "gearshape.fill")
+                        .labelStyle(.iconOnly)
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(Color.primary.opacity(0.85))
+                }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
                     showAbout = true
                 } label: {
                     Image(systemName: "info.circle.fill")
@@ -284,6 +295,20 @@ struct HomeView: View {
                     }
             }
             .presentationDetents([.large, .fraction(0.6)])
+            .presentationDragIndicator(.visible)
+            .presentationSizing(.page)
+        }
+        .sheet(isPresented: $showSettings) {
+            NavigationStack {
+                SettingsView()
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") { showSettings = false }
+                                .fontWeight(.semibold)
+                        }
+                    }
+            }
+            .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
             .presentationSizing(.page)
         }

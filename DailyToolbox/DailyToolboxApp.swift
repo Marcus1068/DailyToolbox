@@ -46,7 +46,10 @@ struct DailyToolboxApp: App {
                 }
             }
             .animation(.easeInOut(duration: 0.5), value: showSplash)
-            .preferredColorScheme(appearanceMode.colorScheme)
+            // Runs for every new window too (iPad, Mac), so each one gets the style.
+            .onChange(of: appearanceModeRaw, initial: true) {
+                appearanceMode.apply()
+            }
         }
     }
 }

@@ -22,6 +22,7 @@ limitations under the License.
 //
 
 import SwiftUI
+import UIKit
 
 /// The app's color scheme setting, stored under the "app.appearanceMode" key.
 /// The raw values are persisted, so the case names must not change.
@@ -30,11 +31,31 @@ enum AppearanceMode: String, CaseIterable {
     case light
     case dark
 
-    var colorScheme: ColorScheme? {
+    /// Style the app's windows are forced to; `.unspecified` follows the system.
+    var interfaceStyle: UIUserInterfaceStyle {
         switch self {
-        case .system: nil
+        case .system: .unspecified
         case .light:  .light
         case .dark:   .dark
+        }
+    }
+
+    /// Applies this mode to every window of the app.
+    ///
+    /// Set on the windows rather than with `preferredColorScheme`: after
+    /// switching from Light or Dark back to System, `preferredColorScheme(nil)`
+    /// leaves sheets presented later in the old style until the app restarts.
+    /// Sheets take the style from their window, so this keeps them in step.
+    @MainActor
+    func apply() {
+        // Without animation: an animated switch from light to dark leaves an
+        // open sheet's glass layers stuck, so the sheet stops redrawing.
+        UIView.performWithoutAnimation {
+            for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+                for window in scene.windows {
+                    window.overrideUserInterfaceStyle = interfaceStyle
+                }
+            }
         }
     }
 

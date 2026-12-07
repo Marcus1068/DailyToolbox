@@ -32,13 +32,6 @@ struct AboutView: View {
 
     @Environment(\.openURL) private var openURL
     @State private var showMailUnavailable = false
-    @AppStorage("app.appearanceMode") private var appearanceModeRaw: String = AppearanceMode.system.rawValue
-
-    private var appearanceMode: AppearanceMode {
-        get { AppearanceMode(rawValue: appearanceModeRaw) ?? .system }
-        nonmutating set { appearanceModeRaw = newValue.rawValue }
-    }
-
     private var appVersion: String {
         "Version \(Bundle.main.appVersionWithBuild)"
     }
@@ -77,14 +70,13 @@ struct AboutView: View {
 
     var body: some View {
         ZStack {
-            background
+            InfoMeshBackground()
             GlassEffectContainer {
                 ScrollView {
                     VStack(spacing: 28) {
                         heroSection
                         tipsCard
                         infoCard
-                        appearanceCard
                         actionButtons
                     }
                     .padding(.horizontal, 20)
@@ -103,31 +95,6 @@ struct AboutView: View {
         } message: {
             Text("No mail app is configured on this device.\n\nYou can reach us at:\n\(Global.emailAdr)")
         }
-    }
-
-    // MARK: - Background
-
-    private var background: some View {
-        MeshGradient(
-            width: 3, height: 3,
-            points: [
-                [0.0, 0.0], [0.5, 0.0], [1.0, 0.0],
-                [0.0, 0.5], [0.5, 0.5], [1.0, 0.5],
-                [0.0, 1.0], [0.5, 1.0], [1.0, 1.0]
-            ],
-            colors: [
-                Color(red: 0.06, green: 0.18, blue: 0.62),
-                Color(red: 0.14, green: 0.26, blue: 0.74),
-                Color(red: 0.32, green: 0.10, blue: 0.64),
-                Color(red: 0.05, green: 0.36, blue: 0.78),
-                Color(red: 0.18, green: 0.44, blue: 0.86),
-                Color(red: 0.48, green: 0.14, blue: 0.70),
-                Color(red: 0.04, green: 0.54, blue: 0.80),
-                Color(red: 0.10, green: 0.60, blue: 0.86),
-                Color(red: 0.38, green: 0.24, blue: 0.76)
-            ]
-        )
-        .ignoresSafeArea()
     }
 
     // MARK: - Hero Section
@@ -212,54 +179,6 @@ struct AboutView: View {
                 .foregroundStyle(Color.primary.opacity(0.78))
                 .fixedSize(horizontal: false, vertical: true)
         }
-    }
-
-    // MARK: - Appearance Card
-
-    private var appearanceCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Label("Appearance", systemImage: "paintbrush.fill")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.primary.opacity(0.90))
-
-            Divider().overlay(Color.primary.opacity(0.18))
-
-            HStack(spacing: 8) {
-                ForEach(AppearanceMode.allCases, id: \.self) { mode in
-                    let selected = appearanceMode == mode
-                    Button {
-                        withAnimation(.spring(response: 0.25)) {
-                            appearanceModeRaw = mode.rawValue
-                        }
-                    } label: {
-                        VStack(spacing: 6) {
-                            Image(systemName: mode.icon)
-                                .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(selected ? Color(red: 0.18, green: 0.44, blue: 0.86) : Color.primary.opacity(0.60))
-                            Text(mode.label)
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(selected ? .primary : Color.primary.opacity(0.55))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(
-                            selected
-                                ? Color.primary.opacity(0.18)
-                                : Color.primary.opacity(0.07),
-                            in: RoundedRectangle(cornerRadius: 14)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .strokeBorder(selected ? Color.primary.opacity(0.40) : Color.clear, lineWidth: 1)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
-        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 22))
     }
 
     // MARK: - Info Card

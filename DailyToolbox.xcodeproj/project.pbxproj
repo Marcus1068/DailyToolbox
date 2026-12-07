@@ -19,6 +19,9 @@
 		2C4AA86A2F6202A700F1BDCC /* WindChillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4AA8692F6202A700F1BDCC /* WindChillView.swift */; };
 		2C4AA86C2F637DDE00F1BDCC /* MoonPhaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4AA86B2F637DDE00F1BDCC /* MoonPhaseView.swift */; };
 		2C4AA86E2F637E3100F1BDCC /* ResistorColorCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C4AA86D2F637E3100F1BDCC /* ResistorColorCodeView.swift */; };
+		D1427DA5E8CFD7D45241AB54 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C9D4B76AFCB7EBC7E9C70FF /* SettingsView.swift */; };
+		6E7049F420277CC8B2AA2C40 /* AppearanceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */; };
+		000B81B37037A978D85AEDDC /* InfoMeshBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */; };
 		2C5F836E2F5D8C02009898E9 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F836D2F5D8C02009898E9 /* AboutView.swift */; };
 		2C5F83702F5D8D9E009898E9 /* PercentageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F836F2F5D8D9E009898E9 /* PercentageView.swift */; };
 		2C5F83722F5D8F1B009898E9 /* CurrencyConverterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F83712F5D8F1B009898E9 /* CurrencyConverterView.swift */; };
@@ -47,6 +50,7 @@
 		2CBD868323F6AA490011D886 /* DailyToolboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD868223F6AA490011D886 /* DailyToolboxTests.swift */; };
 		CAC944ADEE0C306E205BAF8A /* PowerConsumptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */; };
 		B8EDEEE3E873E335B8BD604F /* DecimalInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B33FDA2962355FF2A04E1E /* DecimalInputTests.swift */; };
+		687348FD8E6B8B0A97E1F41A /* AppearanceModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30947FB70C7E5625203F3595 /* AppearanceModeTests.swift */; };
 		3951F4A6BF3D8FD3ACF3712C /* ToolNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F25FDE7E1E456507851BA9D /* ToolNavigationTests.swift */; };
 		88C69CA6190C8163DF6B8B61 /* ReadableContentWidthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCEA691605B6CCBCE75CB98 /* ReadableContentWidthTests.swift */; };
 		2CBD869523F6BE7E0011D886 /* Temperature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD869423F6BE7E0011D886 /* Temperature.swift */; };
@@ -95,6 +99,9 @@
 		2C4AA8692F6202A700F1BDCC /* WindChillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindChillView.swift; sourceTree = "<group>"; };
 		2C4AA86B2F637DDE00F1BDCC /* MoonPhaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonPhaseView.swift; sourceTree = "<group>"; };
 		2C4AA86D2F637E3100F1BDCC /* ResistorColorCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResistorColorCodeView.swift; sourceTree = "<group>"; };
+		2C9D4B76AFCB7EBC7E9C70FF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceCard.swift; sourceTree = "<group>"; };
+		7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoMeshBackground.swift; sourceTree = "<group>"; };
 		2C5F836D2F5D8C02009898E9 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		2C5F836F2F5D8D9E009898E9 /* PercentageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PercentageView.swift; sourceTree = "<group>"; };
 		2C5F83712F5D8F1B009898E9 /* CurrencyConverterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrencyConverterView.swift; sourceTree = "<group>"; };
@@ -126,6 +133,7 @@
 		2CBD868223F6AA490011D886 /* DailyToolboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyToolboxTests.swift; sourceTree = "<group>"; };
 		C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerConsumptionTests.swift; sourceTree = "<group>"; };
 		99B33FDA2962355FF2A04E1E /* DecimalInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecimalInputTests.swift; sourceTree = "<group>"; };
+		30947FB70C7E5625203F3595 /* AppearanceModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceModeTests.swift; sourceTree = "<group>"; };
 		4F25FDE7E1E456507851BA9D /* ToolNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolNavigationTests.swift; sourceTree = "<group>"; };
 		9FCEA691605B6CCBCE75CB98 /* ReadableContentWidthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadableContentWidthTests.swift; sourceTree = "<group>"; };
 		2CBD868423F6AA490011D886 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -219,6 +227,7 @@
 				C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */,
 				99B33FDA2962355FF2A04E1E /* DecimalInputTests.swift */,
 				4F25FDE7E1E456507851BA9D /* ToolNavigationTests.swift */,
+				30947FB70C7E5625203F3595 /* AppearanceModeTests.swift */,
 				9FCEA691605B6CCBCE75CB98 /* ReadableContentWidthTests.swift */,
 				2CBD868423F6AA490011D886 /* Info.plist */,
 			);
@@ -233,6 +242,9 @@
 				2C5F838D2F5DA39F009898E9 /* BenchmarkView.swift */,
 				2C5F83912F5DA548009898E9 /* HomeView.swift */,
 				2C5F836D2F5D8C02009898E9 /* AboutView.swift */,
+				7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */,
+				409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */,
+				2C9D4B76AFCB7EBC7E9C70FF /* SettingsView.swift */,
 				2C5F836F2F5D8D9E009898E9 /* PercentageView.swift */,
 				2C5F83712F5D8F1B009898E9 /* CurrencyConverterView.swift */,
 				2C5F83732F5D922F009898E9 /* TemperatureView.swift */,
@@ -437,6 +449,9 @@
 				2C8B2344242663D6007A20DF /* MyExtensions.swift in Sources */,
 				2C5F838A2F5DA0B5009898E9 /* TranslationView.swift in Sources */,
 				2C5F836E2F5D8C02009898E9 /* AboutView.swift in Sources */,
+				000B81B37037A978D85AEDDC /* InfoMeshBackground.swift in Sources */,
+				6E7049F420277CC8B2AA2C40 /* AppearanceCard.swift in Sources */,
+				D1427DA5E8CFD7D45241AB54 /* SettingsView.swift in Sources */,
 				2C5F838E2F5DA39F009898E9 /* BenchmarkView.swift in Sources */,
 				DA89F60DBDBB571877892DDA /* FuelCostView.swift in Sources */,
 				2CBF5EE52F5E15A8009575C2 /* BMIView.swift in Sources */,
@@ -453,6 +468,7 @@
 				CAC944ADEE0C306E205BAF8A /* PowerConsumptionTests.swift in Sources */,
 				B8EDEEE3E873E335B8BD604F /* DecimalInputTests.swift in Sources */,
 				3951F4A6BF3D8FD3ACF3712C /* ToolNavigationTests.swift in Sources */,
+				687348FD8E6B8B0A97E1F41A /* AppearanceModeTests.swift in Sources */,
 				88C69CA6190C8163DF6B8B61 /* ReadableContentWidthTests.swift in Sources */,
 			);
 		};
