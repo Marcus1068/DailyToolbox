@@ -135,11 +135,9 @@ struct PowerConsumptionView: View {
 
     // MARK: Helpers
 
-    private func s(_ t: String) -> String { t.replacing(",", with: ".") }
-
-    private var cost: Double? { Double(s(costText))  }
-    private var hours: Double? { Double(s(hoursText)) }
-    private var watt: Double? { Double(s(wattText))  }
+    private var cost: Double? { DecimalInput.parse(costText) }
+    private var hours: Double? { DecimalInput.parse(hoursText) }
+    private var watt: Double? { DecimalInput.parse(wattText) }
 
     // MARK: Results
 
@@ -165,7 +163,7 @@ struct PowerConsumptionView: View {
 
     private func addUserPreset() {
         guard !newName.isEmpty,
-              let w = Double(newWattsText.replacing(",", with: "."))
+              let w = DecimalInput.parse(newWattsText)
         else { return }
         var p = userPresets
         p.append(UserPreset(
@@ -174,6 +172,21 @@ struct PowerConsumptionView: View {
         ))
         saveUserPresets(p)
         newEmoji = "⚡"; newName = ""; newWattsText = ""
+    }
+
+    /// Localized plain-text summary for the share sheet.
+    private func shareSummary(_ r: PowerResults) -> String {
+        func line(_ period: String.LocalizationValue, _ cost: Double, _ kwh: Double) -> String {
+            let costText = cost.formatted(.number.precision(.fractionLength(2)))
+            let kwhText = kwh.formatted(.number.precision(.fractionLength(1)))
+            return "\(String(localized: period)): \(costText) € (\(kwhText) kWh)"
+        }
+        return [
+            String(localized: "Cost Overview"),
+            line("Per Day", r.daily, r.dailyKwh),
+            line("Per Month", r.monthly, r.monthlyKwh),
+            line("Per Year", r.yearly, r.yearlyKwh)
+        ].joined(separator: "\n")
     }
 
     private func deleteUserPreset(_ preset: UserPreset) {
@@ -215,7 +228,7 @@ struct PowerConsumptionView: View {
         .onAppear {
             if let saved = NSUbiquitousKeyValueStore.default.string(forKey: Global.keyCostWatt),
                !saved.isEmpty {
-                costText = saved
+                costText = DecimalInput.displayString(saved)
             }
         }
         .onDisappear {
@@ -290,12 +303,12 @@ struct PowerConsumptionView: View {
                 icon: "eurosign.circle.fill",
                 label: "Cost per kWh",
                 hint: "e.g. 0.30 for 30 ct/kWh",
-                placeholder: "0.30",
+                placeholder: DecimalInput.displayString("0.30"),
                 text: $costText,
                 accent: Color(red: 1.00, green: 0.88, blue: 0.20),
                 unit: "€/kWh",
                 onChange: {
-                    NSUbiquitousKeyValueStore.default.set(s(costText), forKey: Global.keyCostWatt)
+                    NSUbiquitousKeyValueStore.default.set(DecimalInput.storageString(costText), forKey: Global.keyCostWatt)
                 }
             )
 
@@ -364,7 +377,7 @@ struct PowerConsumptionView: View {
                         .foregroundStyle(Color.primary)
                         .tint(accent)
                         .onChange(of: text.wrappedValue) { _, new in
-                            let clean = new.replacing(",", with: ".")
+                            let clean = DecimalInput.displayString(new)
                             if clean != new { text.wrappedValue = clean }
                             onChange?()
                         }
@@ -380,8 +393,8 @@ struct PowerConsumptionView: View {
                 VStack(spacing: 6) {
                     Button {
                         let v = min(range.upperBound,
-                                    (Double(s(text.wrappedValue)) ?? 0) + delta)
-                        text.wrappedValue = v.formatted(.number.precision(.fractionLength(0)))
+                                    (DecimalInput.parse(text.wrappedValue) ?? 0) + delta)
+                        text.wrappedValue = DecimalInput.displayString(v)
                     } label: {
                         Image(systemName: "chevron.up")
                             .font(.caption.weight(.bold))
@@ -392,8 +405,8 @@ struct PowerConsumptionView: View {
 
                     Button {
                         let v = max(range.lowerBound,
-                                    (Double(s(text.wrappedValue)) ?? 0) - delta)
-                        text.wrappedValue = v.formatted(.number.precision(.fractionLength(0)))
+                                    (DecimalInput.parse(text.wrappedValue) ?? 0) - delta)
+                        text.wrappedValue = DecimalInput.displayString(v)
                     } label: {
                         Image(systemName: "chevron.down")
                             .font(.caption.weight(.bold))
@@ -437,8 +450,7 @@ struct PowerConsumptionView: View {
                     ForEach(DevicePreset.all) { preset in
                         Button {
                             withAnimation(.spring(response: 0.25)) {
-                                wattText = preset.watts
-                                    .formatted(.number.precision(.fractionLength(0)))
+                                wattText = DecimalInput.displayString(preset.watts)
                             }
                         } label: {
                             presetLabel(emoji: preset.emoji,
@@ -453,8 +465,7 @@ struct PowerConsumptionView: View {
                         ZStack(alignment: .topTrailing) {
                             Button {
                                 withAnimation(.spring(response: 0.25)) {
-                                    wattText = preset.watts
-                                        .formatted(.number.precision(.fractionLength(0)))
+                                    wattText = DecimalInput.displayString(preset.watts)
                                 }
                             } label: {
                                 presetLabel(emoji: preset.emoji,
@@ -548,7 +559,7 @@ struct PowerConsumptionView: View {
                     }
                     .disabled(
                         newName.isEmpty ||
-                        Double(newWattsText.replacing(",", with: ".")) == nil
+                        DecimalInput.parse(newWattsText) == nil
                     )
                 }
                 ToolbarItem(placement: .cancellationAction) {
@@ -612,8 +623,7 @@ struct PowerConsumptionView: View {
                 .padding(.top, 10)
 
             // Share summary
-            let summary = "Power costs:\nPer Day: \(r.daily.formatted(.number.precision(.fractionLength(2)))) €\nPer Month: \(r.monthly.formatted(.number.precision(.fractionLength(2)))) €\nPer Year: \(r.yearly.formatted(.number.precision(.fractionLength(2)))) €"
-            ShareLink(item: summary) {
+            ShareLink(item: shareSummary(r)) {
                 HStack(spacing: 6) {
                     Image(systemName: "square.and.arrow.up")
                         .font(.system(size: 13, weight: .semibold))
