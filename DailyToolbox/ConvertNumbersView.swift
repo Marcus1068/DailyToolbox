@@ -404,6 +404,8 @@ struct ConvertNumbersView: View {
                         .foregroundStyle(Color.primary.opacity(0.50))
                         .frame(width: 32, height: 32)
                 }
+                .accessibilityLabel("Copy")
+                .macTooltip("Copy")
                 .buttonStyle(.glass)
             }
         }

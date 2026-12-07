@@ -292,6 +292,7 @@ struct WindChillView: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
+                .macTooltip("Copy")
                 .buttonStyle(.glass)
                 .accessibilityLabel("Copy")
                 ShareLink(item: windChillCopyText) {
@@ -444,6 +445,8 @@ struct WindChillView: View {
                         .font(.system(size: 28))
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
+                .accessibilityLabel("Decrease")
+                .macTooltip("Decrease")
                 .buttonStyle(.plain)
                 .disabled(value <= minVal)
 
@@ -454,6 +457,8 @@ struct WindChillView: View {
                         .font(.system(size: 28))
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
+                .accessibilityLabel("Increase")
+                .macTooltip("Increase")
                 .buttonStyle(.plain)
                 .disabled(value >= maxVal)
             }

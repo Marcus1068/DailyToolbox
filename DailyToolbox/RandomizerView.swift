@@ -268,6 +268,8 @@ struct RandomizerView: View {
                             .foregroundStyle(diceCount > 1 ? accent : Color.primary.opacity(0.25))
                             .frame(width: 36, height: 36)
                     }
+                    .accessibilityLabel("Decrease")
+                    .macTooltip("Decrease")
                     .buttonStyle(.plain)
                     Text("\(diceCount)")
                         .font(.headline.weight(.bold))
@@ -280,6 +282,8 @@ struct RandomizerView: View {
                             .foregroundStyle(diceCount < 5 ? accent : Color.primary.opacity(0.25))
                             .frame(width: 36, height: 36)
                     }
+                    .accessibilityLabel("Increase")
+                    .macTooltip("Increase")
                     .buttonStyle(.plain)
                 }
                 .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
@@ -304,7 +308,8 @@ struct RandomizerView: View {
                         HStack(spacing: 8) {
                             Button { UIPasteboard.general.string = "\(result)" } label: {
                                 Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
-                            }.buttonStyle(.glass).accessibilityLabel("Copy")
+                            }
+                            .macTooltip("Copy").buttonStyle(.glass).accessibilityLabel("Copy")
                             ShareLink(item: "\(result)") {
                                 Image(systemName: "square.and.arrow.up").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }.buttonStyle(.glass)
@@ -360,7 +365,8 @@ struct RandomizerView: View {
                         HStack(spacing: 8) {
                             Button { UIPasteboard.general.string = "\(n)" } label: {
                                 Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
-                            }.buttonStyle(.glass).accessibilityLabel("Copy")
+                            }
+                            .macTooltip("Copy").buttonStyle(.glass).accessibilityLabel("Copy")
                             ShareLink(item: "\(n)") {
                                 Image(systemName: "square.and.arrow.up").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }.buttonStyle(.glass)
@@ -456,7 +462,8 @@ struct RandomizerView: View {
                         HStack(spacing: 8) {
                             Button { UIPasteboard.general.string = pick } label: {
                                 Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
-                            }.buttonStyle(.glass).accessibilityLabel("Copy")
+                            }
+                            .macTooltip("Copy").buttonStyle(.glass).accessibilityLabel("Copy")
                             ShareLink(item: pick) {
                                 Image(systemName: "square.and.arrow.up").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }.buttonStyle(.glass)

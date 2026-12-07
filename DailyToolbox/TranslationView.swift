@@ -234,6 +234,8 @@ struct TranslationView: View {
                                 .foregroundStyle(Color.primary.opacity(0.38))
                                 .font(.system(size: 15))
                         }
+                        .accessibilityLabel("Clear")
+                        .macTooltip("Clear")
                         .buttonStyle(.plain)
                     }
                 }
@@ -250,6 +252,8 @@ struct TranslationView: View {
                                 : Color.primary.opacity(0.70)
                         )
                 }
+                .accessibilityLabel("History")
+                .macTooltip("History")
                 .buttonStyle(.plain)
                 .disabled(searchHistory.isEmpty)
 
@@ -328,6 +332,8 @@ struct TranslationView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
             }
+            .accessibilityLabel("Back")
+            .macTooltip("Back")
             .buttonStyle(.plain)
             .disabled(!viewModel.canGoBack)
 
@@ -350,6 +356,8 @@ struct TranslationView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 12)
             }
+            .accessibilityLabel("Reload")
+            .macTooltip("Reload")
             .buttonStyle(.plain)
 
             // Leo home
@@ -363,6 +371,8 @@ struct TranslationView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
             }
+            .accessibilityLabel("Start page")
+            .macTooltip("Start page")
             .buttonStyle(.plain)
 
             // Forward
@@ -376,6 +386,8 @@ struct TranslationView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
             }
+            .accessibilityLabel("Forward")
+            .macTooltip("Forward")
             .buttonStyle(.plain)
             .disabled(!viewModel.canGoForward)
         }

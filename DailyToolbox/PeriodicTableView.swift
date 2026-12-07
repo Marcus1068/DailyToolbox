@@ -742,6 +742,8 @@ struct PeriodicTableView: View {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(Color.primary.opacity(0.35))
                     }
+                    .accessibilityLabel("Clear")
+                    .macTooltip("Clear")
                     .buttonStyle(.plain)
                 }
             }
@@ -773,6 +775,8 @@ struct PeriodicTableView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.primary.opacity(0.55))
                     }
+                    .accessibilityLabel("Copy")
+                    .macTooltip("Copy")
                     .buttonStyle(.glass)
                 }
             }

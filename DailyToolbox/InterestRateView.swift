@@ -421,6 +421,8 @@ struct InterestRateView: View {
                         .foregroundStyle(Color.primary.opacity(0.30))
                         .font(.system(size: 18))
                 }
+                .accessibilityLabel("Clear")
+                .macTooltip("Clear")
                 .buttonStyle(.plain)
             }
         }
@@ -488,6 +490,7 @@ struct InterestRateView: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
+                .macTooltip("Copy")
                 .buttonStyle(.glass)
                 .accessibilityLabel("Copy")
                 ShareLink(item: resultCopyText) {

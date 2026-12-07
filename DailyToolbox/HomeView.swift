@@ -270,15 +270,18 @@ struct HomeView: View {
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(Color.primary.opacity(0.85))
                 }
+                .macTooltip("Settings")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     actions.showAbout()
                 } label: {
-                    Image(systemName: "info.circle.fill")
+                    Label("About", systemImage: "info.circle.fill")
+                        .labelStyle(.iconOnly)
                         .font(.system(size: 20, weight: .semibold))
                         .foregroundStyle(Color.primary.opacity(0.85))
                 }
+                .macTooltip("About")
             }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
@@ -408,6 +411,8 @@ private struct ToolCard: View {
     let onSelect: (ToolItem) -> Void
     let toggleFavorite: () -> Void
     @Environment(\.colorScheme) private var colorScheme
+    /// Pointer over the card (Mac, iPad with a pointer).
+    @State private var isHovered = false
 
     private var displayColor: Color {
         colorScheme == .dark ? item.color : item.color.deepened()
@@ -418,6 +423,10 @@ private struct ToolCard: View {
             cardContent
         }
         .buttonStyle(PressableCardStyle())
+        .scaleEffect(isHovered ? 1.03 : 1)
+        .brightness(isHovered ? 0.04 : 0)
+        .animation(.easeOut(duration: 0.15), value: isHovered)
+        .onHover { isHovered = $0 }
         .contextMenu {
             Button {
                 toggleFavorite()

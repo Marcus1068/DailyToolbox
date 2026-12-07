@@ -454,6 +454,8 @@ struct BenchmarkView: View {
             } label: {
                 Image(systemName: "minus").frame(width: 30, height: 30).contentShape(Rectangle())
             }
+            .accessibilityLabel("Decrease")
+            .macTooltip("Decrease")
             .buttonStyle(.glass)
             .disabled(runner.repeatCount <= 1)
 
@@ -468,6 +470,8 @@ struct BenchmarkView: View {
             } label: {
                 Image(systemName: "plus").frame(width: 30, height: 30).contentShape(Rectangle())
             }
+            .accessibilityLabel("Increase")
+            .macTooltip("Increase")
             .buttonStyle(.glass)
             .disabled(runner.repeatCount >= 10)
         }

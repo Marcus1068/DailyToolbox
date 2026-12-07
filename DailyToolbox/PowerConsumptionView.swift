@@ -110,6 +110,7 @@ private struct CostResultRow: View {
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(Color.primary.opacity(0.45))
                 }
+                .macTooltip("Copy")
                 .buttonStyle(.glass)
                 .accessibilityLabel("Copy")
             }
@@ -401,6 +402,8 @@ struct PowerConsumptionView: View {
                             .foregroundStyle(Color.primary)
                             .frame(width: 26, height: 26)
                     }
+                    .accessibilityLabel("Increase")
+                    .macTooltip("Increase")
                     .buttonStyle(.glass)
 
                     Button {
@@ -413,6 +416,8 @@ struct PowerConsumptionView: View {
                             .foregroundStyle(Color.primary)
                             .frame(width: 26, height: 26)
                     }
+                    .accessibilityLabel("Decrease")
+                    .macTooltip("Decrease")
                     .buttonStyle(.glass)
                 }
             } else if !text.wrappedValue.isEmpty {
@@ -423,6 +428,8 @@ struct PowerConsumptionView: View {
                         .foregroundStyle(Color.primary.opacity(0.28))
                         .font(.system(size: 18))
                 }
+                .accessibilityLabel("Clear")
+                .macTooltip("Clear")
                 .buttonStyle(.plain)
             }
         }
@@ -481,6 +488,8 @@ struct PowerConsumptionView: View {
                                     .foregroundStyle(Color.primary.opacity(0.55))
                                     .contentShape(Rectangle())
                             }
+                            .accessibilityLabel("Delete preset")
+                            .macTooltip("Delete preset")
                             .buttonStyle(.plain)
                             .offset(x: 4, y: -4)
                         }

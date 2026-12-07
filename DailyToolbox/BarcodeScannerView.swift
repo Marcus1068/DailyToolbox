@@ -510,6 +510,7 @@ struct BarcodeScannerView: View {
                         .font(.system(size: 22))
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
+                .macTooltip("Clear result")
                 .accessibilityLabel("Clear result")
             }
 

@@ -547,6 +547,7 @@ struct TemperatureView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
+                    .macTooltip("Copy")
                     .buttonStyle(.glass)
                     .accessibilityLabel("Copy")
                     ShareLink(item: temperatureCopyText) {

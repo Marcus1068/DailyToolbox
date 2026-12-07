@@ -455,6 +455,7 @@ struct GermanHolidaysView: View {
                     Button { showExportConfirm = true } label: {
                         Image(systemName: "calendar.badge.plus")
                     }
+                    .macTooltip("Export to Calendar")
                     .accessibilityLabel("Export to Calendar")
                 }
             }
@@ -644,6 +645,7 @@ struct GermanHolidaysView: View {
                                 .frame(width: 32, height: 34)
                                 .contentShape(Rectangle())
                         }
+                        .macTooltip("Decrease leave days")
                         .buttonStyle(.plain)
                         .accessibilityLabel("Decrease leave days")
 
@@ -664,6 +666,7 @@ struct GermanHolidaysView: View {
                                 .frame(width: 32, height: 34)
                                 .contentShape(Rectangle())
                         }
+                        .macTooltip("Increase leave days")
                         .buttonStyle(.plain)
                         .accessibilityLabel("Increase leave days")
                     }

@@ -172,6 +172,8 @@ struct TipSplitterView: View {
                     .foregroundStyle(Color.primary.opacity(0.75))
                     .frame(width: 34, height: 34)
             }
+            .accessibilityLabel("Reset")
+            .macTooltip("Reset")
             .buttonStyle(.glass)
         }
         .padding(18)
@@ -345,6 +347,7 @@ struct TipSplitterView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
+                    .macTooltip("Copy")
                     .buttonStyle(.glass)
                     .accessibilityLabel("Copy")
                     ShareLink(item: resultCopyText) {

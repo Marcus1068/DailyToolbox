@@ -374,6 +374,8 @@ struct AreaVolumeView: View {
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(Color.primary.opacity(0.65))
             }
+            .accessibilityLabel("Copy")
+            .macTooltip("Copy")
             .buttonStyle(.glass)
         }
     }

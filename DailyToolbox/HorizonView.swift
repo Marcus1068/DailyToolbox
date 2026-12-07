@@ -468,6 +468,8 @@ struct HorizonView: View {
                             .foregroundStyle(Color.primary)
                             .frame(width: 30, height: 30)
                     }
+                    .accessibilityLabel("Decrease")
+                    .macTooltip("Decrease")
                     .buttonStyle(.glass)
 
                     Button { adjustEyeLevel(by: +0.10) } label: {
@@ -476,6 +478,8 @@ struct HorizonView: View {
                             .foregroundStyle(Color.primary)
                             .frame(width: 30, height: 30)
                     }
+                    .accessibilityLabel("Increase")
+                    .macTooltip("Increase")
                     .buttonStyle(.glass)
                 }
             }
@@ -541,6 +545,7 @@ struct HorizonView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
+                    .macTooltip("Copy")
                     .buttonStyle(.glass)
                     .accessibilityLabel("Copy")
                     ShareLink(item: shareString) {

@@ -36,16 +36,21 @@ struct AboutView: View {
         "Version \(Bundle.main.appVersionWithBuild)"
     }
 
+    /// Name and version of the system the app runs on, e.g. "iOS 27.2" or "macOS 27.2".
     private var deviceInfo: String {
+        #if targetEnvironment(macCatalyst)
+        let name = "macOS"
+        #else
+        let name = "iOS"
+        #endif
         let v = ProcessInfo.processInfo.operatingSystemVersion
-        return "iOS \(v.majorVersion).\(v.minorVersion).\(v.patchVersion)"
+        return "\(name) \(v.majorVersion).\(v.minorVersion).\(v.patchVersion)"
     }
 
     private var mailURL: URL? {
         let appName = Bundle.main.appName.isEmpty ? "DailyToolbox" : Bundle.main.appName
         let version = Bundle.main.appVersion
-        let osVer   = ProcessInfo.processInfo.operatingSystemVersion
-        let os      = "iOS \(osVer.majorVersion).\(osVer.minorVersion).\(osVer.patchVersion)"
+        let os      = deviceInfo
 
         let subject = "\(appName) \(version) Feedback"
         let body    = """

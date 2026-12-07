@@ -589,6 +589,8 @@ struct CurrencyConverterView: View {
                 .rotationEffect(.degrees(swapRotation))
                 .frame(width: 48, height: 48)
         }
+        .accessibilityLabel("Swap currencies")
+        .macTooltip("Swap currencies")
         .buttonStyle(.glass)
     }
 
@@ -614,6 +616,7 @@ struct CurrencyConverterView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
+                    .macTooltip("Copy")
                     .buttonStyle(.glass)
                     .accessibilityLabel("Copy")
 

@@ -321,6 +321,7 @@ struct StatisticsView: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
+                .macTooltip("Copy All")
                 .buttonStyle(.glass)
                 .accessibilityLabel("Copy All")
                 ShareLink(item: allStatsSummary) {
@@ -365,6 +366,7 @@ struct StatisticsView: View {
                             .font(.system(size: 11, weight: .semibold))
                             .foregroundStyle(Color.primary.opacity(0.45))
                     }
+                    .macTooltip("Copy")
                     .buttonStyle(.glass)
                     .accessibilityLabel("Copy")
                 }

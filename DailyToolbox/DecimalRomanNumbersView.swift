@@ -215,7 +215,8 @@ struct DecimalRomanNumbersView: View {
                     HStack(spacing: 6) {
                         Button { UIPasteboard.general.string = decimalText } label: {
                             Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
-                        }.buttonStyle(.glass).accessibilityLabel("Copy decimal")
+                        }
+                        .macTooltip("Copy decimal").buttonStyle(.glass).accessibilityLabel("Copy decimal")
                     }
                 }
             }
@@ -266,7 +267,8 @@ struct DecimalRomanNumbersView: View {
                     HStack(spacing: 6) {
                         Button { UIPasteboard.general.string = romanText } label: {
                             Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
-                        }.buttonStyle(.glass).accessibilityLabel("Copy roman")
+                        }
+                        .macTooltip("Copy roman").buttonStyle(.glass).accessibilityLabel("Copy roman")
                     }
                 }
             }

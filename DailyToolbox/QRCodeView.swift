@@ -254,6 +254,8 @@ struct QRCodeView: View {
                     .foregroundStyle(Color.primary.opacity(0.75))
                     .frame(width: 34, height: 34)
             }
+            .accessibilityLabel("Reset")
+            .macTooltip("Reset")
             .buttonStyle(.glass)
         }
         .padding(18)

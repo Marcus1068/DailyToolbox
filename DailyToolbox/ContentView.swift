@@ -56,6 +56,10 @@ struct ContentView: View {
                     if let item = navigation.selectedItem {
                         toolDetailView(for: item)
                             .readableContentWidth()
+                            #if targetEnvironment(macCatalyst)
+                            // Results can be selected and copied, as in other Mac apps.
+                            .textSelection(.enabled)
+                            #endif
                     } else {
                         ToolPlaceholder()
                     }
