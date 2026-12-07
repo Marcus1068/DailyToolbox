@@ -183,12 +183,11 @@ struct CurrencyConverterView: View {
 
     private var currencies: [String] { cvt?.getCurrencyStrings() ?? [] }
 
-    private var sanitized: String {
-        amountText.replacing(",", with: ".")
-    }
+    /// Amount typed by the user; accepts "," or "." as decimal separator.
+    private var amount: Double? { DecimalInput.parse(amountText) }
 
     private var result: Double? {
-        guard let cvt, let amount = Double(sanitized), amount.isFinite else { return nil }
+        guard let cvt, let amount, amount.isFinite else { return nil }
         return cvt.convertFromTo(baseCurrency: fromCurrency, destCurrency: toCurrency) * amount
     }
 
@@ -215,7 +214,7 @@ struct CurrencyConverterView: View {
 
     private func recordHistory() {
         guard let res = result,
-              let amount = Double(sanitized), amount > 0 else { return }
+              let amount, amount > 0 else { return }
         let entry = ConversionEntry(
             id: UUID(), date: Date(),
             fromCode: fromCurrency, toCode: toCurrency,
@@ -502,14 +501,20 @@ struct CurrencyConverterView: View {
             .foregroundStyle(Color.primary.opacity(0.70))
 
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                TextField("0.00", text: $amountText)
+                TextField(DecimalInput.displayString("0.00"), text: $amountText)
                     .keyboardType(.decimalPad)
                     .focused($amountFocused)
                     .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(Color.primary)
                     .tint(purpleAccent)
                     .onChange(of: amountText) { _, val in
-                        amountText = val.replacing(",", with: ".")
+                        // Show the locale's decimal separator, e.g. "1,50" in German.
+                        let display = DecimalInput.displayString(val)
+                        if display != val { amountText = display }
+                    }
+                    .onAppear {
+                        // Amounts saved by older versions use ".".
+                        amountText = DecimalInput.displayString(amountText)
                     }
 
                 Text(fromCurrency)
