@@ -440,7 +440,7 @@ struct MoonPhaseView: View {
                 Spacer()
                 Button { UIPasteboard.general.string = moonCopyText } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy")
@@ -448,7 +448,7 @@ struct MoonPhaseView: View {
                 .accessibilityLabel("Copy")
                 ShareLink(item: moonCopyText) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)
@@ -462,7 +462,7 @@ struct MoonPhaseView: View {
     private func phaseStatCell(value: String, label: LocalizedStringKey, icon: String, color: Color) -> some View {
         VStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(color)
             Text(value)
                 .font(.system(.callout, design: .rounded).weight(.bold).monospacedDigit())
@@ -481,7 +481,7 @@ struct MoonPhaseView: View {
     private var statsGrid: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("LUNAR CYCLE")
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.bold())
                 .tracking(1.4)
                 .foregroundStyle(Color.primary.opacity(0.50))
 
@@ -502,7 +502,7 @@ struct MoonPhaseView: View {
         let isCurrent = phase == info.phase
         return VStack(spacing: 6) {
             Image(systemName: phase.icon)
-                .font(.system(size: 22))
+                .font(.title2)
                 .foregroundStyle(isCurrent ? moonAccent : Color.primary.opacity(0.40))
             Text(LocalizedStringKey(phase.rawValue))
                 .font(.system(size: 9, weight: .semibold))
@@ -528,7 +528,7 @@ struct MoonPhaseView: View {
     private var upcomingCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("UPCOMING")
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.bold())
                 .tracking(1.4)
                 .foregroundStyle(Color.primary.opacity(0.50))
 
@@ -555,7 +555,7 @@ struct MoonPhaseView: View {
     private var datePicker: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("BROWSE DATE")
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.bold())
                 .tracking(1.4)
                 .foregroundStyle(Color.primary.opacity(0.50))
 

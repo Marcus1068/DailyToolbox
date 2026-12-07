@@ -50,8 +50,13 @@ struct ContentView: View {
             if useSplitView {
                 // ── Wide: iPad, Mac, unfolded iPhone Duo ─────────────────
                 NavigationSplitView(columnVisibility: $columnVisibility) {
+                    #if targetEnvironment(macCatalyst)
+                    ToolSidebar(navigation: navigation)
+                        .navigationSplitViewColumnWidth(min: 200, ideal: 240, max: 320)
+                    #else
                     HomeView { item in navigation.select(item) }
                         .navigationSplitViewColumnWidth(min: 340, ideal: 370, max: 420)
+                    #endif
                 } detail: {
                     if let item = navigation.selectedItem {
                         toolDetailView(for: item)
@@ -75,6 +80,7 @@ struct ContentView: View {
                 }
             }
         }
+        .modifier(WindowSheets(actions: actions))
         .environment(actions)
         // Lets the menu bar commands act on this window.
         .focusedSceneValue(\.toolNavigation, navigation)
@@ -82,7 +88,7 @@ struct ContentView: View {
         #if targetEnvironment(macCatalyst)
         // Room for the sidebar and a tool next to it.
         .background(WindowSceneReader { scene in
-            scene.sizeRestrictions?.minimumSize = CGSize(width: 820, height: 560)
+            scene.sizeRestrictions?.minimumSize = CGSize(width: 760, height: 560)
         })
         #endif
         .focusedSceneValue(\.windowActions, actions)

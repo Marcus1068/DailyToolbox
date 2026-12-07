@@ -104,6 +104,11 @@ private struct YearRingView: View {
 
 struct CalendarCalculationView: View {
 
+    /// Size of the days-countdown result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var countdownFontSize: CGFloat = 48
+    /// Size of the age result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var ageFontSize: CGFloat = 52
+
     @State private var selectedDate: Date   = Date()
     @State private var showEventAlert: Bool   = false
     @State private var eventTitle: String = ""
@@ -315,7 +320,7 @@ struct CalendarCalculationView: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(abs(daysUntil).formatted())
-                    .font(.system(size: 48, weight: .black, design: .rounded).monospacedDigit())
+                    .font(.system(size: countdownFontSize, weight: .black, design: .rounded).monospacedDigit())
                     .foregroundStyle(countdownColor)
                     .contentTransition(.numericText())
                     .animation(.spring(response: 0.35), value: daysUntil)
@@ -390,7 +395,7 @@ struct CalendarCalculationView: View {
                     .foregroundStyle(Color.primary.opacity(0.42))
                 Spacer(minLength: 6)
                 Text(days.formatted())
-                    .font(.system(size: 30, weight: .black, design: .rounded).monospacedDigit())
+                    .font(.system(.title, design: .rounded, weight: .black).monospacedDigit())
                     .foregroundStyle(accent)
                     .contentTransition(.numericText())
                 Text("days")
@@ -434,7 +439,7 @@ struct CalendarCalculationView: View {
             HStack(alignment: .top, spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(ageYears.formatted())
-                        .font(.system(size: 52, weight: .black, design: .rounded).monospacedDigit())
+                        .font(.system(size: ageFontSize, weight: .black, design: .rounded).monospacedDigit())
                         .foregroundStyle(purpleAccent)
                         .contentTransition(.numericText())
                         .animation(.spring(response: 0.35), value: ageYears)

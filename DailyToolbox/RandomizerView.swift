@@ -71,6 +71,8 @@ struct RandomizerView: View {
     @State private var maxText = "100"
     @State private var numberResult: Int?
     @FocusState private var numFocused: Int?
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var numberResultFontSize: CGFloat = 54
 
     // List
     @State private var listText = ""
@@ -150,9 +152,12 @@ struct RandomizerView: View {
                 Button { withAnimation(.spring(response: 0.3)) { tab = t } } label: {
                     HStack(spacing: 6) {
                         Image(systemName: t.icon)
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                         Text(t.localizedKey)
                             .font(.caption.weight(.semibold))
+                            // Shrinks instead of breaking a word at large text sizes.
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                     }
                     .foregroundStyle(sel ? .black : Color.primary.opacity(0.65))
                     .padding(.horizontal, 14).padding(.vertical, 10)
@@ -290,15 +295,13 @@ struct RandomizerView: View {
             }
 
             // Result
+            // The background grows with the content, so a larger text size
+            // doesn't push the result out of it.
             ZStack {
-                RoundedRectangle(cornerRadius: 18)
-                    .fill(Color.primary.opacity(0.05))
-                    .frame(height: 110)
-
                 if let result = diceResult {
                     VStack(spacing: 4) {
                         Text("\(result)")
-                            .font(.system(size: 56, weight: .black, design: .rounded))
+                            .font(.system(size: numberResultFontSize, weight: .black, design: .rounded))
                             .foregroundStyle(accent)
                             .scaleEffect(diceScale)
                         if diceCount > 1 {
@@ -307,11 +310,11 @@ struct RandomizerView: View {
                         }
                         HStack(spacing: 8) {
                             Button { UIPasteboard.general.string = "\(result)" } label: {
-                                Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                                Image(systemName: "doc.on.doc").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }
                             .macTooltip("Copy").buttonStyle(.glass).accessibilityLabel("Copy")
                             ShareLink(item: "\(result)") {
-                                Image(systemName: "square.and.arrow.up").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                                Image(systemName: "square.and.arrow.up").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }.buttonStyle(.glass)
                         }
                     }
@@ -322,6 +325,9 @@ struct RandomizerView: View {
                     }
                 }
             }
+            .frame(maxWidth: .infinity, minHeight: 110)
+            .padding(.vertical, 8)
+            .background(Color.primary.opacity(0.05), in: .rect(cornerRadius: 18))
 
             Button { rollDice() } label: {
                 Label("Roll \(diceCount) × \(dieType.label)", systemImage: "dice.fill")
@@ -359,22 +365,22 @@ struct RandomizerView: View {
                 if let n = numberResult {
                     VStack(spacing: 6) {
                         Text("\(n)")
-                            .font(.system(size: 54, weight: .black, design: .rounded))
+                            .font(.system(size: numberResultFontSize, weight: .black, design: .rounded))
                             .foregroundStyle(accent)
                             .transition(.scale.combined(with: .opacity))
                         HStack(spacing: 8) {
                             Button { UIPasteboard.general.string = "\(n)" } label: {
-                                Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                                Image(systemName: "doc.on.doc").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }
                             .macTooltip("Copy").buttonStyle(.glass).accessibilityLabel("Copy")
                             ShareLink(item: "\(n)") {
-                                Image(systemName: "square.and.arrow.up").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                                Image(systemName: "square.and.arrow.up").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }.buttonStyle(.glass)
                         }
                     }
                 } else {
                     Text("?")
-                        .font(.system(size: 54, weight: .black, design: .rounded))
+                        .font(.system(size: numberResultFontSize, weight: .black, design: .rounded))
                         .foregroundStyle(Color.primary.opacity(0.15))
                 }
             }
@@ -461,11 +467,11 @@ struct RandomizerView: View {
                             .padding(.horizontal, 12)
                         HStack(spacing: 8) {
                             Button { UIPasteboard.general.string = pick } label: {
-                                Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                                Image(systemName: "doc.on.doc").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }
                             .macTooltip("Copy").buttonStyle(.glass).accessibilityLabel("Copy")
                             ShareLink(item: pick) {
-                                Image(systemName: "square.and.arrow.up").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                                Image(systemName: "square.and.arrow.up").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                             }.buttonStyle(.glass)
                         }
                     }

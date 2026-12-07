@@ -543,7 +543,7 @@ struct GermanHolidaysView: View {
                         HStack(spacing: 6) {
                             Text(country.flag).font(.title3)
                             Text(LocalizedStringKey(country.name))
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(savedCountry == country.code ? .black : Color.primary.opacity(0.75))
                         }
                         .padding(.horizontal, 14).padding(.vertical, 8)
@@ -570,11 +570,11 @@ struct GermanHolidaysView: View {
             Button { showStatePicker = true } label: {
                 HStack {
                     Image(systemName: "mappin.circle.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(accent)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(savedCountry == "DE" ? LocalizedStringKey("Federal State") : LocalizedStringKey("Region"))
-                            .font(.system(size: 10, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.50))
                         Text(selectedRegion.name)
                             .font(.subheadline.weight(.semibold))
@@ -582,7 +582,7 @@ struct GermanHolidaysView: View {
                     }
                     Spacer()
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
                 .padding(14)
@@ -615,12 +615,12 @@ struct GermanHolidaysView: View {
             if savedCountry == "DE" {
                 HStack(spacing: 12) {
                     Image(systemName: "suitcase.rolling.fill")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(bridgeGreen)
 
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Annual Leave Days")
-                            .font(.system(size: 10, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.50))
                         Text("\(leaveDaysUsed) used · \(max(0, leaveDaysRemaining)) remaining")
                             .font(.caption2.weight(.semibold))
@@ -691,10 +691,10 @@ struct GermanHolidaysView: View {
                 let sel = tab == t
                 Button { withAnimation(.spring(response: 0.3)) { savedTabRaw = t.rawValue } } label: {
                     HStack(spacing: 6) {
-                        Image(systemName: t.icon).font(.system(size: 11, weight: .semibold))
+                        Image(systemName: t.icon).font(.caption2.weight(.semibold))
                         if t == .bridgeDays, case .loaded = vm.loadState, !bridgeSuggestions.isEmpty {
                             Text("\(bridgeSuggestions.count)")
-                                .font(.system(size: 10, weight: .bold))
+                                .font(.caption2.bold())
                                 .foregroundStyle(sel ? accent : Color.primary.opacity(0.55))
                         }
                     }
@@ -822,7 +822,7 @@ struct GermanHolidaysView: View {
                 }
                 HStack(spacing: 4) {
                     Image(systemName: "calendar")
-                        .font(.system(size: 10))
+                        .font(.caption2)
                         .foregroundStyle(Color.primary.opacity(0.40))
                     Text("\(startStr) – \(endStr)")
                         .font(.caption)
@@ -849,7 +849,7 @@ struct GermanHolidaysView: View {
             // Explanation header
             HStack(spacing: 12) {
                 Image(systemName: "airplane.departure")
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.title3.weight(.semibold))
                     .foregroundStyle(bridgeGreen)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Bridge Day Calculator")
@@ -873,7 +873,7 @@ struct GermanHolidaysView: View {
                 GlassEffectContainer {
                     VStack(spacing: 12) {
                         Image(systemName: "calendar.badge.checkmark")
-                            .font(.system(size: 36))
+                            .font(.largeTitle)
                             .foregroundStyle(bridgeGreen.opacity(0.50))
                         Text("No bridge day opportunities found")
                             .font(.subheadline)
@@ -921,7 +921,7 @@ struct GermanHolidaysView: View {
     private func summaryPill(value: Int, label: LocalizedStringKey, color: Color) -> some View {
         VStack(spacing: 2) {
             Text("\(value)")
-                .font(.system(size: 22, weight: .black, design: .rounded).monospacedDigit())
+                .font(.system(.title2, design: .rounded, weight: .black).monospacedDigit())
                 .foregroundStyle(color)
                 .contentTransition(.numericText())
                 .animation(.spring(response: 0.3), value: value)
@@ -975,14 +975,14 @@ struct GermanHolidaysView: View {
                                 .foregroundStyle(booked ? bridgeGreen : Color.primary.opacity(0.55))
                         } icon: {
                             Image(systemName: "suitcase.rolling.fill")
-                                .font(.system(size: 9))
+                                .font(.caption2)
                                 .foregroundStyle(booked ? bridgeGreen : Color.primary.opacity(0.40))
                         }
                     }
 
                     HStack(spacing: 4) {
                         Image(systemName: "calendar")
-                            .font(.system(size: 9))
+                            .font(.caption2)
                             .foregroundStyle(Color.primary.opacity(0.35))
                         Text("4 days off: \(s.windowDescription)")
                             .font(.caption2)
@@ -1022,7 +1022,7 @@ struct GermanHolidaysView: View {
         GlassEffectContainer {
             VStack(spacing: 12) {
                 Image(systemName: "calendar.badge.clock")
-                    .font(.system(size: 36))
+                    .font(.largeTitle)
                     .foregroundStyle(accent.opacity(0.50))
                 Text("Select a state and year")
                     .font(.subheadline)
@@ -1054,7 +1054,7 @@ struct GermanHolidaysView: View {
     private func errorCard(_ message: String) -> some View {
         VStack(spacing: 12) {
             Image(systemName: "wifi.slash")
-                .font(.system(size: 32))
+                .font(.largeTitle)
                 .foregroundStyle(accentRed.opacity(0.80))
             Text("Could not load holidays")
                 .font(.subheadline.weight(.semibold))
@@ -1102,7 +1102,7 @@ struct GermanHolidaysView: View {
                                     .foregroundStyle(Color.primary.opacity(0.45))
                                 if region.code == savedStateCode {
                                     Image(systemName: "checkmark")
-                                        .font(.system(size: 13, weight: .semibold))
+                                        .font(.footnote.weight(.semibold))
                                         .foregroundStyle(accent)
                                 }
                             }

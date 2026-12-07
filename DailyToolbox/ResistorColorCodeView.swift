@@ -339,7 +339,7 @@ private struct ColorPickerSheet: View {
                                         radius: 6
                                     )
                                 Text(LocalizedStringKey(color.rawValue))
-                                    .font(.system(size: 10, weight: .medium))
+                                    .font(.caption2.weight(.medium))
                                     .foregroundStyle(Color.primary.opacity(0.70))
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.8)
@@ -609,7 +609,7 @@ struct ResistorColorCodeView: View {
             if let r = resistance {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(formatResistance(r))
-                        .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                         .foregroundStyle(accentColor)
                         .contentTransition(.numericText())
                     Text(toleranceText)
@@ -639,7 +639,7 @@ struct ResistorColorCodeView: View {
     private var reverseInputCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("VALUE → COLORS")
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.bold())
                 .tracking(1.4)
                 .foregroundStyle(Color.primary.opacity(0.50))
 
@@ -682,7 +682,7 @@ struct ResistorColorCodeView: View {
     private var bandSelectors: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("COLOR BANDS")
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.bold())
                 .tracking(1.4)
                 .foregroundStyle(Color.primary.opacity(0.50))
 
@@ -714,7 +714,7 @@ struct ResistorColorCodeView: View {
     private var referenceCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("QUICK REFERENCE")
-                .font(.system(size: 11, weight: .bold))
+                .font(.caption2.bold())
                 .tracking(1.4)
                 .foregroundStyle(Color.primary.opacity(0.50))
 
@@ -742,18 +742,18 @@ struct ResistorColorCodeView: View {
                                         .strokeBorder(Color.black.opacity(0.15), lineWidth: 0.5)
                                 )
                             Text(LocalizedStringKey(color.rawValue))
-                                .font(.system(size: 11))
+                                .font(.caption2)
                                 .foregroundStyle(Color.primary.opacity(0.80))
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                         Text(color.digit.map { "\($0)" } ?? "—")
-                            .font(.system(size: 11, design: .monospaced))
+                            .font(.system(.caption2, design: .monospaced))
                             .foregroundStyle(Color.primary.opacity(0.65))
                             .frame(width: 50, alignment: .center)
 
                         Text(color.multiplier.map { formatResistance($0) } ?? "—")
-                            .font(.system(size: 11, design: .monospaced))
+                            .font(.system(.caption2, design: .monospaced))
                             .foregroundStyle(Color.primary.opacity(0.65))
                             .frame(width: 88, alignment: .center)
                             .minimumScaleFactor(0.75)
@@ -777,12 +777,12 @@ struct ResistorColorCodeView: View {
                                     .strokeBorder(Color.black.opacity(0.15), lineWidth: 0.5)
                             )
                         Text("None")
-                            .font(.system(size: 11))
+                            .font(.caption2)
                             .foregroundStyle(Color.primary.opacity(0.80))
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    Text("—").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 50, alignment: .center)
-                    Text("—").font(.system(size: 11, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 88, alignment: .center)
+                    Text("—").font(.system(.caption2, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 50, alignment: .center)
+                    Text("—").font(.system(.caption2, design: .monospaced)).foregroundStyle(Color.primary.opacity(0.65)).frame(width: 88, alignment: .center)
                     Text("±20%")
                         .font(.system(size: 10, design: .monospaced))
                         .foregroundStyle(Color.primary.opacity(0.65))

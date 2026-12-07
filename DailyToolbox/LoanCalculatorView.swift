@@ -58,6 +58,9 @@ private struct LoanResult {
 }
 
 struct LoanCalculatorView: View {
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 40
+
     @State private var principalText = ""
     @State private var rateText      = ""
     @State private var termText      = ""
@@ -153,7 +156,7 @@ struct LoanCalculatorView: View {
             }
             Spacer()
             Button(action: clearAll) {
-                Image(systemName: "arrow.counterclockwise").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.75))
+                Image(systemName: "arrow.counterclockwise").font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.75))
             }
             .buttonStyle(.glass)
         }
@@ -231,7 +234,7 @@ struct LoanCalculatorView: View {
                 HStack(spacing: 8) {
                     Button { UIPasteboard.general.string = loanResultCopyText(res) } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -239,7 +242,7 @@ struct LoanCalculatorView: View {
                     .accessibilityLabel("Copy")
                     ShareLink(item: loanResultCopyText(res)) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)
@@ -249,7 +252,7 @@ struct LoanCalculatorView: View {
             VStack(spacing: 6) {
                 Text("Monthly Payment").font(.caption.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.60))
                 Text(currency(res.monthlyPayment))
-                    .font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: resultFontSize, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(accent).minimumScaleFactor(0.6).lineLimit(1)
                 Text("× \(res.numPayments) payments").font(.caption).foregroundStyle(Color.primary.opacity(0.45))
             }

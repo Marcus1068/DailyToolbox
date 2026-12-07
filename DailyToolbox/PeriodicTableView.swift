@@ -380,7 +380,7 @@ struct ElementDetailView: View {
                 .font(.caption.bold())
                 .foregroundStyle(.white.opacity(0.7))
             Text(element.electronConfig)
-                .font(.system(size: 15, weight: .medium, design: .monospaced))
+                .font(.system(.subheadline, design: .monospaced, weight: .medium))
                 .foregroundStyle(.white)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -764,7 +764,7 @@ struct PeriodicTableView: View {
 
             HStack(spacing: 10) {
                 TextField("H₂O, NaCl, C₆H₁₂O₆…", text: $molarFormula)
-                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
+                    .font(.system(.body, design: .monospaced, weight: .semibold))
                     .foregroundStyle(Color.primary)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
@@ -772,7 +772,7 @@ struct PeriodicTableView: View {
                 if !molarFormula.isEmpty {
                     Button { UIPasteboard.general.string = String(format: "%.4f g/mol", molarResult?.totalMass ?? 0) } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.55))
                     }
                     .accessibilityLabel("Copy")
@@ -790,7 +790,7 @@ struct PeriodicTableView: View {
             } else if let res = molarResult {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(String(format: "%.4f", res.totalMass))
-                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .font(.system(.title, design: .rounded, weight: .bold))
                         .foregroundStyle(Color(red: 0.20, green: 0.75, blue: 0.55))
                     Text("g/mol")
                         .font(.subheadline.weight(.semibold))

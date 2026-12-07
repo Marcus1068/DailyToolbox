@@ -262,7 +262,7 @@ struct AreaVolumeView: View {
                 .tint(Color(red: 0.55, green: 1.00, blue: 0.65))
                 Button(action: clearAll) {
                     Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.70))
                 }
                 .buttonStyle(.glass)
@@ -371,7 +371,7 @@ struct AreaVolumeView: View {
                 UIPasteboard.general.string = "\(value) \(unit)"
             } label: {
                 Image(systemName: "doc.on.doc")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.65))
             }
             .accessibilityLabel("Copy")

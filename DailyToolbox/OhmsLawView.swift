@@ -278,7 +278,7 @@ struct OhmsLawView: View {
             Spacer()
             Button(action: clearAll) {
                 Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.75))
             }
             .buttonStyle(.glass)
@@ -307,7 +307,7 @@ struct OhmsLawView: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: field.icon)
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(accent)
                 Text(LocalizedStringKey(field.rawValue))
                     .font(.caption.weight(.semibold))
@@ -335,7 +335,7 @@ struct OhmsLawView: View {
             .onChange(of: texts[field] ?? "") { _, _ in fieldChanged(field) }
 
             Text(field.symbol)
-                .font(.system(size: 11, weight: .semibold, design: .monospaced))
+                .font(.system(.caption2, design: .monospaced, weight: .semibold))
                 .foregroundStyle(Color.primary.opacity(0.30))
         }
         .padding(14)
@@ -356,7 +356,7 @@ struct OhmsLawView: View {
         HStack {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(Color(red: 0.30, green: 0.90, blue: 0.50).opacity(0.85))
-                .font(.system(size: 16))
+                .font(.body)
             Text("Result ready")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.primary.opacity(0.65))
@@ -364,7 +364,7 @@ struct OhmsLawView: View {
             HStack(spacing: 8) {
                 Button { UIPasteboard.general.string = copyText } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy")
@@ -372,7 +372,7 @@ struct OhmsLawView: View {
                 .accessibilityLabel("Copy")
                 ShareLink(item: copyText) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)

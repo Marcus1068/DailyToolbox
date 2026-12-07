@@ -299,9 +299,9 @@ struct UnitConverterView: View {
                     } label: {
                         VStack(spacing: 5) {
                             Image(systemName: cat.icon)
-                                .font(.system(size: 18, weight: .semibold))
+                                .font(.body.weight(.semibold))
                             Text(cat.label)
-                                .font(.system(size: 10, weight: .semibold))
+                                .font(.caption2.weight(.semibold))
                         }
                         .foregroundStyle(category == cat ? adaptedAccent(for: cat) : Color.primary.opacity(0.40))
                         .frame(maxWidth: .infinity)
@@ -328,7 +328,7 @@ struct UnitConverterView: View {
     private var hintCard: some View {
         HStack(spacing: 12) {
             Image(systemName: "info.circle")
-                .font(.system(size: 14, weight: .semibold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(adaptedAccent(for: category).opacity(0.80))
             Text("Type in any field — all others update instantly.")
                 .font(.caption)

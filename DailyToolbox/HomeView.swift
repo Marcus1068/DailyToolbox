@@ -139,7 +139,6 @@ struct HomeView: View {
     // Two columns already fit in the split view's sidebar (min. 340 pt) and on every iPhone.
     private let columns = [GridItem(.adaptive(minimum: 140, maximum: 200), spacing: 14)]
     @Environment(WindowActions.self) private var actions
-    @Environment(\.openWindow) private var openWindow
     @State private var searchText = ""
     @FocusState private var isSearchFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
@@ -160,13 +159,7 @@ struct HomeView: View {
     }
 
     private var searchResults: [ToolItem] {
-        let q = searchText.trimmingCharacters(in: .whitespaces).lowercased()
-        guard !q.isEmpty else { return [] }
-        return ToolSection.catalogue.flatMap(\.items).filter {
-            let name = NSLocalizedString($0.name, comment: "").lowercased()
-            let subtitle = NSLocalizedString($0.subtitle, comment: "").lowercased()
-            return name.contains(q) || subtitle.contains(q)
-        }
+        ToolSearch.results(for: searchText)
     }
 
     // MARK: Adaptive mesh gradient colors
@@ -202,7 +195,6 @@ struct HomeView: View {
     }
 
     var body: some View {
-        @Bindable var actions = actions
         ZStack {
             // Deep blue-slate background — noticeably lighter than the cards
             MeshGradient(width: 3, height: 3,
@@ -259,15 +251,11 @@ struct HomeView: View {
             ToolbarItem(placement: .principal) { Color.clear }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    #if targetEnvironment(macCatalyst)
-                    openWindow(id: DailyToolboxApp.settingsWindowID, value: DailyToolboxApp.settingsWindowID)
-                    #else
                     actions.showSettings()
-                    #endif
                 } label: {
                     Label("Settings", systemImage: "gearshape.fill")
                         .labelStyle(.iconOnly)
-                        .font(.system(size: 20, weight: .semibold))
+                        .font(.title3.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.85))
                 }
                 .macTooltip("Settings")
@@ -278,7 +266,7 @@ struct HomeView: View {
                 } label: {
                     Label("About", systemImage: "info.circle.fill")
                         .labelStyle(.iconOnly)
-                        .font(.system(size: 20, weight: .semibold))
+                        .font(.title3.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.85))
                 }
                 .macTooltip("About")
@@ -291,41 +279,13 @@ struct HomeView: View {
         .onChange(of: actions.searchRequests) {
             isSearchFocused = true
         }
-        .sheet(isPresented: $actions.isShowingAbout) {
-            NavigationStack {
-                AboutView()
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button("Done") { actions.isShowingAbout = false }
-                                .fontWeight(.semibold)
-                        }
-                    }
-            }
-            .presentationDetents([.large, .fraction(0.6)])
-            .presentationDragIndicator(.visible)
-            .presentationSizing(.page)
-        }
-        .sheet(isPresented: $actions.isShowingSettings) {
-            NavigationStack {
-                SettingsView()
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button("Done") { actions.isShowingSettings = false }
-                                .fontWeight(.semibold)
-                        }
-                    }
-            }
-            .presentationDetents([.medium, .large])
-            .presentationDragIndicator(.visible)
-            .presentationSizing(.page)
-        }
     }
 
     private var appHeader: some View {
         // The version is shown in the About screen only.
         VStack(alignment: .leading, spacing: 4) {
             Text("DailyToolbox")
-                .font(.system(size: 36, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(titleGradient)
                 .shadow(color: titleShadowColor, radius: 12)
                 .lineLimit(1)
@@ -333,7 +293,7 @@ struct HomeView: View {
 
             let toolCount = ToolSection.catalogue.flatMap(\.items).count
             Text("\(toolCount) built-in tools")
-                .font(.system(size: 14, weight: .medium, design: .rounded))
+                .font(.system(.subheadline, design: .rounded, weight: .medium))
                 .foregroundStyle(Color.primary.opacity(0.55))
         }
         .padding(.top, 8)
@@ -344,10 +304,10 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: "star.fill")
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.caption2.bold())
                     .foregroundStyle(Color.yellow)
                 Text(LocalizedStringKey("Favorites"))
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.caption2.bold())
                     .tracking(1.8)
                     .foregroundStyle(Color.primary.opacity(0.70))
                     .textCase(.uppercase)
@@ -376,7 +336,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Text(LocalizedStringKey(section.title))
-                    .font(.system(size: 11, weight: .bold))
+                    .font(.caption2.bold())
                     .tracking(1.8)
                     .foregroundStyle(Color.primary.opacity(0.70))
                     .textCase(.uppercase)
@@ -455,14 +415,14 @@ private struct ToolCard: View {
 
             VStack(spacing: 2) {
                 Text(LocalizedStringKey(item.name))
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.primary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
 
                 Text(LocalizedStringKey(item.subtitle))
-                    .font(.system(size: 11))
+                    .font(.caption2)
                     .foregroundStyle(Color.primary.opacity(0.60))
                     .multilineTextAlignment(.center)
                     .lineLimit(1)

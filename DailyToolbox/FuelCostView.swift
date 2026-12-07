@@ -86,6 +86,9 @@ private struct FuelResult {
 
 struct FuelCostView: View {
 
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 42
+
     @State private var fuelUnit: FuelUnit = .metric
     @State private var distanceText    = ""   // km or miles
     @State private var consumptionText = ""   // l/100km or mpg
@@ -245,7 +248,7 @@ struct FuelCostView: View {
             Spacer()
             Button(action: clearAll) {
                 Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.75))
             }
             .buttonStyle(.glass)
@@ -380,7 +383,7 @@ struct FuelCostView: View {
                             UIPasteboard.general.string = shareString
                         } label: {
                             Image(systemName: "doc.on.doc")
-                                .font(.system(size: 13, weight: .semibold))
+                                .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Color.primary.opacity(0.65))
                         }
                         .macTooltip("Copy")
@@ -388,14 +391,14 @@ struct FuelCostView: View {
                         .accessibilityLabel("Copy")
                         ShareLink(item: shareString) {
                             Image(systemName: "square.and.arrow.up")
-                                .font(.system(size: 13, weight: .semibold))
+                                .font(.footnote.weight(.semibold))
                                 .foregroundStyle(Color.primary.opacity(0.65))
                         }
                         .buttonStyle(.glass)
                     }
                 }
                 Text(currency(res.totalCost))
-                    .font(.system(size: 42, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: resultFontSize, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(accent)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
@@ -428,7 +431,7 @@ struct FuelCostView: View {
                 .foregroundStyle(.green)
             Spacer()
             Text(String(format: "%.2f kg", res.co2Kg))
-                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .font(.system(.body, design: .rounded, weight: .bold))
                 .foregroundStyle(.green)
         }
         .padding(.horizontal, 18).padding(.vertical, 12)

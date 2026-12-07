@@ -419,7 +419,7 @@ struct InterestRateView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Color.primary.opacity(0.30))
-                        .font(.system(size: 18))
+                        .font(.body)
                 }
                 .accessibilityLabel("Clear")
                 .macTooltip("Clear")
@@ -473,7 +473,7 @@ struct InterestRateView: View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.seal.fill")
                 .foregroundStyle(greenAccent)
-                .font(.system(size: 20))
+                .font(.title3)
             VStack(alignment: .leading, spacing: 2) {
                 Text(resultSummary)
                     .font(.subheadline.weight(.semibold).monospacedDigit())
@@ -487,7 +487,7 @@ struct InterestRateView: View {
             HStack(spacing: 8) {
                 Button { UIPasteboard.general.string = resultCopyText } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy")
@@ -495,7 +495,7 @@ struct InterestRateView: View {
                 .accessibilityLabel("Copy")
                 ShareLink(item: resultCopyText) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)

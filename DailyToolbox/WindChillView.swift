@@ -164,6 +164,9 @@ struct WindChillView: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 80
+
     // MARK: Display helpers
 
     private var tempDisplay: Double {
@@ -269,11 +272,11 @@ struct WindChillView: View {
 
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(feelsLikeDisplay, format: .number.precision(.fractionLength(1)))
-                    .font(.system(size: 80, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: resultFontSize, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(Color.white)
                     .contentTransition(.numericText())
                 Text(tempUnit)
-                    .font(.system(size: 28, weight: .semibold, design: .rounded))
+                    .font(.system(.title, design: .rounded, weight: .semibold))
                     .foregroundStyle(Color.white.opacity(0.75))
                     .padding(.bottom, 8)
             }
@@ -289,7 +292,7 @@ struct WindChillView: View {
             HStack(spacing: 8) {
                 Button { UIPasteboard.general.string = windChillCopyText } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy")
@@ -297,7 +300,7 @@ struct WindChillView: View {
                 .accessibilityLabel("Copy")
                 ShareLink(item: windChillCopyText) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)
@@ -314,7 +317,7 @@ struct WindChillView: View {
     private var comfortCard: some View {
         HStack(spacing: 14) {
             Text(comfort.emoji)
-                .font(.system(size: 36))
+                .font(.largeTitle)
             VStack(alignment: .leading, spacing: 3) {
                 Text(comfort.label)
                     .font(.headline.weight(.bold))
@@ -442,7 +445,7 @@ struct WindChillView: View {
                     withAnimation(.spring(duration: 0.2)) { onChange(-step) }
                 } label: {
                     Image(systemName: "minus.circle.fill")
-                        .font(.system(size: 28))
+                        .font(.title)
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
                 .accessibilityLabel("Decrease")
@@ -454,7 +457,7 @@ struct WindChillView: View {
                     withAnimation(.spring(duration: 0.2)) { onChange(step) }
                 } label: {
                     Image(systemName: "plus.circle.fill")
-                        .font(.system(size: 28))
+                        .font(.title)
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
                 .accessibilityLabel("Increase")

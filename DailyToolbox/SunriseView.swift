@@ -642,7 +642,7 @@ struct SunriseView: View {
                     Spacer()
                     Button { UIPasteboard.general.string = copyText } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -650,7 +650,7 @@ struct SunriseView: View {
                     .accessibilityLabel("Copy")
                     ShareLink(item: copyText) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)

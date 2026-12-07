@@ -53,7 +53,7 @@ struct AppearanceCard: View {
                     } label: {
                         VStack(spacing: 6) {
                             Image(systemName: mode.icon)
-                                .font(.system(size: 18, weight: .semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(selected ? Color(red: 0.18, green: 0.44, blue: 0.86) : Color.primary.opacity(0.60))
                             Text(mode.label)
                                 .font(.caption.weight(.semibold))

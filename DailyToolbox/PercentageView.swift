@@ -293,7 +293,8 @@ struct PercentageView: View {
 
             Divider().overlay(tealAccent.opacity(0.25))
 
-            VStack(spacing: 10) {
+            // Leading, so the rows line up although their texts differ in width.
+            VStack(alignment: .leading, spacing: 10) {
                 formulaRow(
                     icon: "number",
                     label: "Find the Value",
@@ -323,7 +324,7 @@ struct PercentageView: View {
                             formula: LocalizedStringKey, example: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 13, weight: .semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(tealAccent)
                 .frame(width: 22)
                 .padding(.top, 2)
@@ -484,7 +485,7 @@ struct PercentageView: View {
         HStack(spacing: 10) {
             Image(systemName: "checkmark.circle.fill")
                 .foregroundStyle(tealAccent)
-                .font(.system(size: 20))
+                .font(.title3)
             Text(resultSummary)
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(Color.primary)
@@ -493,7 +494,7 @@ struct PercentageView: View {
             HStack(spacing: 8) {
                 Button { UIPasteboard.general.string = resultSummary } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy")
@@ -501,7 +502,7 @@ struct PercentageView: View {
                 .accessibilityLabel("Copy")
                 ShareLink(item: resultSummary) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)

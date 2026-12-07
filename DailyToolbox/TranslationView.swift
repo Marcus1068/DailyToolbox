@@ -213,7 +213,7 @@ struct TranslationView: View {
             HStack(spacing: 10) {
                 HStack(spacing: 8) {
                     Image(systemName: "magnifyingglass")
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(.subheadline.weight(.semibold))
                         .foregroundStyle(accentTeal.opacity(0.80))
 
                     TextField(
@@ -232,7 +232,7 @@ struct TranslationView: View {
                         Button { searchText = "" } label: {
                             Image(systemName: "xmark.circle.fill")
                                 .foregroundStyle(Color.primary.opacity(0.38))
-                                .font(.system(size: 15))
+                                .font(.subheadline)
                         }
                         .accessibilityLabel("Clear")
                         .macTooltip("Clear")
@@ -245,7 +245,7 @@ struct TranslationView: View {
 
                 Button { showHistory = true } label: {
                     Image(systemName: "clock")
-                        .font(.system(size: 22, weight: .semibold))
+                        .font(.title2.weight(.semibold))
                         .foregroundStyle(
                             searchHistory.isEmpty
                                 ? Color.primary.opacity(0.25)
@@ -259,7 +259,7 @@ struct TranslationView: View {
 
                 Button(action: performSearch) {
                     Image(systemName: "arrow.right.circle.fill")
-                        .font(.system(size: 30, weight: .semibold))
+                        .font(.title.weight(.semibold))
                         .foregroundStyle(
                             LinearGradient(
                                 colors: [accentTeal, accentBlue],
@@ -327,7 +327,7 @@ struct TranslationView: View {
                 viewModel.goBack()
             } label: {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(viewModel.canGoBack ? Color.primary : Color.primary.opacity(0.25))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -349,7 +349,7 @@ struct TranslationView: View {
                             .scaleEffect(0.9)
                     } else {
                         Image(systemName: "arrow.clockwise")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.body.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.70))
                     }
                 }
@@ -366,7 +366,7 @@ struct TranslationView: View {
                 viewModel.load(LeoLanguage.defaultURL)
             } label: {
                 Image(systemName: "house")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.70))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
@@ -381,7 +381,7 @@ struct TranslationView: View {
                 viewModel.goForward()
             } label: {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 18, weight: .semibold))
+                    .font(.body.weight(.semibold))
                     .foregroundStyle(viewModel.canGoForward ? Color.primary : Color.primary.opacity(0.25))
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)

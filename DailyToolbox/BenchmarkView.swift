@@ -374,7 +374,7 @@ struct BenchmarkView: View {
     private var deviceCard: some View {
         HStack(spacing: 14) {
             Image(systemName: "cpu.fill")
-                .font(.system(size: 26, weight: .semibold))
+                .font(.title.weight(.semibold))
                 .foregroundStyle(.cyan)
                 .symbolEffect(.pulse, isActive: runner.isRunning != nil || runner.isRunningAll)
 
@@ -393,7 +393,7 @@ struct BenchmarkView: View {
                 VStack(spacing: 4) {
                     VStack(spacing: 0) {
                         Text("\(score)")
-                            .font(.system(size: 26, weight: .bold, design: .rounded))
+                            .font(.system(.title, design: .rounded, weight: .bold))
                             .foregroundStyle(.cyan)
                         Text("score")
                             .font(.caption2)
@@ -402,9 +402,9 @@ struct BenchmarkView: View {
                             let delta = score - prev.score
                             HStack(spacing: 2) {
                                 Image(systemName: delta >= 0 ? "arrow.up" : "arrow.down")
-                                    .font(.system(size: 8, weight: .bold))
+                                    .font(.caption2.bold())
                                 Text("\(abs(delta))")
-                                    .font(.system(size: 10, weight: .semibold, design: .monospaced))
+                                    .font(.system(.caption2, design: .monospaced, weight: .semibold))
                             }
                             .foregroundStyle(delta >= 0 ? Color.green : Color.red)
                             .transition(.scale.combined(with: .opacity))
@@ -412,7 +412,7 @@ struct BenchmarkView: View {
                     }
                     ShareLink(item: "DailyToolbox Benchmark: \(score) pts on \(runner.deviceName) (iOS \(runner.osVersion))") {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.55))
                     }
                     .buttonStyle(.glass)
@@ -460,7 +460,7 @@ struct BenchmarkView: View {
             .disabled(runner.repeatCount <= 1)
 
             Text("\(runner.repeatCount)")
-                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .font(.system(.title3, design: .rounded, weight: .bold))
                 .foregroundStyle(Color.primary)
                 .frame(minWidth: 32)
                 .animation(.spring(duration: 0.2), value: runner.repeatCount)
@@ -490,7 +490,7 @@ struct BenchmarkView: View {
                 if runner.isRunningAll {
                     ProgressView().tint(.primary).scaleEffect(0.85)
                 } else {
-                    Image(systemName: "play.circle.fill").font(.system(size: 17))
+                    Image(systemName: "play.circle.fill").font(.body)
                 }
                 Text(runner.isRunningAll ? "Running\u{2026}" : "Run All Benchmarks")
                     .fontWeight(.semibold)
@@ -620,7 +620,7 @@ struct BenchmarkView: View {
                     }
                     Spacer()
                     Text("\(run.score) pts")
-                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .font(.system(.subheadline, design: .rounded, weight: .bold))
                         .foregroundStyle(.cyan)
                 }
             }
@@ -649,7 +649,7 @@ private struct BenchCard: View {
             // Icon + spinner
             HStack(alignment: .center) {
                 Image(systemName: type.icon)
-                    .font(.system(size: 22, weight: .semibold))
+                    .font(.title2.weight(.semibold))
                     .foregroundStyle(type.accentColor)
                     .symbolEffect(.pulse, isActive: isActive)
                 Spacer()
@@ -660,7 +660,7 @@ private struct BenchCard: View {
 
             // Name
             Text(LocalizedStringKey(type.rawValue))
-                .font(.system(size: 12, weight: .semibold))
+                .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -673,9 +673,9 @@ private struct BenchCard: View {
             } label: {
                 HStack(spacing: 3) {
                     Text(type.rangeLabel(currentRange))
-                        .font(.system(size: 11, weight: .medium))
+                        .font(.caption2.weight(.medium))
                     Image(systemName: "chevron.up.chevron.down")
-                        .font(.system(size: 9))
+                        .font(.caption2)
                 }
                 .foregroundStyle(Color.primary.opacity(0.65))
                 .padding(.horizontal, 8)
@@ -688,11 +688,11 @@ private struct BenchCard: View {
                 if let t = result {
                     if t < 0 {
                         Text("N/A")
-                            .font(.system(size: 17, weight: .bold, design: .monospaced))
+                            .font(.system(.body, design: .monospaced, weight: .bold))
                             .foregroundStyle(Color.primary.opacity(0.45))
                     } else {
                         Text(t, format: .number.precision(.fractionLength(4)))
-                            .font(.system(size: 17, weight: .bold, design: .monospaced))
+                            .font(.system(.body, design: .monospaced, weight: .bold))
                             .foregroundStyle(type.accentColor)
                             .contentTransition(.numericText())
                             .animation(.spring(duration: 0.4), value: t)
@@ -702,7 +702,7 @@ private struct BenchCard: View {
                     }
                 } else {
                     Text("\u{2014}")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.body.bold())
                         .foregroundStyle(Color.primary.opacity(0.25))
                 }
             }
@@ -713,11 +713,11 @@ private struct BenchCard: View {
                 let faster  = delta < 0
                 HStack(spacing: 2) {
                     Image(systemName: faster ? "arrow.down" : "arrow.up")
-                        .font(.system(size: 8, weight: .bold))
+                        .font(.caption2.bold())
                     Text(abs(delta), format: .number.precision(.fractionLength(4)))
-                        .font(.system(size: 9, weight: .semibold, design: .monospaced))
+                        .font(.system(.caption2, design: .monospaced, weight: .semibold))
                     Text("s")
-                        .font(.system(size: 8))
+                        .font(.caption2)
                 }
                 .foregroundStyle(faster ? Color.green : Color.red)
                 .transition(.opacity)
@@ -729,7 +729,7 @@ private struct BenchCard: View {
                 Task { await runner.run(type) }
             } label: {
                 Text("Run")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.caption.weight(.semibold))
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.glass)

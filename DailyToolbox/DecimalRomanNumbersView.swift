@@ -54,10 +54,10 @@ private struct SymbolChipView: View {
     var body: some View {
         VStack(spacing: 3) {
             Text(symbol)
-                .font(.system(size: 22, weight: .black, design: .serif))
+                .font(.system(.title2, design: .serif, weight: .black))
                 .foregroundStyle(accent)
             Text(value.formatted())
-                .font(.system(size: 11, weight: .semibold).monospacedDigit())
+                .font(.caption2.weight(.semibold).monospacedDigit())
                 .foregroundStyle(Color.primary.opacity(0.60))
         }
         .frame(minWidth: 44)
@@ -97,7 +97,7 @@ struct DecimalRomanNumbersView: View {
                                 Spacer()
                                 ShareLink(item: "Decimal: \(decimalText) = Roman: \(romanText)") {
                                     Image(systemName: "square.and.arrow.up")
-                                        .font(.system(size: 13, weight: .semibold))
+                                        .font(.footnote.weight(.semibold))
                                         .foregroundStyle(Color.primary.opacity(0.65))
                                 }
                                 .buttonStyle(.glass)
@@ -200,7 +200,7 @@ struct DecimalRomanNumbersView: View {
                 TextField("42", text: $decimalText)
                     .keyboardType(.numberPad)
                     .focused($focused, equals: .decimal)
-                    .font(.system(size: 34, weight: .black, design: .rounded).monospacedDigit())
+                    .font(.system(.largeTitle, design: .rounded, weight: .black).monospacedDigit())
                     .foregroundStyle(Color.primary)
                     .tint(gold)
                     .minimumScaleFactor(0.5)
@@ -214,7 +214,7 @@ struct DecimalRomanNumbersView: View {
                 if !decimalText.isEmpty {
                     HStack(spacing: 6) {
                         Button { UIPasteboard.general.string = decimalText } label: {
-                            Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                            Image(systemName: "doc.on.doc").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                         }
                         .macTooltip("Copy decimal").buttonStyle(.glass).accessibilityLabel("Copy decimal")
                     }
@@ -242,7 +242,7 @@ struct DecimalRomanNumbersView: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 5) {
                     Text("Ⅻ")
-                        .font(.system(size: 11, weight: .black, design: .serif))
+                        .font(.system(.caption2, design: .serif, weight: .black))
                         .foregroundStyle(crimson.opacity(0.88))
                     Text("Roman")
                         .font(.caption.weight(.semibold))
@@ -250,7 +250,7 @@ struct DecimalRomanNumbersView: View {
                 }
                 TextField("XLII", text: $romanText)
                     .focused($focused, equals: .roman)
-                    .font(.system(size: 28, weight: .black, design: .serif).monospacedDigit())
+                    .font(.system(.title, design: .serif, weight: .black).monospacedDigit())
                     .foregroundStyle(Color.primary)
                     .tint(crimson)
                     .autocorrectionDisabled()
@@ -266,7 +266,7 @@ struct DecimalRomanNumbersView: View {
                 if !romanText.isEmpty {
                     HStack(spacing: 6) {
                         Button { UIPasteboard.general.string = romanText } label: {
-                            Image(systemName: "doc.on.doc").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.65))
+                            Image(systemName: "doc.on.doc").font(.footnote.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.65))
                         }
                         .macTooltip("Copy roman").buttonStyle(.glass).accessibilityLabel("Copy roman")
                     }
@@ -291,7 +291,7 @@ struct DecimalRomanNumbersView: View {
         return HStack(spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundStyle(Color(red: 1.0, green: 0.55, blue: 0.10))
-                .font(.system(size: 16))
+                .font(.body)
             Text(msg)
                 .font(.caption.weight(.medium))
                 .foregroundStyle(Color.primary.opacity(0.85))
@@ -352,7 +352,7 @@ struct DecimalRomanNumbersView: View {
                 ForEach(subtractivePairs, id: \.roman) { pair in
                     HStack(spacing: 4) {
                         Text(pair.roman)
-                            .font(.system(size: 13, weight: .black, design: .serif))
+                            .font(.system(.footnote, design: .serif, weight: .black))
                             .foregroundStyle(crimson.opacity(0.90))
                         Text("=")
                             .font(.caption2)

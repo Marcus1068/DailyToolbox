@@ -380,7 +380,7 @@ struct TemperatureView: View {
             Spacer()
             Button(action: clearAll) {
                 Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.75))
                     .frame(width: 34, height: 34)
             }
@@ -441,7 +441,7 @@ struct TemperatureView: View {
                         calculate(changed: field)
                     } label: {
                         Text("±")
-                            .font(.system(size: 18, weight: .bold))
+                            .font(.body.bold())
                             .foregroundStyle(text.wrappedValue.isEmpty
                                 ? Color.primary.opacity(0.35)
                                 : fieldAccent(field))
@@ -525,7 +525,7 @@ struct TemperatureView: View {
     private func classificationBadge(_ cls: TempClass) -> some View {
         HStack(spacing: 12) {
             Text(cls.emoji)
-                .font(.system(size: 28))
+                .font(.title)
             VStack(alignment: .leading, spacing: 2) {
                 Text(cls.label)
                     .font(.subheadline.weight(.bold))
@@ -544,7 +544,7 @@ struct TemperatureView: View {
                 HStack(spacing: 8) {
                     Button { UIPasteboard.general.string = temperatureCopyText } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -552,7 +552,7 @@ struct TemperatureView: View {
                     .accessibilityLabel("Copy")
                     ShareLink(item: temperatureCopyText) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)

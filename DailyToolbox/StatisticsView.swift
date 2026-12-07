@@ -31,6 +31,9 @@ struct StatisticsView: View {
     @State private var inputText: String = ""
     @FocusState private var isInputFocused: Bool
 
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 40
+
     // MARK: Adaptive accent colors
 
     private var tealAccent: Color {
@@ -264,7 +267,7 @@ struct StatisticsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 if let m = stats.mean {
                     Text(fmt(m))
-                        .font(.system(size: 40, weight: .black, design: .rounded).monospacedDigit())
+                        .font(.system(size: resultFontSize, weight: .black, design: .rounded).monospacedDigit())
                         .foregroundStyle(tealAccent)
                         .contentTransition(.numericText())
                         .animation(.spring(response: 0.35), value: m)
@@ -318,7 +321,7 @@ struct StatisticsView: View {
                 Spacer()
                 Button { UIPasteboard.general.string = allStatsSummary } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy All")
@@ -326,7 +329,7 @@ struct StatisticsView: View {
                 .accessibilityLabel("Copy All")
                 ShareLink(item: allStatsSummary) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)
@@ -354,16 +357,16 @@ struct StatisticsView: View {
         VStack(alignment: .leading, spacing: 5) {
             HStack(spacing: 5) {
                 Image(systemName: icon)
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(tealAccent.opacity(0.80))
                 Text(label)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.caption2.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.50))
                 Spacer()
                 if let v = value {
                     Button { UIPasteboard.general.string = fmt(v) } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.caption2.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.45))
                     }
                     .macTooltip("Copy")
@@ -373,7 +376,7 @@ struct StatisticsView: View {
             }
             if let v = value {
                 Text(fmt(v))
-                    .font(.system(size: 22, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.title2, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(tealAccent)
                     .contentTransition(.numericText())
                     .minimumScaleFactor(0.6)
@@ -381,7 +384,7 @@ struct StatisticsView: View {
                     .animation(.spring(response: 0.3), value: v)
             } else {
                 Text("—")
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .font(.system(.title2, design: .rounded, weight: .bold))
                     .foregroundStyle(Color.primary.opacity(0.25))
             }
         }
@@ -462,7 +465,7 @@ struct StatisticsView: View {
             HStack(spacing: 8) {
                 ForEach(stats.modes, id: \.self) { mode in
                     Text(fmt(mode))
-                        .font(.system(size: 18, weight: .bold, design: .rounded).monospacedDigit())
+                        .font(.system(.title3, design: .rounded, weight: .bold).monospacedDigit())
                         .foregroundStyle(tealAccent)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)

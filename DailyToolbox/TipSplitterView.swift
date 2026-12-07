@@ -196,7 +196,7 @@ struct TipSplitterView: View {
                 TextField("0.00", text: $billText)
                     .keyboardType(.decimalPad)
                     .focused($billFocused)
-                    .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color.primary)
                     .tint(Color(red: 1.00, green: 0.82, blue: 0.35))
                     .onChange(of: billText) { _, newVal in
@@ -344,7 +344,7 @@ struct TipSplitterView: View {
                 HStack(spacing: 8) {
                     Button { UIPasteboard.general.string = resultCopyText } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -352,7 +352,7 @@ struct TipSplitterView: View {
                     .accessibilityLabel("Copy")
                     ShareLink(item: resultCopyText) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)
@@ -400,7 +400,7 @@ struct TipSplitterView: View {
     private var emptyResultsCard: some View {
         HStack(spacing: 12) {
             Image(systemName: "banknote")
-                .font(.system(size: 20, weight: .regular))
+                .font(.title3)
                 .foregroundStyle(Color.primary.opacity(0.35))
             Text("Enter a bill amount to see results")
                 .font(.subheadline)

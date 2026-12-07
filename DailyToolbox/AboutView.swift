@@ -127,7 +127,7 @@ struct AboutView: View {
 
             VStack(spacing: 6) {
                 Text("DailyToolbox")
-                    .font(.system(size: 34, weight: .bold, design: .rounded))
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .foregroundStyle(Color.primary)
 
                 Text(appVersion)
@@ -175,7 +175,7 @@ struct AboutView: View {
     private func tipRow(icon: String, iconColor: Color, text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: icon)
-                .font(.system(size: 15, weight: .semibold))
+                .font(.subheadline.weight(.semibold))
                 .foregroundStyle(iconColor)
                 .shadow(color: iconColor.opacity(0.55), radius: 4)
                 .frame(width: 22)

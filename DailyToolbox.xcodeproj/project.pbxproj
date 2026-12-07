@@ -23,6 +23,10 @@
 		6E7049F420277CC8B2AA2C40 /* AppearanceCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */; };
 		000B81B37037A978D85AEDDC /* InfoMeshBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */; };
 		2C5F836E2F5D8C02009898E9 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C5F836D2F5D8C02009898E9 /* AboutView.swift */; };
+		CB7A98E070CD1B4B9DF31D96 /* ToolSidebarRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F87C26F0EC87E300995A461D /* ToolSidebarRow.swift */; };
+		1EB281059E840EDB5240D0FF /* ToolSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF721DA83A73A72BB123719 /* ToolSidebar.swift */; };
+		CC7900595F76ED28E145EAAC /* WindowSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35F386E2212E5160798766FD /* WindowSheets.swift */; };
+		9D6DD525998837FF76BE72BA /* ToolSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2FEA9B1DC50133D08E46D51 /* ToolSearch.swift */; };
 		297550893CAE1FA3CE82AE1B /* MacTooltip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A92ED93A8F364146172AD81 /* MacTooltip.swift */; };
 		A23017F47B4FBB74896BA241 /* WindowSceneReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8993B95466FD8A8D91957D10 /* WindowSceneReader.swift */; };
 		2129BEDE16701512764687DE /* DailyToolboxCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E9A2A4F6258A8D2FBF32DD /* DailyToolboxCommands.swift */; };
@@ -58,6 +62,7 @@
 		B8EDEEE3E873E335B8BD604F /* DecimalInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99B33FDA2962355FF2A04E1E /* DecimalInputTests.swift */; };
 		687348FD8E6B8B0A97E1F41A /* AppearanceModeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30947FB70C7E5625203F3595 /* AppearanceModeTests.swift */; };
 		3951F4A6BF3D8FD3ACF3712C /* ToolNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F25FDE7E1E456507851BA9D /* ToolNavigationTests.swift */; };
+		6D82F1F32CA0D3AB0301A4F2 /* ToolSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7940C183086BBDB81F332A /* ToolSearchTests.swift */; };
 		DF7C644B7C2D460054FA4407 /* FavoriteListTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52914F5CA8C2C5CB8B6AACB8 /* FavoriteListTests.swift */; };
 		88C69CA6190C8163DF6B8B61 /* ReadableContentWidthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCEA691605B6CCBCE75CB98 /* ReadableContentWidthTests.swift */; };
 		2CBD869523F6BE7E0011D886 /* Temperature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD869423F6BE7E0011D886 /* Temperature.swift */; };
@@ -110,6 +115,10 @@
 		409CE189DA9F2EBE9EB41BD8 /* AppearanceCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceCard.swift; sourceTree = "<group>"; };
 		7D55DF052270E70BCF89F0EE /* InfoMeshBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoMeshBackground.swift; sourceTree = "<group>"; };
 		2C5F836D2F5D8C02009898E9 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		F87C26F0EC87E300995A461D /* ToolSidebarRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolSidebarRow.swift; sourceTree = "<group>"; };
+		1DF721DA83A73A72BB123719 /* ToolSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolSidebar.swift; sourceTree = "<group>"; };
+		35F386E2212E5160798766FD /* WindowSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSheets.swift; sourceTree = "<group>"; };
+		D2FEA9B1DC50133D08E46D51 /* ToolSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolSearch.swift; sourceTree = "<group>"; };
 		0A92ED93A8F364146172AD81 /* MacTooltip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacTooltip.swift; sourceTree = "<group>"; };
 		8993B95466FD8A8D91957D10 /* WindowSceneReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowSceneReader.swift; sourceTree = "<group>"; };
 		B3E9A2A4F6258A8D2FBF32DD /* DailyToolboxCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyToolboxCommands.swift; sourceTree = "<group>"; };
@@ -148,6 +157,7 @@
 		99B33FDA2962355FF2A04E1E /* DecimalInputTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecimalInputTests.swift; sourceTree = "<group>"; };
 		30947FB70C7E5625203F3595 /* AppearanceModeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceModeTests.swift; sourceTree = "<group>"; };
 		4F25FDE7E1E456507851BA9D /* ToolNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolNavigationTests.swift; sourceTree = "<group>"; };
+		DE7940C183086BBDB81F332A /* ToolSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolSearchTests.swift; sourceTree = "<group>"; };
 		52914F5CA8C2C5CB8B6AACB8 /* FavoriteListTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListTests.swift; sourceTree = "<group>"; };
 		9FCEA691605B6CCBCE75CB98 /* ReadableContentWidthTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadableContentWidthTests.swift; sourceTree = "<group>"; };
 		2CBD868423F6AA490011D886 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -241,6 +251,7 @@
 				C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */,
 				99B33FDA2962355FF2A04E1E /* DecimalInputTests.swift */,
 				4F25FDE7E1E456507851BA9D /* ToolNavigationTests.swift */,
+				DE7940C183086BBDB81F332A /* ToolSearchTests.swift */,
 				52914F5CA8C2C5CB8B6AACB8 /* FavoriteListTests.swift */,
 				30947FB70C7E5625203F3595 /* AppearanceModeTests.swift */,
 				9FCEA691605B6CCBCE75CB98 /* ReadableContentWidthTests.swift */,
@@ -257,6 +268,10 @@
 				2C5F838D2F5DA39F009898E9 /* BenchmarkView.swift */,
 				2C5F83912F5DA548009898E9 /* HomeView.swift */,
 				2C5F836D2F5D8C02009898E9 /* AboutView.swift */,
+				F87C26F0EC87E300995A461D /* ToolSidebarRow.swift */,
+				1DF721DA83A73A72BB123719 /* ToolSidebar.swift */,
+				35F386E2212E5160798766FD /* WindowSheets.swift */,
+				D2FEA9B1DC50133D08E46D51 /* ToolSearch.swift */,
 				0A92ED93A8F364146172AD81 /* MacTooltip.swift */,
 				8993B95466FD8A8D91957D10 /* WindowSceneReader.swift */,
 				B3E9A2A4F6258A8D2FBF32DD /* DailyToolboxCommands.swift */,
@@ -470,6 +485,10 @@
 				2C8B2344242663D6007A20DF /* MyExtensions.swift in Sources */,
 				2C5F838A2F5DA0B5009898E9 /* TranslationView.swift in Sources */,
 				2C5F836E2F5D8C02009898E9 /* AboutView.swift in Sources */,
+				CB7A98E070CD1B4B9DF31D96 /* ToolSidebarRow.swift in Sources */,
+				1EB281059E840EDB5240D0FF /* ToolSidebar.swift in Sources */,
+				CC7900595F76ED28E145EAAC /* WindowSheets.swift in Sources */,
+				9D6DD525998837FF76BE72BA /* ToolSearch.swift in Sources */,
 				297550893CAE1FA3CE82AE1B /* MacTooltip.swift in Sources */,
 				A23017F47B4FBB74896BA241 /* WindowSceneReader.swift in Sources */,
 				2129BEDE16701512764687DE /* DailyToolboxCommands.swift in Sources */,
@@ -495,6 +514,7 @@
 				CAC944ADEE0C306E205BAF8A /* PowerConsumptionTests.swift in Sources */,
 				B8EDEEE3E873E335B8BD604F /* DecimalInputTests.swift in Sources */,
 				3951F4A6BF3D8FD3ACF3712C /* ToolNavigationTests.swift in Sources */,
+				6D82F1F32CA0D3AB0301A4F2 /* ToolSearchTests.swift in Sources */,
 				DF7C644B7C2D460054FA4407 /* FavoriteListTests.swift in Sources */,
 				687348FD8E6B8B0A97E1F41A /* AppearanceModeTests.swift in Sources */,
 				88C69CA6190C8163DF6B8B61 /* ReadableContentWidthTests.swift in Sources */,

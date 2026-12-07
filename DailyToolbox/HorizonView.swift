@@ -224,6 +224,9 @@ struct HorizonView: View {
     @AppStorage("horizonView.eyeLevelMeters") private var eyeLevelMeters: Double = 0.0
     @AppStorage("horizonView.useMiles")       private var showMiles: Bool   = false
 
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 54
+
     // MARK: Adaptive colors
 
     private var blueAccent: Color {
@@ -486,7 +489,7 @@ struct HorizonView: View {
 
             HStack(alignment: .lastTextBaseline, spacing: 6) {
                 Text(eyeLevelDisplay)
-                    .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color.primary)
                     .contentTransition(.numericText())
                     .animation(.spring(response: 0.35), value: eyeLevelMeters)
@@ -520,7 +523,7 @@ struct HorizonView: View {
             }
             HStack(alignment: .lastTextBaseline, spacing: 6) {
                 Text(distanceDisplay.formatted(.number.precision(.fractionLength(2))))
-                    .font(.system(size: 54, weight: .black, design: .rounded).monospacedDigit())
+                    .font(.system(size: resultFontSize, weight: .black, design: .rounded).monospacedDigit())
                     .foregroundStyle(
                         LinearGradient(
                             colors: [goldAccent, goldAccent.opacity(0.70)],
@@ -542,7 +545,7 @@ struct HorizonView: View {
                         UIPasteboard.general.string = shareString
                     } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -550,7 +553,7 @@ struct HorizonView: View {
                     .accessibilityLabel("Copy")
                     ShareLink(item: shareString) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)

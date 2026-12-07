@@ -275,9 +275,9 @@ struct QRCodeView: View {
                     } label: {
                         VStack(spacing: 4) {
                             Image(systemName: type.icon)
-                                .font(.system(size: 16, weight: .semibold))
+                                .font(.body.weight(.semibold))
                             Text(type.label)
-                                .font(.system(size: 9, weight: .semibold))
+                                .font(.caption2.weight(.semibold))
                         }
                         .foregroundStyle(qrType == type ? type.accentColor : Color.primary.opacity(0.38))
                         .frame(maxWidth: .infinity)
@@ -448,7 +448,7 @@ struct QRCodeView: View {
                 )
 
             Text(payload)
-                .font(.system(size: 11, design: .monospaced))
+                .font(.system(.caption2, design: .monospaced))
                 .foregroundStyle(Color.primary.opacity(0.50))
                 .lineLimit(2)
                 .truncationMode(.middle)
@@ -524,7 +524,7 @@ struct QRCodeView: View {
     private var emptyState: some View {
         HStack(spacing: 12) {
             Image(systemName: "qrcode")
-                .font(.system(size: 22, weight: .regular))
+                .font(.title2)
                 .foregroundStyle(Color.primary.opacity(0.30))
             Text("Fill in the fields above to generate a QR code")
                 .font(.subheadline)

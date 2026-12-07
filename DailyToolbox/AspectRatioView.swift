@@ -75,6 +75,9 @@ private func simplifyRatio(_ w: Double, _ h: Double) -> String {
 
 struct AspectRatioView: View {
 
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 42
+
     @State private var widthText  = ""
     @State private var heightText = ""
     @State private var lockAxis: LockAxis = .height
@@ -273,7 +276,7 @@ struct AspectRatioView: View {
             Spacer()
             Button(action: clearAll) {
                 Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.75))
             }
             .buttonStyle(.glass)
@@ -398,7 +401,7 @@ struct AspectRatioView: View {
                 Text(label).font(.caption.weight(.semibold)).foregroundStyle(accent.opacity(0.80))
                 if locked {
                     Image(systemName: "lock.fill")
-                        .font(.system(size: 8, weight: .semibold))
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(accent.opacity(0.65))
                 }
             }
@@ -430,12 +433,12 @@ struct AspectRatioView: View {
             // Big ratio display
             HStack(alignment: .center, spacing: 8) {
                 Text(ratioLabel)
-                    .font(.system(size: 42, weight: .bold, design: .rounded))
+                    .font(.system(size: resultFontSize, weight: .bold, design: .rounded))
                     .foregroundStyle(accent)
                 Spacer()
                 Button { UIPasteboard.general.string = copyText } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .macTooltip("Copy")
@@ -443,7 +446,7 @@ struct AspectRatioView: View {
                 .accessibilityLabel("Copy")
                 ShareLink(item: copyText) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.65))
                 }
                 .buttonStyle(.glass)

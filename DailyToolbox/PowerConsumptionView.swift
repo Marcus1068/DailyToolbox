@@ -89,9 +89,9 @@ private struct CostResultRow: View {
             let costStr = cost.formatted(.number.precision(.fractionLength(large ? 2 : 3))) + " €"
             HStack(spacing: 6) {
                 Text(costStr)
-                    .font(.system(size: large ? 28 : 18,
-                                  weight: .black,
-                                  design: .rounded).monospacedDigit())
+                    .font(.system(large ? .title : .title3,
+                                  design: .rounded,
+                                  weight: .black).monospacedDigit())
                     .foregroundStyle(
                         large
                             ? AnyShapeStyle(LinearGradient(
@@ -107,7 +107,7 @@ private struct CostResultRow: View {
                     UIPasteboard.general.string = costStr
                 } label: {
                     Image(systemName: "doc.on.doc")
-                        .font(.system(size: 11, weight: .semibold))
+                        .font(.caption2.weight(.semibold))
                         .foregroundStyle(Color.primary.opacity(0.45))
                 }
                 .macTooltip("Copy")
@@ -426,7 +426,7 @@ struct PowerConsumptionView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Color.primary.opacity(0.28))
-                        .font(.system(size: 18))
+                        .font(.body)
                 }
                 .accessibilityLabel("Clear")
                 .macTooltip("Clear")
@@ -484,7 +484,7 @@ struct PowerConsumptionView: View {
 
                             Button { deleteUserPreset(preset) } label: {
                                 Image(systemName: "xmark.circle.fill")
-                                    .font(.system(size: 13, weight: .semibold))
+                                    .font(.footnote.weight(.semibold))
                                     .foregroundStyle(Color.primary.opacity(0.55))
                                     .contentShape(Rectangle())
                             }
@@ -530,7 +530,7 @@ struct PowerConsumptionView: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(Color.primary)
                 Text("\(Int(watts))W")
-                    .font(.system(size: 9, weight: .medium).monospacedDigit())
+                    .font(.caption2.weight(.medium).monospacedDigit())
                     .foregroundStyle(Color.primary.opacity(0.45))
             }
         }
@@ -635,7 +635,7 @@ struct PowerConsumptionView: View {
             ShareLink(item: shareSummary(r)) {
                 HStack(spacing: 6) {
                     Image(systemName: "square.and.arrow.up")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.footnote.weight(.semibold))
                     Text("Share Summary")
                         .font(.caption.weight(.semibold))
                 }
@@ -700,7 +700,7 @@ struct PowerConsumptionView: View {
     private var resultsPlaceholder: some View {
         HStack(spacing: 12) {
             Image(systemName: "bolt.slash")
-                .font(.system(size: 22, weight: .medium))
+                .font(.title2.weight(.medium))
                 .foregroundStyle(Color.primary.opacity(0.22))
             Text("Fill in all three fields to see your power costs")
                 .font(.subheadline)

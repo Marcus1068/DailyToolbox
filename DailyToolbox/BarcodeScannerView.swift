@@ -507,7 +507,7 @@ struct BarcodeScannerView: View {
                     }
                 } label: {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 22))
+                        .font(.title2)
                         .foregroundStyle(Color.primary.opacity(0.40))
                 }
                 .macTooltip("Clear result")
@@ -551,7 +551,7 @@ struct BarcodeScannerView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Image(systemName: "clock.arrow.circlepath")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.subheadline.weight(.semibold))
                     .foregroundStyle(toolAccentLight)
                 Text("Scan History")
                     .font(.headline.weight(.bold))
@@ -645,7 +645,7 @@ struct BarcodeScannerView: View {
                         Spacer()
                         if !p.nutriScoreGrade.isEmpty {
                             Text("Nutri-Score \(p.nutriScoreGrade)")
-                                .font(.system(size: 11, weight: .bold))
+                                .font(.caption2.bold())
                                 .foregroundStyle(.white)
                                 .padding(.horizontal, 8).padding(.vertical, 3)
                                 .background(p.nutriScoreColor, in: Capsule())

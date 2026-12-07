@@ -381,7 +381,7 @@ struct ConvertNumbersView: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.characters)
                     .focused($focused, equals: base)
-                    .font(.system(size: 20, weight: .semibold, design: .monospaced))
+                    .font(.system(.title3, design: .monospaced, weight: .semibold))
                     .foregroundStyle(Color.primary)
                     .tint(adaptedAccent(for: base))
                     .onChange(of: text.wrappedValue) { _, newVal in

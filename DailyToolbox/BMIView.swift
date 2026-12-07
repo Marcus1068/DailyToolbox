@@ -109,6 +109,9 @@ private struct BodyResult {
 struct BMIView: View {
     @Environment(\.colorScheme) private var colorScheme
 
+    /// Size of the main result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var resultFontSize: CGFloat = 48
+
     private var coralAccent: Color { colorScheme == .dark ? Color(red: 0.95, green: 0.45, blue: 0.35) : Color(red: 0.82, green: 0.22, blue: 0.18) }
     private var salmonAccent: Color { colorScheme == .dark ? Color(red: 0.95, green: 0.60, blue: 0.25) : Color(red: 0.80, green: 0.42, blue: 0.08) }
     private var headerGradient: LinearGradient {
@@ -227,7 +230,7 @@ struct BMIView: View {
             }
             Spacer()
             Button(action: clearAll) {
-                Image(systemName: "arrow.counterclockwise").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.primary.opacity(0.75))
+                Image(systemName: "arrow.counterclockwise").font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.75))
             }
             .buttonStyle(.glass)
         }
@@ -299,7 +302,7 @@ struct BMIView: View {
             HStack(alignment: .center, spacing: 20) {
                 VStack(spacing: 4) {
                     Text("BMI").font(.caption.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.55))
-                    Text(res.bmiString).font(.system(size: 48, weight: .bold, design: .rounded)).foregroundStyle(res.category.color)
+                    Text(res.bmiString).font(.system(size: resultFontSize, weight: .bold, design: .rounded)).foregroundStyle(res.category.color)
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     Text(res.category.name).font(.title3.weight(.bold)).foregroundStyle(res.category.color)
@@ -312,7 +315,7 @@ struct BMIView: View {
                         UIPasteboard.general.string = shareString
                     } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -320,7 +323,7 @@ struct BMIView: View {
                     .accessibilityLabel("Copy")
                     ShareLink(item: shareString) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)
@@ -382,9 +385,9 @@ struct BMIView: View {
                         } label: {
                             VStack(spacing: 4) {
                                 Image(systemName: level.icon)
-                                    .font(.system(size: 16, weight: .semibold))
+                                    .font(.body.weight(.semibold))
                                 Text(level.localizedKey)
-                                    .font(.system(size: 10, weight: .semibold))
+                                    .font(.caption2.weight(.semibold))
                                     .multilineTextAlignment(.center)
                                     .lineLimit(2)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -404,7 +407,7 @@ struct BMIView: View {
 
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(String(format: "%.0f", tdee))
-                    .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(salmonAccent)
                 Text("kcal/day")
                     .font(.subheadline.weight(.semibold))
@@ -432,7 +435,7 @@ struct BMIView: View {
             Text("Basal Metabolic Rate").font(.subheadline.weight(.bold)).foregroundStyle(coralAccent)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(String(format: "%.0f", res.bmr))
-                    .font(.system(size: 36, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(salmonAccent)
                 Text("kcal/day").font(.subheadline.weight(.semibold)).foregroundStyle(Color.primary.opacity(0.55))
             }

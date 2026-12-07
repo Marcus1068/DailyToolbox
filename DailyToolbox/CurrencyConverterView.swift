@@ -151,6 +151,8 @@ struct CurrencyConverterView: View {
     @FocusState private var amountFocused: Bool
 
     @Environment(\.colorScheme) private var colorScheme
+    /// Size of the amount and the result; grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .largeTitle) private var amountFontSize: CGFloat = 44
 
     private var purpleAccent: Color { colorScheme == .dark ? Color(red: 0.68, green: 0.56, blue: 1.0) : Color(red: 0.42, green: 0.18, blue: 0.88) }
     private var purpleAccent2: Color { colorScheme == .dark ? Color(red: 0.90, green: 0.70, blue: 1.0) : Color(red: 0.55, green: 0.28, blue: 0.95) }
@@ -504,7 +506,7 @@ struct CurrencyConverterView: View {
                 TextField(DecimalInput.displayString("0.00"), text: $amountText)
                     .keyboardType(.decimalPad)
                     .focused($amountFocused)
-                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: amountFontSize, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(Color.primary)
                     .tint(purpleAccent)
                     .onChange(of: amountText) { _, val in
@@ -564,7 +566,7 @@ struct CurrencyConverterView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(accentColor.opacity(0.80))
                 Text(code)
-                    .font(.system(size: 28, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(.title, design: .rounded, weight: .bold).monospacedDigit())
                     .foregroundStyle(Color.primary)
                 Image(systemName: "chevron.down")
                     .font(.caption.weight(.bold))
@@ -584,7 +586,7 @@ struct CurrencyConverterView: View {
             }
         } label: {
             Image(systemName: "arrow.left.arrow.right")
-                .font(.system(size: 18, weight: .bold))
+                .font(.body.bold())
                 .foregroundStyle(Color.primary.opacity(0.85))
                 .rotationEffect(.degrees(swapRotation))
                 .frame(width: 48, height: 48)
@@ -613,7 +615,7 @@ struct CurrencyConverterView: View {
                         UIPasteboard.general.string = resultShareText
                     } label: {
                         Image(systemName: "doc.on.doc")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .macTooltip("Copy")
@@ -622,7 +624,7 @@ struct CurrencyConverterView: View {
 
                     ShareLink(item: resultShareText) {
                         Image(systemName: "square.and.arrow.up")
-                            .font(.system(size: 13, weight: .semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(Color.primary.opacity(0.65))
                     }
                     .buttonStyle(.glass)
@@ -631,7 +633,7 @@ struct CurrencyConverterView: View {
 
             HStack(alignment: .firstTextBaseline, spacing: 10) {
                 Text(resultFormatted)
-                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: amountFontSize, weight: .bold, design: .rounded).monospacedDigit())
                     .foregroundStyle(
                         resultGradient
                     )
