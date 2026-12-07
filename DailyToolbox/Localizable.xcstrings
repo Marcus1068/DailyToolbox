@@ -10475,6 +10475,12 @@
             "value" : "Heute"
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -11214,6 +11220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "in %lld Tagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in %lld days"
           }
         },
         "es" : {
@@ -12032,6 +12044,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Läuft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running"
           }
         },
         "es" : {
@@ -14260,6 +14278,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "morgen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tomorrow"
           }
         },
         "es" : {
@@ -21918,6 +21942,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "vor %lld Tagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days ago"
           }
         },
         "es" : {

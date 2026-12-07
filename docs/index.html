@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DailyToolbox — 32 everyday tools for iPhone, iPad and Mac</title>
+<meta name="description" content="32 everyday calculators, converters and helpers in one app for iPhone, iPad and Mac. No account, no ads, no tracking.">
+<meta property="og:title" content="DailyToolbox">
+<meta property="og:description" content="32 everyday calculators, converters and helpers in one app for iPhone, iPad and Mac.">
+<meta property="og:image" content="https://marcus1068.github.io/DailyToolbox/img/ipad-en-01-currency.jpg">
+<meta name="theme-color" content="#1b1550">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root {
+    --bg: #120f3a;
+    --bg2: #2a1a6e;
+    --card: rgba(255,255,255,.07);
+    --card-border: rgba(255,255,255,.12);
+    --text: #f3f1ff;
+    --muted: #b8b3e0;
+    --accent: #f5c842;
+    --accent2: #8f7bff;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(1200px 700px at 80% -10%, #5b2bbf 0%, transparent 60%),
+                radial-gradient(900px 600px at -10% 30%, #23308f 0%, transparent 60%),
+                linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, #0b0a24 100%);
+    background-attachment: fixed;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    background: rgba(18,15,58,.55);
+    border-bottom: 1px solid var(--card-border);
+  }
+  nav .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+  nav .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  nav .links { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  nav .links a:hover { color: var(--text); }
+  .lang { display: flex; border: 1px solid var(--card-border); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    background: none; border: 0; color: var(--muted); padding: 5px 11px; font: inherit; font-size: .85rem; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--accent2); color: #fff; }
+
+  header.hero { padding: 80px 0 40px; text-align: center; }
+  .hero img.icon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 20px 60px rgba(120,80,255,.45); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 24px 0 8px; letter-spacing: -.02em;
+    background: linear-gradient(90deg, #fff 0%, #c9bfff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.tag { font-size: clamp(1.1rem, 2.2vw, 1.4rem); color: var(--muted); max-width: 680px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
+    text-decoration: none; font-weight: 600; border: 1px solid var(--card-border);
+  }
+  .btn.primary { background: var(--accent); color: #1b1550; border-color: transparent; }
+  .btn.ghost { background: var(--card); color: var(--text); }
+  .pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .pill { font-size: .85rem; color: var(--muted); background: var(--card); border: 1px solid var(--card-border); padding: 6px 13px; border-radius: 999px; }
+
+  .shots {
+    display: flex; gap: 22px; overflow-x: auto; padding: 30px 24px 40px; scroll-snap-type: x mandatory;
+    justify-content: safe center; scrollbar-width: thin;
+  }
+  .shots img {
+    height: min(560px, 70vh); border-radius: 34px; scroll-snap-align: center; flex: none;
+    box-shadow: 0 25px 60px rgba(0,0,0,.45); border: 1px solid var(--card-border);
+  }
+
+  section { padding: 60px 0; }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); margin: 0 0 10px; letter-spacing: -.01em; }
+  p.lead { color: var(--muted); margin: 0 0 34px; max-width: 700px; font-size: 1.1rem; }
+
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 10px; font-size: 1.1rem; display: flex; align-items: center; gap: 9px; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .card li { margin: 3px 0; }
+  .card p { margin: 0; color: var(--muted); }
+  .emoji { font-size: 1.35rem; }
+
+  .ipad img { width: 100%; border-radius: 26px; border: 1px solid var(--card-border); box-shadow: 0 30px 80px rgba(0,0,0,.5); display: block; }
+  .ipad-row { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin-top: 18px; }
+  .ipad-row img { border-radius: 16px; }
+  @media (max-width: 700px) { .ipad-row { grid-template-columns: 1fr; } nav .links a.hide-sm { display: none; } }
+
+  .privacy { text-align: center; }
+  .privacy .card { max-width: 760px; margin: 0 auto; padding: 34px; }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: .9rem; text-align: center; border-top: 1px solid var(--card-border); }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.png" alt="">DailyToolbox</a>
+    <div class="links">
+      <a href="#tools" class="hide-sm" data-i18n="navTools">Tools</a>
+      <a href="#features" class="hide-sm" data-i18n="navFeatures">Features</a>
+      <a href="#privacy" class="hide-sm" data-i18n="navPrivacy">Privacy</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="img/icon.png" alt="DailyToolbox app icon">
+    <h1>DailyToolbox</h1>
+    <p class="tag" data-i18n="tagline">32 everyday calculators, converters and helpers in one beautiful app — for iPhone, iPad and Mac.</p>
+    <div class="cta">
+      <!-- TODO: replace with the App Store link and the official "Download on the App Store" badge once the app is live -->
+      <a class="btn primary" href="https://github.com/Marcus1068/DailyToolbox" data-i18n="ctaStore">Coming soon to the App Store</a>
+      <a class="btn ghost" href="https://github.com/Marcus1068/DailyToolbox" data-i18n="ctaGithub">View on GitHub</a>
+    </div>
+    <div class="pills">
+      <span class="pill">iOS 26 · iPadOS 26 · macOS 26</span>
+      <span class="pill" data-i18n="pillGlass">Liquid Glass design</span>
+      <span class="pill" data-i18n="pillPrivacy">No ads · No tracking</span>
+      <span class="pill" data-i18n="pillLang">6 languages</span>
+    </div>
+  </div>
+</header>
+
+<div class="shots" id="iphone-shots">
+  <img data-shot="iphone-{lang}-01-home.jpg" alt="Home screen">
+  <img data-shot="iphone-{lang}-02-currency.jpg" alt="Currency converter">
+  <img data-shot="iphone-{lang}-03-holidays.jpg" alt="Public holidays">
+  <img data-shot="iphone-{lang}-04-periodic-table.jpg" alt="Periodic table">
+  <img data-shot="iphone-{lang}-05-qrcode.jpg" alt="QR code generator">
+  <img data-shot="iphone-{lang}-06-unit-converter.jpg" alt="Unit converter">
+</div>
+
+<section id="tools">
+  <div class="wrap">
+    <h2 data-i18n="toolsTitle">Everything you reach for, every day</h2>
+    <p class="lead" data-i18n="toolsLead">From currency rates to the periodic table — one app instead of a folder full of single-purpose apps.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="emoji">🔢</span><span data-i18n="catNumbers">Numbers</span></h3>
+        <ul data-list="numbers"></ul>
+      </div>
+      <div class="card">
+        <h3><span class="emoji">🔄</span><span data-i18n="catConversions">Conversions</span></h3>
+        <ul data-list="conversions"></ul>
+      </div>
+      <div class="card">
+        <h3><span class="emoji">⚛️</span><span data-i18n="catScience">Science</span></h3>
+        <ul data-list="science"></ul>
+      </div>
+      <div class="card">
+        <h3><span class="emoji">🗓️</span><span data-i18n="catEveryday">Everyday</span></h3>
+        <ul data-list="everyday"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ipad">
+  <div class="wrap">
+    <h2 data-i18n="ipadTitle">Made for the big screen, too</h2>
+    <p class="lead" data-i18n="ipadLead">On iPad and Mac, DailyToolbox uses a sidebar so your favorite tools are always one click away.</p>
+    <img data-shot="ipad-{lang}-01-currency.jpg" alt="DailyToolbox on iPad">
+    <div class="ipad-row">
+      <img data-shot="ipad-{lang}-02-holidays.jpg" alt="Holidays on iPad">
+      <img data-shot="ipad-{lang}-03-qrcode.jpg" alt="QR code on iPad">
+      <img data-shot="ipad-{lang}-04-periodic-table.jpg" alt="Periodic table on iPad">
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-i18n="featTitle">Thoughtful details</h2>
+    <p class="lead" data-i18n="featLead">Small things that make a toolbox feel like yours.</p>
+    <div class="grid" data-features></div>
+  </div>
+</section>
+
+<section id="privacy" class="privacy">
+  <div class="wrap">
+    <div class="card">
+      <div class="emoji" style="font-size:2.4rem">🔒</div>
+      <h2 data-i18n="privTitle">Your data stays yours</h2>
+      <p data-i18n="privText">No account, no analytics, no ads. Calculations happen on your device; a few settings sync through your own iCloud. Permissions are requested only when you use the feature that needs them.</p>
+      <p style="margin-top:18px"><a href="https://github.com/Marcus1068/DailyToolbox/blob/master/PRIVACY.md" data-i18n="privLink">Read the privacy policy →</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2020–2026 Marcus Deuß · <a href="https://github.com/Marcus1068/DailyToolbox">GitHub</a> ·
+      <a href="https://github.com/Marcus1068/DailyToolbox/blob/master/PRIVACY.md" data-i18n="footPrivacy">Privacy Policy</a> ·
+      <a href="https://github.com/Marcus1068/DailyToolbox/issues" data-i18n="footSupport">Support</a></p>
+    <p data-i18n="footApple">Apple, iPhone, iPad and Mac are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  en: {
+    navTools: "Tools", navFeatures: "Features", navPrivacy: "Privacy",
+    tagline: "32 everyday calculators, converters and helpers in one beautiful app — for iPhone, iPad and Mac.",
+    ctaStore: "Coming soon to the App Store", ctaGithub: "View on GitHub",
+    pillGlass: "Liquid Glass design", pillPrivacy: "No ads · No tracking", pillLang: "6 languages",
+    toolsTitle: "Everything you reach for, every day",
+    toolsLead: "From currency rates to the periodic table — one app instead of a folder full of single-purpose apps.",
+    catNumbers: "Numbers", catConversions: "Conversions", catScience: "Science", catEveryday: "Everyday",
+    ipadTitle: "Made for the big screen, too",
+    ipadLead: "On iPad and Mac, DailyToolbox uses a sidebar so your favorite tools are always one click away.",
+    featTitle: "Thoughtful details", featLead: "Small things that make a toolbox feel like yours.",
+    privTitle: "Your data stays yours",
+    privText: "No account, no analytics, no ads. Calculations happen on your device; a few settings sync through your own iCloud. Permissions are requested only when you use the feature that needs them.",
+    privLink: "Read the privacy policy →",
+    footPrivacy: "Privacy Policy", footSupport: "Support",
+    footApple: "Apple, iPhone, iPad and Mac are trademarks of Apple Inc.",
+    lists: {
+      numbers: ["Percentage", "Currency (ECB rates)", "Number bases", "Interest rate", "Roman numerals", "Loan calculator", "BMI calculator", "Statistics"],
+      conversions: ["Temperature", "Unit converter", "Power & electricity cost", "Translation (LEO)", "Color picker", "Area & volume", "Aspect ratio"],
+      science: ["Moon phase", "Resistor color code", "Ohm's law", "Periodic table"],
+      everyday: ["Public holidays (DE · AT · CH · FR · IT · DK)", "Fuel cost", "Randomizer", "Tip splitter", "QR code generator", "Barcode scanner", "Date calculator", "Horizon distance", "Sunrise & sunset", "Wind chill", "Benchmark"]
+    },
+    features: [
+      ["⭐", "Favorites", "Pin the tools you use most to the top."],
+      ["🔍", "Instant search", "Find any of the 32 tools in a keystroke."],
+      ["🌗", "Light, Dark or System", "Pick the look that suits you."],
+      ["🌍", "6 languages", "English, German, French, Italian, Spanish and Danish."],
+      ["☁️", "iCloud sync", "Settings like your electricity price follow you across devices."],
+      ["💻", "Native on Mac", "Runs on macOS with a full menu bar."],
+      ["🧠", "Remembers your inputs", "Currency, QR content, holiday region and more stay put."],
+      ["📅", "Calendar export", "Send public holidays and dates straight to your calendar."]
+    ]
+  },
+  de: {
+    navTools: "Tools", navFeatures: "Funktionen", navPrivacy: "Datenschutz",
+    tagline: "32 Rechner, Umrechner und Helfer für jeden Tag in einer schönen App — für iPhone, iPad und Mac.",
+    ctaStore: "Bald im App Store", ctaGithub: "Auf GitHub ansehen",
+    pillGlass: "Liquid-Glass-Design", pillPrivacy: "Keine Werbung · Kein Tracking", pillLang: "6 Sprachen",
+    toolsTitle: "Alles, was du täglich brauchst",
+    toolsLead: "Von Wechselkursen bis zum Periodensystem — eine App statt eines Ordners voller Einzweck-Apps.",
+    catNumbers: "Zahlen", catConversions: "Umrechnen", catScience: "Wissenschaft", catEveryday: "Alltag",
+    ipadTitle: "Gemacht für große Bildschirme",
+    ipadLead: "Auf iPad und Mac zeigt DailyToolbox eine Seitenleiste — deine Lieblingstools sind immer nur einen Klick entfernt.",
+    featTitle: "Durchdachte Details", featLead: "Kleinigkeiten, die die Toolbox zu deiner machen.",
+    privTitle: "Deine Daten bleiben deine",
+    privText: "Kein Konto, keine Analyse, keine Werbung. Berechnungen laufen auf deinem Gerät; einige Einstellungen werden über dein eigenes iCloud synchronisiert. Berechtigungen werden erst abgefragt, wenn du die Funktion nutzt.",
+    privLink: "Datenschutzerklärung lesen →",
+    footPrivacy: "Datenschutz", footSupport: "Support",
+    footApple: "Apple, iPhone, iPad und Mac sind Marken der Apple Inc.",
+    lists: {
+      numbers: ["Prozentrechnung", "Währung (EZB-Kurse)", "Zahlensysteme", "Zinsrechner", "Römische Zahlen", "Kreditrechner", "BMI-Rechner", "Statistik"],
+      conversions: ["Temperatur", "Einheitenrechner", "Leistung & Stromkosten", "Übersetzung (LEO)", "Farbwähler", "Fläche & Volumen", "Seitenverhältnis"],
+      science: ["Mondphase", "Widerstandsfarbcode", "Ohmsches Gesetz", "Periodensystem"],
+      everyday: ["Feiertage (DE · AT · CH · FR · IT · DK)", "Kraftstoffkosten", "Zufallsgenerator", "Trinkgeld teilen", "QR-Code-Generator", "Barcode-Scanner", "Datumsrechner", "Horizontweite", "Sonnenauf- & -untergang", "Windchill", "Benchmark"]
+    },
+    features: [
+      ["⭐", "Favoriten", "Die meistgenutzten Tools ganz oben anheften."],
+      ["🔍", "Sofortsuche", "Jedes der 32 Tools mit einem Tastendruck finden."],
+      ["🌗", "Hell, Dunkel oder System", "Wähle das Aussehen, das dir gefällt."],
+      ["🌍", "6 Sprachen", "Deutsch, Englisch, Französisch, Italienisch, Spanisch und Dänisch."],
+      ["☁️", "iCloud-Sync", "Einstellungen wie dein Strompreis sind auf allen Geräten gleich."],
+      ["💻", "Nativ auf dem Mac", "Läuft unter macOS mit vollständiger Menüleiste."],
+      ["🧠", "Merkt sich deine Eingaben", "Währung, QR-Inhalt, Feiertagsregion und mehr bleiben erhalten."],
+      ["📅", "Kalender-Export", "Feiertage und Termine direkt in deinen Kalender übernehmen."]
+    ]
+  }
+};
+
+function setLang(lang) {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  document.querySelectorAll("[data-shot]").forEach(img => { img.src = "img/" + img.dataset.shot.replace("{lang}", lang); });
+  document.querySelectorAll("[data-list]").forEach(ul => {
+    ul.replaceChildren(...t.lists[ul.dataset.list].map(name => Object.assign(document.createElement("li"), { textContent: name })));
+  });
+  const feat = document.querySelector("[data-features]");
+  feat.replaceChildren(...t.features.map(([icon, title, text]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const h = document.createElement("h3");
+    h.append(Object.assign(document.createElement("span"), { className: "emoji", textContent: icon }), title);
+    card.append(h, Object.assign(document.createElement("p"), { textContent: text }));
+    return card;
+  }));
+  document.querySelectorAll("[data-set-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+
+document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
+let initial = "en";
+try { initial = localStorage.getItem("lang") || ((navigator.language || "en").toLowerCase().startsWith("de") ? "de" : "en"); } catch (e) {}
+setLang(initial);
+</script>
+</body>
+</html>
