@@ -102,7 +102,7 @@ Open `DailyToolbox.xcodeproj` in Xcode and run the **DailyToolbox** scheme (Engl
 
 ## Versioning & releases
 
-The app shows its version and build exactly as set in Xcode (`MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`), e.g. `v3.0.0 (89)`.
+The About screen shows the version and build exactly as set in Xcode (`MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`), e.g. `Version 3.1.0 (91)`.
 
 - Versions use `MAJOR.MINOR.PATCH` (3.0.1 for fixes, 3.1.0 for new features). Each version must be higher than the last.
 - The build number only ever goes up by one.

@@ -290,27 +290,14 @@ struct HomeView: View {
     }
 
     private var appHeader: some View {
-        let version = Bundle.main.appVersionWithBuild
-        let title = Text("DailyToolbox")
-            .font(.system(size: 36, weight: .bold, design: .rounded))
-            .foregroundStyle(titleGradient)
-            .shadow(color: titleShadowColor, radius: 12)
-            .lineLimit(1)
-        let versionLabel = Text("v\(version)")
-            .font(.system(size: 18, weight: .semibold, design: .rounded))
-            .foregroundStyle(Color.primary.opacity(0.40))
-        return VStack(alignment: .leading, spacing: 4) {
-            // Version next to the title when it fits, below it in a narrow column.
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .lastTextBaseline, spacing: 8) {
-                    title
-                    versionLabel
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    title.minimumScaleFactor(0.7)
-                    versionLabel
-                }
-            }
+        // The version is shown in the About screen only.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("DailyToolbox")
+                .font(.system(size: 36, weight: .bold, design: .rounded))
+                .foregroundStyle(titleGradient)
+                .shadow(color: titleShadowColor, radius: 12)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
 
             let toolCount = ToolSection.catalogue.flatMap(\.items).count
             Text("\(toolCount) built-in tools")
