@@ -25,15 +25,14 @@ import SwiftUI
 
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
-
-    // iPad/Mac: pre-select first tool so detail column is never empty
-    @State private var selectedItem: ToolItem? = ToolSection.catalogue.first?.items.first
-    // iPhone: explicit path so Button taps push onto the stack
-    @State private var navPath = NavigationPath()
-    // Mac/iPad: both columns visible by default
+    // Wide windows pre-select the first tool so the detail column is never empty.
+    @State private var navigation = ToolNavigation(initialItem: ToolSection.catalogue.first?.items.first)
+    // Wide windows show both columns by default.
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
-    /// True on Mac Catalyst (regardless of reported size class) and on iPad.
+    /// Split view on Mac Catalyst (regardless of reported size class) and in
+    /// wide windows; a stack in narrow ones. The size class changes while the
+    /// app runs, e.g. when an iPhone Duo is folded or unfolded.
     private var useSplitView: Bool {
         #if targetEnvironment(macCatalyst)
         return true
@@ -43,26 +42,26 @@ struct ContentView: View {
     }
 
     var body: some View {
+        // Both layouts read the open tool from `navigation`, so it stays open
+        // when the window switches between them.
         if useSplitView {
-            // ── iPad / Mac Catalyst ──────────────────────────────────
-            // Button in ToolCard sets selectedItem; detail column
-            // re-renders immediately — no cross-column link magic needed.
+            // ── Wide: iPad, Mac, unfolded iPhone Duo ─────────────────
             NavigationSplitView(columnVisibility: $columnVisibility) {
-                HomeView { item in selectedItem = item }
+                HomeView { item in navigation.select(item) }
+                    .navigationSplitViewColumnWidth(min: 340, ideal: 370, max: 420)
             } detail: {
-                if let item = selectedItem {
+                if let item = navigation.selectedItem {
                     toolDetailView(for: item)
+                        .readableContentWidth()
                 } else {
                     ToolPlaceholder()
                 }
             }
             .navigationSplitViewStyle(.balanced)
         } else {
-            // ── iPhone ───────────────────────────────────────────────
-            // Button in ToolCard appends to navPath; NavigationStack
-            // resolves the destination in the same navigation context.
-            NavigationStack(path: $navPath) {
-                HomeView { item in navPath.append(item) }
+            // ── Narrow: iPhone, folded iPhone Duo ────────────────────
+            NavigationStack(path: $navigation.compactPath) {
+                HomeView { item in navigation.select(item) }
                     .navigationDestination(for: ToolItem.self) { item in
                         toolDetailView(for: item)
                     }

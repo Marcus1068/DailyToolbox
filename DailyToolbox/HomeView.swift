@@ -136,7 +136,8 @@ struct HomeView: View {
 
     let onSelect: (ToolItem) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 150, maximum: 200), spacing: 14)]
+    // Two columns already fit in the split view's sidebar (min. 340 pt) and on every iPhone.
+    private let columns = [GridItem(.adaptive(minimum: 140, maximum: 200), spacing: 14)]
     @State private var showAbout = false
     @State private var searchText = ""
     @Environment(\.colorScheme) private var colorScheme
@@ -290,16 +291,25 @@ struct HomeView: View {
 
     private var appHeader: some View {
         let version = Bundle.main.appVersionWithBuild
+        let title = Text("DailyToolbox")
+            .font(.system(size: 36, weight: .bold, design: .rounded))
+            .foregroundStyle(titleGradient)
+            .shadow(color: titleShadowColor, radius: 12)
+            .lineLimit(1)
+        let versionLabel = Text("v\(version)")
+            .font(.system(size: 18, weight: .semibold, design: .rounded))
+            .foregroundStyle(Color.primary.opacity(0.40))
         return VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .lastTextBaseline, spacing: 8) {
-                Text("DailyToolbox")
-                    .font(.system(size: 36, weight: .bold, design: .rounded))
-                    .foregroundStyle(titleGradient)
-                    .shadow(color: titleShadowColor, radius: 12)
-
-                Text("v\(version)")
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Color.primary.opacity(0.40))
+            // Version next to the title when it fits, below it in a narrow column.
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .lastTextBaseline, spacing: 8) {
+                    title
+                    versionLabel
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    title.minimumScaleFactor(0.7)
+                    versionLabel
+                }
             }
 
             let toolCount = ToolSection.catalogue.flatMap(\.items).count
