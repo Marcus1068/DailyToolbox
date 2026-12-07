@@ -47,12 +47,12 @@ Kein Konto. Keine Werbung. Kein Tracking.
 **Neuerungen in dieser Version** · 541 Zeichen
 
 ```text
-• Echte Mac-App: Menüleiste, Tastenkürzel (⌘1–⌘9 für Favoriten, ⌘F für die Suche), Seitenleiste und mehrere Fenster
-• iPhone Duo: Das geöffnete Werkzeug bleibt offen, wenn du das iPhone auf- oder zuklappst
-• Neuer Einstellungen-Bildschirm für die Darstellung
-• Die ganze App folgt deiner eingestellten Textgröße
-• Support und Datenschutzerklärung direkt unter „Info“
-• Korrekturen: Dezimaltrennzeichen im Währungsrechner, jährliche Stromkosten jetzt mit 365 Tagen, „Einstellungen öffnen“ funktioniert überall, zuverlässigerer Barcode-Scanner
+- Echte Mac-App: Menüleiste, Tastenkürzel (⌘1–⌘9 für Favoriten, ⌘F für die Suche), Seitenleiste und mehrere Fenster
+- iPhone Duo: Das geöffnete Werkzeug bleibt offen, wenn du das iPhone auf- oder zuklappst
+- Neuer Einstellungen-Bildschirm für die Darstellung
+- Die ganze App folgt deiner eingestellten Textgröße
+- Support und Datenschutzerklärung direkt unter „Info“
+- Korrekturen: Dezimaltrennzeichen im Währungsrechner, jährliche Stromkosten jetzt mit 365 Tagen, „Einstellungen öffnen“ funktioniert überall, zuverlässigerer Barcode-Scanner
 ```
 
 ## English (en)
@@ -100,12 +100,12 @@ No account. No ads. No tracking.
 **Neuerungen in dieser Version** · 450 Zeichen
 
 ```text
-• A real Mac app: menu bar, keyboard shortcuts (⌘1–⌘9 for favorites, ⌘F to search), sidebar and multiple windows
-• iPhone Duo: the open tool stays open when you fold or unfold
-• New Settings screen for appearance
-• The whole app follows your text size
-• Support and privacy policy right in About
-• Fixes: decimal separator in the currency converter, yearly power cost now uses 365 days, "Open Settings" works everywhere, more reliable barcode scanner
+- A real Mac app: menu bar, keyboard shortcuts (⌘1–⌘9 for favorites, ⌘F to search), sidebar and multiple windows
+- iPhone Duo: the open tool stays open when you fold or unfold
+- New Settings screen for appearance
+- The whole app follows your text size
+- Support and privacy policy right in About
+- Fixes: decimal separator in the currency converter, yearly power cost now uses 365 days, "Open Settings" works everywhere, more reliable barcode scanner
 ```
 
 ## Dansk (da)
@@ -153,12 +153,12 @@ Ingen konto. Ingen reklamer. Ingen sporing.
 **Neuerungen in dieser Version** · 489 Zeichen
 
 ```text
-• Rigtig Mac-app: menulinje, tastaturgenveje (⌘1–⌘9 til favoritter, ⌘F til søgning), sidebjælke og flere vinduer
-• iPhone Duo: det åbne værktøj forbliver åbent, når du folder telefonen ud eller sammen
-• Ny skærm med indstillinger for udseende
-• Hele appen følger din tekststørrelse
-• Support og privatlivspolitik direkte under Om
-• Rettelser: decimaltegn i valutaomregneren, årlige strømudgifter beregnes nu med 365 dage, "Åbn indstillinger" virker overalt, mere pålidelig stregkodescanner
+- Rigtig Mac-app: menulinje, tastaturgenveje (⌘1–⌘9 til favoritter, ⌘F til søgning), sidebjælke og flere vinduer
+- iPhone Duo: det åbne værktøj forbliver åbent, når du folder telefonen ud eller sammen
+- Ny skærm med indstillinger for udseende
+- Hele appen følger din tekststørrelse
+- Support og privatlivspolitik direkte under Om
+- Rettelser: decimaltegn i valutaomregneren, årlige strømudgifter beregnes nu med 365 dage, "Åbn indstillinger" virker overalt, mere pålidelig stregkodescanner
 ```
 
 ## Español (es)
@@ -206,12 +206,12 @@ Sin cuenta. Sin anuncios. Sin seguimiento.
 **Neuerungen in dieser Version** · 564 Zeichen
 
 ```text
-• Una app real para Mac: barra de menús, atajos de teclado (⌘1–⌘9 para favoritos, ⌘F para buscar), barra lateral y varias ventanas
-• iPhone Duo: la herramienta abierta sigue abierta al plegar o desplegar el iPhone
-• Nueva pantalla de Ajustes para la apariencia
-• Toda la app respeta el tamaño de texto que hayas elegido
-• Soporte y política de privacidad en «Acerca de»
-• Correcciones: separador decimal en el conversor de divisas, el coste anual de electricidad usa ahora 365 días, «Abrir Ajustes» funciona en todas partes, escáner de códigos de barras más fiable
+- Una app real para Mac: barra de menús, atajos de teclado (⌘1–⌘9 para favoritos, ⌘F para buscar), barra lateral y varias ventanas
+- iPhone Duo: la herramienta abierta sigue abierta al plegar o desplegar el iPhone
+- Nueva pantalla de Ajustes para la apariencia
+- Toda la app respeta el tamaño de texto que hayas elegido
+- Soporte y política de privacidad en «Acerca de»
+- Correcciones: separador decimal en el conversor de divisas, el coste anual de electricidad usa ahora 365 días, «Abrir Ajustes» funciona en todas partes, escáner de códigos de barras más fiable
 ```
 
 ## Français (fr)
@@ -259,12 +259,12 @@ Pas de compte. Pas de pub. Pas de pistage.
 **Neuerungen in dieser Version** · 565 Zeichen
 
 ```text
-• Une vraie app Mac : barre des menus, raccourcis clavier (⌘1–⌘9 pour les favoris, ⌘F pour chercher), barre latérale et plusieurs fenêtres
-• iPhone Duo : l’outil ouvert reste ouvert quand vous pliez ou dépliez l’iPhone
-• Nouvel écran Réglages pour l’apparence
-• Toute l’app suit la taille du texte choisie
-• Assistance et politique de confidentialité dans « À propos »
-• Corrections : séparateur décimal dans le convertisseur de devises, coût annuel de l’électricité calculé sur 365 jours, « Ouvrir Réglages » fonctionne partout, lecteur de codes-barres plus fiable
+- Une vraie app Mac : barre des menus, raccourcis clavier (⌘1–⌘9 pour les favoris, ⌘F pour chercher), barre latérale et plusieurs fenêtres
+- iPhone Duo : l’outil ouvert reste ouvert quand vous pliez ou dépliez l’iPhone
+- Nouvel écran Réglages pour l’apparence
+- Toute l’app suit la taille du texte choisie
+- Assistance et politique de confidentialité dans « À propos »
+- Corrections : séparateur décimal dans le convertisseur de devises, coût annuel de l’électricité calculé sur 365 jours, « Ouvrir Réglages » fonctionne partout, lecteur de codes-barres plus fiable
 ```
 
 ## Italiano (it)
@@ -312,10 +312,10 @@ Nessun account. Nessuna pubblicità. Nessun tracciamento.
 **Neuerungen in dieser Version** · 545 Zeichen
 
 ```text
-• Una vera app per Mac: barra dei menu, scorciatoie da tastiera (⌘1–⌘9 per i preferiti, ⌘F per cercare), barra laterale e più finestre
-• iPhone Duo: lo strumento aperto resta aperto quando pieghi o apri l’iPhone
-• Nuova schermata Impostazioni per l’aspetto
-• Tutta l’app segue la dimensione del testo scelta
-• Supporto e informativa sulla privacy in «Info»
-• Correzioni: separatore decimale nel convertitore di valute, costo annuo dell’elettricità ora su 365 giorni, «Apri Impostazioni» funziona ovunque, lettore di codici a barre più affidabile
+- Una vera app per Mac: barra dei menu, scorciatoie da tastiera (⌘1–⌘9 per i preferiti, ⌘F per cercare), barra laterale e più finestre
+- iPhone Duo: lo strumento aperto resta aperto quando pieghi o apri l’iPhone
+- Nuova schermata Impostazioni per l’aspetto
+- Tutta l’app segue la dimensione del testo scelta
+- Supporto e informativa sulla privacy in «Info»
+- Correzioni: separatore decimale nel convertitore di valute, costo annuo dell’elettricità ora su 365 giorni, «Apri Impostazioni» funziona ovunque, lettore di codici a barre più affidabile
 ```
