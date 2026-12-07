@@ -366,7 +366,6 @@ private struct SunEventRow: View {
     let label: LocalizedStringKey
     let time: Date?
     let accent: Color
-    let formatter: DateFormatter
 
     var body: some View {
         HStack(spacing: 14) {
@@ -383,7 +382,7 @@ private struct SunEventRow: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.55))
                 if let t = time {
-                    Text(formatter.string(from: t))
+                    Text(t.formatted(date: .omitted, time: .shortened))
                         .font(.system(.title3, design: .rounded).weight(.bold).monospacedDigit())
                         .foregroundStyle(Color.primary)
                         .contentTransition(.numericText())
@@ -467,7 +466,7 @@ struct SunriseView: View {
         guard let t = solarTimes,
               let rise = t.sunrise,
               let set  = t.sunset else { return nil }
-        return "Sunrise: \(timeFormatter.string(from: rise)) · Sunset: \(timeFormatter.string(from: set)) · Day length: \(dayLengthText)"
+        return "Sunrise: \(rise.formatted(date: .omitted, time: .shortened)) · Sunset: \(set.formatted(date: .omitted, time: .shortened)) · Day length: \(dayLengthText)"
     }
 
     private var nextEventText: String? {
@@ -493,12 +492,6 @@ struct SunriseView: View {
             : String(format: NSLocalizedString("%dm", comment: ""), m)
         return "\(name) \(NSLocalizedString("in", comment: "")) \(timeStr)"
     }
-
-    private let timeFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.timeStyle = .short
-        return f
-    }()
 
     // MARK: Body
 
@@ -673,7 +666,7 @@ struct SunriseView: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(Color.primary.opacity(0.50))
                 if let t = time {
-                    Text(timeFormatter.string(from: t))
+                    Text(t.formatted(date: .omitted, time: .shortened))
                         .font(.system(.subheadline, design: .rounded).weight(.bold).monospacedDigit())
                         .foregroundStyle(Color.primary)
                 } else if let txt = displayText {
@@ -752,7 +745,7 @@ struct SunriseView: View {
     @ViewBuilder
     private func timeText(_ date: Date?) -> some View {
         if let d = date {
-            Text(timeFormatter.string(from: d))
+            Text(d.formatted(date: .omitted, time: .shortened))
                 .font(.system(.subheadline, design: .rounded).weight(.bold).monospacedDigit())
                 .foregroundStyle(Color.primary)
         } else {

@@ -133,13 +133,14 @@ private struct BridgeDaySuggestion: Identifiable {
     let windowEnd: Date
 
     var windowDescription: String {
-        let fmt = DateFormatter()
-        fmt.dateFormat = "dd.MM."
-        fmt.locale = Locale(identifier: "de_DE")
-        let endFmt = DateFormatter()
-        endFmt.dateFormat = "dd.MM.yyyy"
-        endFmt.locale = Locale(identifier: "de_DE")
-        return "\(fmt.string(from: windowStart))–\(endFmt.string(from: windowEnd))"
+        let calendar = Calendar(identifier: .gregorian)
+        let start = windowStart.formatted(.verbatim(
+            "\(day: .twoDigits).\(month: .twoDigits).",
+            timeZone: .current, calendar: calendar))
+        let end = windowEnd.formatted(.verbatim(
+            "\(day: .twoDigits).\(month: .twoDigits).\(year: .defaultDigits)",
+            timeZone: .current, calendar: calendar))
+        return "\(start)–\(end)"
     }
 }
 
@@ -301,9 +302,15 @@ struct GermanHolidaysView: View {
     private let accentRed = Color(red: 0.85, green: 0.15, blue: 0.18)
     private let bridgeGreen = Color(red: 0.22, green: 0.88, blue: 0.55)
 
-    private static let isoKey: DateFormatter = {
-        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "de_DE"); return f
-    }()
+    /// Storage key of a booked bridge day, e.g. "2026-05-15".
+    ///
+    /// Uses the local time zone, so a day keeps its key: the ISO 8601 style
+    /// would use GMT and shift days that start at local midnight.
+    private static func isoKey(for date: Date) -> String {
+        date.formatted(.verbatim(
+            "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits)",
+            timeZone: .current, calendar: Calendar(identifier: .gregorian)))
+    }
 
     private var years: [Int] {
         let y = Calendar.current.component(.year, from: Date())
@@ -332,7 +339,7 @@ struct GermanHolidaysView: View {
                       let winEnd   = cal.date(byAdding: .day, value: 3, to: holiday.date)
                 else { continue }
                 guard !isInSchoolHolidays(leaveDay) else { continue }
-                let key = Self.isoKey.string(from: leaveDay)
+                let key = Self.isoKey(for: leaveDay)
                 result.append(BridgeDaySuggestion(
                     id: key, holidayName: holiday.name, holidayDate: holiday.date,
                     leaveDay: leaveDay, windowStart: holiday.date, windowEnd: winEnd
@@ -344,7 +351,7 @@ struct GermanHolidaysView: View {
                       let winStart   = cal.date(byAdding: .day, value: -3, to: holiday.date)
                 else { continue }
                 guard !isInSchoolHolidays(leaveDay) else { continue }
-                let key = Self.isoKey.string(from: leaveDay)
+                let key = Self.isoKey(for: leaveDay)
                 result.append(BridgeDaySuggestion(
                     id: key, holidayName: holiday.name, holidayDate: holiday.date,
                     leaveDay: leaveDay, windowStart: winStart, windowEnd: holiday.date
@@ -937,12 +944,10 @@ struct GermanHolidaysView: View {
     @ViewBuilder
     private func bridgeDayRow(_ s: BridgeDaySuggestion, isLast: Bool) -> some View {
         let booked = bookedSet.contains(s.id)
-        let leaveFmt: DateFormatter = {
-            let f = DateFormatter()
-            f.dateFormat = "EE dd.MM."
-            f.locale = Locale.current
-            return f
-        }()
+        // e.g. "Fr. 15.05."
+        let leaveDayText = s.leaveDay.formatted(.verbatim(
+            "\(weekday: .abbreviated) \(day: .twoDigits).\(month: .twoDigits).",
+            locale: .current, timeZone: .current, calendar: Calendar(identifier: .gregorian)))
 
         Button { withAnimation(.spring(response: 0.25)) { toggleBridge(s) } } label: {
             HStack(spacing: 14) {
@@ -970,7 +975,7 @@ struct GermanHolidaysView: View {
 
                     HStack(spacing: 6) {
                         Label {
-                            Text("Take \(leaveFmt.string(from: s.leaveDay))")
+                            Text("Take \(leaveDayText)")
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(booked ? bridgeGreen : Color.primary.opacity(0.55))
                         } icon: {
