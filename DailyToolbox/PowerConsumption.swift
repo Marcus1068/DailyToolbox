@@ -26,38 +26,37 @@ limitations under the License.
 
 import Foundation
 
-// calculate power consumption of any device
-// parameters:
-// price kwH in Cent
-// consumption of device
-// length of usage per day (in hours)
-// outcome: price per day, price per month, per year
-class PowerConsumption {
+/// Electricity cost and energy use of a device.
+///
+/// All periods use the same calendar basis, so cost and energy always match:
+/// a year has 365 days and a month is one twelfth of a year (about 30.4 days).
+struct PowerConsumption {
 
-    // properties
+    static let daysPerYear = 365.0
+    static let monthsPerYear = 12.0
 
-    private var wattDevice: Double
+    /// Power draw of the device in watts.
+    let watt: Double
+    /// Hours the device is used per day (0–24).
+    let hours: Double
+    /// Price per kWh, e.g. 0.30 for 30 ct/kWh.
+    let cost: Double
 
-    private var hoursOn: Double
+    var dailyKwh: Double { watt * hours / 1000.0 }
+    var yearlyKwh: Double { dailyKwh * Self.daysPerYear }
+    var monthlyKwh: Double { yearlyKwh / Self.monthsPerYear }
 
-    private var costPower: Double
+    var computeDailyCost: Double { dailyKwh * cost }
+    var computeYearlyCost: Double { yearlyKwh * cost }
+    var computeMonthlyCost: Double { monthlyKwh * cost }
 
-    init(watt: Double, hours: Double, cost: Double) {
-        wattDevice = watt
-        hoursOn = hours
-        costPower = cost
+    /// All values for display, taken from the same calculation.
+    var results: PowerResults {
+        PowerResults(daily: computeDailyCost,
+                     monthly: computeMonthlyCost,
+                     yearly: computeYearlyCost,
+                     dailyKwh: dailyKwh,
+                     monthlyKwh: monthlyKwh,
+                     yearlyKwh: yearlyKwh)
     }
-
-    var computeDailyCost: Double {
-        wattDevice * hoursOn * costPower / 1000.0
-    }
-
-    var computeMonthlyCost: Double {
-        computeDailyCost * 30.0
-    }
-
-    var computeYearlyCost: Double {
-        computeMonthlyCost * 12.0
-    }
-
 }

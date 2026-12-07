@@ -146,14 +146,7 @@ struct PowerConsumptionView: View {
     private var results: PowerResults? {
         guard let w = watt, let h = hours, let c = cost,
               w >= 0, h >= 0, h <= 24, c >= 0 else { return nil }
-        let pc = PowerConsumption(watt: w, hours: h, cost: c)
-        let dKwh = w * h / 1000.0
-        return PowerResults(daily: pc.computeDailyCost,
-                            monthly: pc.computeMonthlyCost,
-                            yearly: pc.computeYearlyCost,
-                            dailyKwh: dKwh,
-                            monthlyKwh: dKwh * 30,
-                            yearlyKwh: dKwh * 365)
+        return PowerConsumption(watt: w, hours: h, cost: c).results
     }
 
     // MARK: Custom Preset Helpers

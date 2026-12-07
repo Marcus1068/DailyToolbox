@@ -42,6 +42,7 @@
 		2CBD866A23F6AA480011D886 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD866923F6AA480011D886 /* AppDelegate.swift */; };
 		2CBD867523F6AA480011D886 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2CBD867423F6AA480011D886 /* Assets.xcassets */; };
 		2CBD868323F6AA490011D886 /* DailyToolboxTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD868223F6AA490011D886 /* DailyToolboxTests.swift */; };
+		CAC944ADEE0C306E205BAF8A /* PowerConsumptionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */; };
 		2CBD869523F6BE7E0011D886 /* Temperature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD869423F6BE7E0011D886 /* Temperature.swift */; };
 		2CBD869723F6BE990011D886 /* ConvertNumbers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CBD869623F6BE990011D886 /* ConvertNumbers.swift */; };
 		2CBF5ED32F5DFFAC009575C2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2CBF5ED22F5DFFAC009575C2 /* Localizable.xcstrings */; };
@@ -114,6 +115,7 @@
 		2CBD867923F6AA480011D886 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2CBD867E23F6AA490011D886 /* DailyToolboxTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DailyToolboxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2CBD868223F6AA490011D886 /* DailyToolboxTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyToolboxTests.swift; sourceTree = "<group>"; };
+		C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerConsumptionTests.swift; sourceTree = "<group>"; };
 		2CBD868423F6AA490011D886 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		2CBD868D23F6AA510011D886 /* DailyToolbox.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DailyToolbox.entitlements; sourceTree = "<group>"; };
 		2CBD869423F6BE7E0011D886 /* Temperature.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Temperature.swift; sourceTree = "<group>"; };
@@ -202,6 +204,7 @@
 			isa = PBXGroup;
 			children = (
 				2CBD868223F6AA490011D886 /* DailyToolboxTests.swift */,
+				C64970AA958E7E00AC5FDA5C /* PowerConsumptionTests.swift */,
 				2CBD868423F6AA490011D886 /* Info.plist */,
 			);
 			path = DailyToolboxTests;
@@ -426,6 +429,7 @@
 			isa = PBXSourcesBuildPhase;
 			files = (
 				2CBD868323F6AA490011D886 /* DailyToolboxTests.swift in Sources */,
+				CAC944ADEE0C306E205BAF8A /* PowerConsumptionTests.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
