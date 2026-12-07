@@ -29,6 +29,8 @@ struct ContentView: View {
     @State private var navigation = ToolNavigation(initialItem: ToolSection.catalogue.first?.items.first)
     // Wide windows show both columns by default.
     @State private var columnVisibility: NavigationSplitViewVisibility = .all
+    // Sheets and search requests, shared by the home screen and the menu bar.
+    @State private var actions = WindowActions()
 
     /// Split view on Mac Catalyst (regardless of reported size class) and in
     /// wide windows; a stack in narrow ones. The size class changes while the
@@ -42,31 +44,38 @@ struct ContentView: View {
     }
 
     var body: some View {
-        // Both layouts read the open tool from `navigation`, so it stays open
-        // when the window switches between them.
-        if useSplitView {
-            // ── Wide: iPad, Mac, unfolded iPhone Duo ─────────────────
-            NavigationSplitView(columnVisibility: $columnVisibility) {
-                HomeView { item in navigation.select(item) }
-                    .navigationSplitViewColumnWidth(min: 340, ideal: 370, max: 420)
-            } detail: {
-                if let item = navigation.selectedItem {
-                    toolDetailView(for: item)
-                        .readableContentWidth()
-                } else {
-                    ToolPlaceholder()
+        Group {
+            // Both layouts read the open tool from `navigation`, so it stays open
+            // when the window switches between them.
+            if useSplitView {
+                // ── Wide: iPad, Mac, unfolded iPhone Duo ─────────────────
+                NavigationSplitView(columnVisibility: $columnVisibility) {
+                    HomeView { item in navigation.select(item) }
+                        .navigationSplitViewColumnWidth(min: 340, ideal: 370, max: 420)
+                } detail: {
+                    if let item = navigation.selectedItem {
+                        toolDetailView(for: item)
+                            .readableContentWidth()
+                    } else {
+                        ToolPlaceholder()
+                    }
+                }
+                .navigationSplitViewStyle(.balanced)
+            } else {
+                // ── Narrow: iPhone, folded iPhone Duo ────────────────────
+                NavigationStack(path: $navigation.compactPath) {
+                    HomeView { item in navigation.select(item) }
+                        .navigationDestination(for: ToolItem.self) { item in
+                            toolDetailView(for: item)
+                        }
                 }
             }
-            .navigationSplitViewStyle(.balanced)
-        } else {
-            // ── Narrow: iPhone, folded iPhone Duo ────────────────────
-            NavigationStack(path: $navigation.compactPath) {
-                HomeView { item in navigation.select(item) }
-                    .navigationDestination(for: ToolItem.self) { item in
-                        toolDetailView(for: item)
-                    }
-            }
         }
+        .environment(actions)
+        // Lets the menu bar commands act on this window.
+        .focusedSceneValue(\.toolNavigation, navigation)
+        .focusedSceneValue(\.selectedTool, navigation.selectedItem)
+        .focusedSceneValue(\.windowActions, actions)
     }
 
     @ViewBuilder

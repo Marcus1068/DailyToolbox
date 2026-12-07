@@ -27,14 +27,27 @@ limitations under the License.
 #if targetEnvironment(macCatalyst)
 import UIKit
 
-/// Configures the Mac Catalyst menu bar by removing menus that don't
-/// apply to this app (Format, Edit, Help).
+/// Removes the Mac Catalyst menus that SwiftUI's `.commands` can't replace.
+///
+/// The other menus come from `DailyToolboxCommands`.
 @MainActor
 class MenuController {
     init(with builder: UIMenuBuilder) {
+        // No styled text in the app.
         builder.remove(menu: .format)
-        builder.remove(menu: .edit)
-        builder.remove(menu: .help)
+        // Frees ⌘F for Tools > Search Tools.
+        builder.remove(menu: .find)
+        // Duplicate, Move, Rename and Export: the app has no documents.
+        builder.remove(menu: .document)
+        // The default "DailyToolbox Help" (⌘?) item: the app has no help book,
+        // so it only reports that help isn't available. The Help menu keeps
+        // the support links from `DailyToolboxCommands`.
+        builder.replaceChildren(ofMenu: .help) { children in
+            children.filter { element in
+                guard let command = element as? UIKeyCommand else { return true }
+                return command.input != "?"
+            }
+        }
     }
 }
 #endif

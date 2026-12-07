@@ -138,31 +138,24 @@ struct HomeView: View {
 
     // Two columns already fit in the split view's sidebar (min. 340 pt) and on every iPhone.
     private let columns = [GridItem(.adaptive(minimum: 140, maximum: 200), spacing: 14)]
-    @State private var showAbout = false
-    @State private var showSettings = false
+    @Environment(WindowActions.self) private var actions
     @State private var searchText = ""
+    @FocusState private var isSearchFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
 
     // Persisted favorites — stored as comma-separated IDs
-    @AppStorage("favorites") private var favoritesData: String = ""
-
-    /// Retired tool IDs mapped to the ID that replaced them, so existing favorites keep working.
-    private static let legacyFavoriteIDs = ["showGermanHolidays": "showHolidays"]
+    @AppStorage(FavoriteList.storageKey) private var favoritesData: String = ""
 
     private var favoriteIDs: Set<String> {
-        Set(favoritesData.split(separator: ",").map(String.init).filter { !$0.isEmpty }
-            .map { Self.legacyFavoriteIDs[$0] ?? $0 })
+        FavoriteList(stored: favoritesData).ids
     }
 
     private var favoriteItems: [ToolItem] {
-        let ids = favoriteIDs
-        return ToolSection.catalogue.flatMap(\.items).filter { ids.contains($0.id) }
+        FavoriteList(stored: favoritesData).items()
     }
 
     private func toggleFavorite(_ item: ToolItem) {
-        var ids = favoriteIDs
-        if ids.contains(item.id) { ids.remove(item.id) } else { ids.insert(item.id) }
-        favoritesData = ids.joined(separator: ",")
+        favoritesData = FavoriteList(stored: favoritesData).toggling(item)
     }
 
     private var searchResults: [ToolItem] {
@@ -208,6 +201,7 @@ struct HomeView: View {
     }
 
     var body: some View {
+        @Bindable var actions = actions
         ZStack {
             // Deep blue-slate background — noticeably lighter than the cards
             MeshGradient(width: 3, height: 3,
@@ -264,7 +258,7 @@ struct HomeView: View {
             ToolbarItem(placement: .principal) { Color.clear }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    showSettings = true
+                    actions.showSettings()
                 } label: {
                     Label("Settings", systemImage: "gearshape.fill")
                         .labelStyle(.iconOnly)
@@ -274,7 +268,7 @@ struct HomeView: View {
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    showAbout = true
+                    actions.showAbout()
                 } label: {
                     Image(systemName: "info.circle.fill")
                         .font(.system(size: 20, weight: .semibold))
@@ -284,12 +278,17 @@ struct HomeView: View {
         }
         .toolbarBackground(.hidden, for: .navigationBar)
         .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search tools…"))
-        .sheet(isPresented: $showAbout) {
+        .searchFocused($isSearchFocused)
+        // ⌘F in the menu bar.
+        .onChange(of: actions.searchRequests) {
+            isSearchFocused = true
+        }
+        .sheet(isPresented: $actions.isShowingAbout) {
             NavigationStack {
                 AboutView()
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button("Done") { showAbout = false }
+                            Button("Done") { actions.isShowingAbout = false }
                                 .fontWeight(.semibold)
                         }
                     }
@@ -298,12 +297,12 @@ struct HomeView: View {
             .presentationDragIndicator(.visible)
             .presentationSizing(.page)
         }
-        .sheet(isPresented: $showSettings) {
+        .sheet(isPresented: $actions.isShowingSettings) {
             NavigationStack {
                 SettingsView()
                     .toolbar {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button("Done") { showSettings = false }
+                            Button("Done") { actions.isShowingSettings = false }
                                 .fontWeight(.semibold)
                         }
                     }
@@ -491,4 +490,5 @@ private struct PressableCardStyle: ButtonStyle {
         HomeView(onSelect: { _ in })
             .navigationDestination(for: ToolItem.self) { _ in ToolPlaceholder() }
     }
+    .environment(WindowActions())
 }

@@ -53,6 +53,12 @@ final class ToolNavigation {
         isShowingTool = true
     }
 
+    /// Shows the catalogue in the narrow layout. The wide layout always
+    /// shows it, and keeps the selected tool in the detail column.
+    func showCatalogue() {
+        isShowingTool = false
+    }
+
     /// Stack path for the narrow layout: the open tool, or empty for the catalogue.
     /// Setting it handles the back button and swipe-back.
     var compactPath: [ToolItem] {

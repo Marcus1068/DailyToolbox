@@ -50,4 +50,15 @@ struct ToolNavigationTests {
         #expect(navigation.selectedItem == tool)
         #expect(navigation.isShowingTool)
     }
+
+    /// ⌘F (Search Tools) goes back to the catalogue in the narrow layout,
+    /// and keeps the tool in the wide layout's detail column.
+    @Test func showCatalogueKeepsDetail() throws {
+        let navigation = ToolNavigation()
+        let tool = try #require(tools.first)
+        navigation.select(tool)
+        navigation.showCatalogue()
+        #expect(navigation.compactPath.isEmpty)
+        #expect(navigation.selectedItem == tool)
+    }
 }

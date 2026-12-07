@@ -51,5 +51,8 @@ struct DailyToolboxApp: App {
                 appearanceMode.apply()
             }
         }
+        .commands {
+            DailyToolboxCommands()
+        }
     }
 }
